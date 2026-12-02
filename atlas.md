@@ -1,0 +1,4626 @@
+# 🧠 The Universe of Software & Application Development
+
+> A deep, multi-level mind map of every kind of app and code that exists — mapping each to its
+> best-suited tech stack, primary languages, key skills, and relevant job roles. Built to break a
+> creative freeze: pick any leaf and you have a concrete project idea plus a resume-ready skill set.
+
+## How to use this map
+- Renders as a mind map in Obsidian with the "Mind Map" plugin (or paste into Markmap).
+- Every concrete app/sub-kind leaf carries four child bullets: `stack`, `langs`, `skills`, `roles`.
+- Walk a branch top-to-bottom: domain → category → app kind → concrete sub-kind → how to build it and what it maps to on your resume.
+
+## The master taxonomy (the "galaxies")
+- Systems & Low-level — firmware → kernel → OS → drivers → embedded → robotics
+- Platforms & Infrastructure — cloud, containers, databases, networking, security, streaming
+- Applications — desktop → web → mobile → games → data/AI → emerging
+- Craft & Meta — dev tools, automation, testing, docs, APIs-as-products, OSS, careers
+
+- Systems & Low-level
+  - BIOS/UEFI & Bootloaders
+    - Legacy BIOS / coreboot payload
+      - SeaBIOS
+        - stack: coreboot, SeaBIOS, QEMU, custom x86 ROM tooling
+        - langs: C, x86 assembly
+        - skills: 16-bit real mode, BIOS interrupt calls (INT 10h/13h), option ROMs, PCI enumeration
+        - roles: Firmware Engineer, BIOS Developer
+      - Coreboot with SeaBIOS/TianoCore payload
+        - stack: coreboot, Tianocore, SeaBIOS, flashrom
+        - langs: C, x86 assembly, Python (build)
+        - skills: bootblock/romstage/ramstage, CAR (cache-as-RAM), Intel FSP/AMD AGESA integration
+        - roles: Coreboot Developer, Platform Firmware Engineer
+    - UEFI firmware (EDK II / TianoCore)
+      - UEFI applications and drivers (DXE, PEI)
+        - stack: EDK II, Tianocore, OVMF, QEMU
+        - langs: C, x86-64/AArch64 assembly
+        - skills: UEFI specification, PEI/DXE phases, ACPI tables, HII, UEFI protocols
+        - roles: UEFI Firmware Engineer, BIOS Engineer
+      - UEFI Secure Boot & measured boot
+        - stack: EDK II, TianoCore, TPM 2.0 stack, shim, MOK manager
+        - langs: C, Rust (shim/uefi-rs), Python (signing)
+        - skills: PK/KEK/db/dbx key hierarchy, TPM 2.0 PCRs, Authenticode, SBAT
+        - roles: Platform Security Engineer, Firmware Security Engineer
+    - Bootloaders
+      - GRUB 2
+        - stack: GRUB 2, grub-mkimage, GNU Autotools
+        - langs: C, x86/ARM assembly
+        - skills: multiboot, filesystem drivers (ext4/btrfs), chainloading, scripting
+        - roles: OS Platform Engineer, Bootloader Developer
+      - U-Boot (embedded Linux bootloader)
+        - stack: U-Boot, device tree, Yocto/Buildroot
+        - langs: C, assembly (ARM/AArch64)
+        - skills: SPL/TBL, device tree parsing, NAND/eMMC/UFS init, FIT images
+        - roles: Embedded Linux Engineer, BSP Engineer
+      - systemd-boot / Limine / rEFInd / Barebox
+        - stack: systemd-boot, Limine, Barebox, rEFInd
+        - langs: C, Rust (Limine), assembly
+        - skills: EFI stub booting, multiboot2, kernel handoff, partition discovery
+        - roles: Systems Engineer, OS Boot Engineer
+    - Firmware-level security research
+      - Bootkit / rootkit & SMM research
+        - stack: Chipsec, QEMU, UEFI shell, Intel/AMD manuals
+        - langs: C, x86 assembly, Python (Chipsec)
+        - skills: System Management Mode (SMM), SPI flash locking, DMA attacks, Ring -2
+        - roles: Offensive Security Researcher, Firmware Security Analyst
+      - Trusted Execution / confidential computing
+        - stack: Intel SGX/TDX, AMD SEV-SNP, Arm CCA, TrenchBoot, OpenTitan
+        - langs: C, Rust, Go (attestation services)
+        - skills: remote attestation, memory encryption, enclaves, threat modeling
+        - roles: Confidential Computing Engineer, Security Architect
+  - Firmware
+    - Board Support Packages (BSP) & hardware abstraction
+      - SoC vendor BSP bring-up (Qualcomm, NXP i.MX, TI Sitara, Rockchip)
+        - stack: U-Boot, Linux, device tree, vendor SDK (i.MX/AM62)
+        - langs: C, ARM assembly, Python
+        - skills: pinmux, clock trees, DDR init, PMIC, boot media bring-up
+        - roles: BSP Engineer, Platform Bring-up Engineer
+    - Device-side firmware (wireless / storage / network)
+      - Wi-Fi / Bluetooth / radio firmware
+        - stack: vendor MAC firmware toolchains, Wireshark, over-the-air capture
+        - langs: C, C++, low-level DSP intrinsics
+        - skills: 802.11 PHY/MAC, Bluetooth HCI, coexistence, RTOS scheduling
+        - roles: Wireless Firmware Engineer, Connectivity Firmware Developer
+      - SSD / NVMe controller firmware (FTL)
+        - stack: proprietary NAND controllers, QEMU-NVMe, FIO benchmarks
+        - langs: C, C++, Python (test)
+        - skills: flash translation layer, wear leveling, garbage collection, NAND geometry
+        - roles: Storage Firmware Engineer, SSD Firmware Developer
+    - Firmware update & boot management
+      - FOTA / A-B update systems (MCUboot, SWUpdate, RAUC)
+        - stack: MCUboot, Zephyr, SWUpdate, RAUC, Hawkbit
+        - langs: C, Rust (RAUC), Python
+        - skills: signed images, rollback, A/B slots, delta updates, ECDSA/RSA signing
+        - roles: Embedded OTA Engineer, Firmware Update Engineer
+    - Platform management firmware
+      - Baseboard Management Controller (BMC) — OpenBMC
+        - stack: OpenBMC, Yocto, Redfish, IPMI, D-Bus
+        - langs: C++, Python, shell, YAML
+        - skills: IPMI, Redfish API, sensor monitoring, SOL, iKVM
+        - roles: BMC Firmware Engineer, Datacenter Platform Engineer
+    - Power & ACPI firmware
+      - ACPI / power management (DSDT, S0ix, PSCI)
+        - stack: IASL (acpica), Linux, ACPICA
+        - langs: C, ASL (ACPI Source Language)
+        - skills: DSDT/SSDT tables, sleep states (S0ix/S3), device power states, PSCI for ARM
+        - roles: Power Management Engineer, Platform Firmware Engineer
+  - Microcontrollers & Embedded
+    - 8-bit / hobby platforms
+      - Arduino (AVR)
+        - stack: Arduino IDE, avr-gcc, avrdude, PlatformIO
+        - langs: C, C++, Wiring
+        - skills: GPIO, PWM, timers, interrupts, serial (UART/SPI/I2C), analog-to-digital
+        - roles: Embedded Developer, Prototyping Engineer, Maker Instructor
+      - Arduino on ARM (SAM D21, RP2040)
+        - stack: Arduino Core, Mbed OS, PlatformIO, Raspberry Pi Pico SDK
+        - langs: C, C++, MicroPython, CircuitPython
+        - skills: CMSIS, DMA, USB device stack, PIO (RP2040 programmable I/O)
+        - roles: Embedded Firmware Developer, Product Prototyper
+    - ESP32 / Espressif
+      - ESP32 bare-metal & ESP-IDF
+        - stack: ESP-IDF, FreeRTOS, PlatformIO, esptool
+        - langs: C, C++, Python (tooling)
+        - skills: Wi-Fi/Bluetooth stack, NVS flash, dual-core SMP, power modes
+        - roles: IoT Firmware Engineer, Espressif Embedded Developer
+      - ESP-NOW / mesh networking on ESP32
+        - stack: ESP-IDF, ESP-NOW, ESP-MESH, ESP-Matter
+        - langs: C, C++
+        - skills: peer-to-peer protocol, mesh routing, low-power beaconing, Matter data model
+        - roles: IoT Network Engineer, Smart Home Firmware Engineer
+    - STM32 / ARM Cortex-M
+      - STM32 bare-metal & HAL (CubeMX)
+        - stack: STM32CubeMX, HAL/LL drivers, GCC ARM toolchain, OpenOCD/ST-Link
+        - langs: C, C++, ARM Cortex-M assembly
+        - skills: NVIC, DMA, clock configuration, low-power (STOP/STANDBY), register-level coding
+        - roles: Embedded Firmware Engineer, MCU Developer
+      - STM32 motor & sensor firmware
+        - stack: STM32CubeG4, FOC SDK, CMSIS-DSP
+        - langs: C, C++, Python (tuning)
+        - skills: field-oriented control, ADC/PWM synchronization, encoders, current sensing
+        - roles: Motor Control Firmware Engineer, Mechatronics Firmware Developer
+    - Nordic nRF / Bluetooth LE
+      - nRF52 / nRF53 BLE firmware
+        - stack: nRF Connect SDK, Zephyr, SoftDevice, SEGGER Embedded Studio
+        - langs: C, C++
+        - skills: BLE GATT/GAP, advertising, connection intervals, ANT, softdevice API
+        - roles: BLE Firmware Engineer, Wearables Firmware Developer
+      - nRF91 cellular IoT / LTE-M, NB-IoT
+        - stack: nRF Connect SDK, Zephyr, AT commands, modem firmware
+        - langs: C, C++, Python (cloud test)
+        - skills: LTE-M/NB-IoT attach, PSM/eDRX, TCP/TLS over cellular, FOTA
+        - roles: Cellular IoT Firmware Engineer, Connectivity Developer
+    - Single-board computers (Linux-based)
+      - Raspberry Pi embedded Linux / Yocto images
+        - stack: Raspberry Pi OS, Yocto/Buildroot, Device Tree, Kernel 6.x
+        - langs: C, Python, shell, Rust
+        - skills: GPIO via libgpiod, device tree overlays, camera/CSI, cross-compilation
+        - roles: Embedded Linux Engineer, SBC Product Developer
+      - NVIDIA Jetson / edge SBC compute
+        - stack: JetPack, CUDA, TensorRT, GStreamer
+        - langs: C++, Python, CUDA C
+        - skills: GPU/VPU pipelines, deepstream, camera ISP, thermal management
+        - roles: Edge AI Engineer, Embedded Vision Engineer
+    - FPGA / programmable logic
+      - FPGA digital design (Xilinx/AMD, Intel/Altera)
+        - stack: Vivado, Quartus, Verilator, Icarus Verilog, Cocotb
+        - langs: Verilog, SystemVerilog, VHDL, Python (Cocotb)
+        - skills: RTL design, timing closure, clock-domain crossing, simulation/testbenches
+        - roles: FPGA Engineer, Digital Design Engineer, RTL Designer
+      - SoC FPGA + soft-core (Zynq, RISC-V soft cores)
+        - stack: PetaLinux, Vitis, LiteX, Rocket/CV32E soft cores
+        - langs: C, SystemVerilog, Python (LiteX/Migen)
+        - skills: PS-PL interfacing (AXI), HLS, custom IP, hardware/software co-design
+        - roles: SoC FPGA Engineer, Hardware/Software Codesign Engineer
+      - High-level synthesis (HLS)
+        - stack: Vitis HLS, Intel HLS, Catapult, Clash
+        - langs: C, C++, Haskell (Clash), SystemC
+        - skills: pragma-driven pipelining, unrolling, latency/throughput tradeoffs, dataflow
+        - roles: HLS Engineer, Hardware Accelerator Designer
+    - RISC-V embedded
+      - RISC-V MCU bring-up (ESP32-C, CH32V, GD32V, RP2350)
+        - stack: ESP-IDF, MounRiver, GCC RISC-V toolchain, Zephyr
+        - langs: C, C++, RISC-V assembly
+        - skills: RISC-V ISA extensions (M/A/C), vector, interrupts (PLIC/CLINT), open tools
+        - roles: RISC-V Firmware Engineer, Open-Hardware Developer
+    - Bare-metal & RTOS on MCU
+      - FreeRTOS on Cortex-M
+        - stack: FreeRTOS, CMSIS-RTOS2, STM32Cube, PlatformIO
+        - langs: C, C++
+        - skills: tasks/queues/semaphores, tickless idle, memory pools, ISR-safe APIs
+        - roles: RTOS Firmware Engineer, Embedded Software Engineer
+      - Zephyr RTOS development
+        - stack: Zephyr, west, Devicetree, CMake, Twister
+        - langs: C, C++, Python
+        - skills: Devicetree + Kconfig, Zephyr drivers/subsystems, Bluetooth/Thread, networking
+        - roles: Zephyr Developer, Embedded Systems Engineer
+      - ThreadX / Azure RTOS / ChibiOS / NuttX
+        - stack: ThreadX, ChibiOS/RT, NuttX, Eclipse ThreadX
+        - langs: C, C++
+        - skills: priority inversion handling, mutexes, memory pools, POSIX-lite APIs
+        - roles: RTOS Engineer, Real-Time Embedded Developer
+    - Embedded communication & wireless
+      - Wired buses (I2C, SPI, UART, CAN, LIN)
+        - stack: Saleae logic analyzer, CANoe, SocketCAN, PCAN
+        - langs: C, C++, Python
+        - skills: bus timing, multi-master arbitration, CAN FD/J1939, LIN scheduling
+        - roles: Automotive Embedded Engineer, Bus Protocol Engineer
+      - Low-power wireless (LoRa, Zigbee, Thread, Matter, NFC)
+        - stack: LoRaWAN stack, Zephyr, OpenThread, Matter SDK, PN532
+        - langs: C, C++, Python
+        - skills: LoRaWAN classes, Zigbee mesh, Thread mesh, Matter commissioning, NFC NDEF
+        - roles: Wireless Embedded Engineer, Smart Home Firmware Developer
+  - Real-Time OS (RTOS)
+    - Mainstream RTOS kernels
+      - FreeRTOS (kernel internals & ports)
+        - stack: FreeRTOS kernel, porting layers, tracealyzer, SEGGER SystemView
+        - langs: C, C++
+        - skills: scheduler (preemptive/cooperative), context switch, tick management, porting
+        - roles: RTOS Kernel Engineer, Firmware Architect
+      - Zephyr (scalable open RTOS)
+        - stack: Zephyr RTOS, west, Twister, LLEXT, Devicetree
+        - langs: C, C++, Python
+        - skills: scheduler classes, kernel objects, driver model, SMP, memory protection
+        - roles: Zephyr Maintainer, RTOS Platform Engineer
+      - RT-Thread / ThreadX / NuttX / QNX Neutrino
+        - stack: RT-Thread, ThreadX, NuttX, QNX Momentics
+        - langs: C, C++, Ada (for safety)
+        - skills: deterministic scheduling, priority ceiling, microkernel message passing, POSIX
+        - roles: RTOS Engineer, Safety-Critical Systems Developer
+    - Linux real-time
+      - PREEMPT_RT patched kernel
+        - stack: Linux PREEMPT_RT, cyclictest, ftrace, rt-tests
+        - langs: C, shell, Python
+        - skills: priority inheritance, kernel preemption, interrupt threading, latency measurement
+        - roles: Real-Time Linux Engineer, Kernel Engineer
+      - Xenomai / RTAI dual-kernel
+        - stack: Xenomai 3, Cobalt core, EVL, RTAI
+        - langs: C, C++
+        - skills: dual-kernel skin, Adeos/I-pipe, rt task migration, latency tuning
+        - roles: Real-Time Systems Engineer, Industrial Linux Developer
+    - Safety-critical & certified RTOS
+      - AUTOSAR Classic / Adaptive
+        - stack: AUTOSAR (Vector/Microsar, EB tresos, Adaptive Platform)
+        - langs: C, C++, ARXML/XML
+        - skills: RTE, BSW modules, SOME/IP, DDS, functional safety (ISO 26262)
+        - roles: AUTOSAR Engineer, Automotive Software Engineer
+      - DO-178C / IEC 61508 certified systems
+        - stack: certified RTOS (VxWorks 653, DEOS, PikeOS), DO-178C toolchains
+        - langs: C, Ada, SPARK
+        - skills: ARINC 653 partitioning, DAL levels, coverage analysis, formal verification
+        - roles: Avionics Software Engineer, Safety-Certified Systems Engineer
+      - Secure partitioning hypervisors (embedded)
+        - stack: Jailhouse, Xen, ACRN, PikeOS, seL4
+        - langs: C, Rust (seL4), assembly
+        - skills: static partitioning, MMU/IOMMU, inter-VM communication, mixed-criticality
+        - roles: Embedded Hypervisor Engineer, Virtualization Engineer
+  - Device Drivers
+    - Linux kernel drivers
+      - Character & block device drivers
+        - stack: Linux kernel, device tree, buildroot/QEMU
+        - langs: C, kernel-doc, shell
+        - skills: file_operations, request queues, ioctl, sysfs/procfs, cdev registration
+        - roles: Linux Kernel Driver Developer, Embedded Linux Engineer
+      - Network device drivers (ethernet/Wi-Fi)
+        - stack: Linux netdev, NAPI, ethtool, mac80211/cfg80211
+        - langs: C
+        - skills: NAPI polling, DMA ring buffers, offloads (checksum/SG/GRO), interrupt coalescing
+        - roles: Network Driver Engineer, Kernel Networking Engineer
+      - USB / PCI / I2C / SPI bus drivers
+        - stack: Linux kernel, USB gadget, libusb, PCIe AER
+        - langs: C
+        - skills: bus match/probe, urb handling, PCI config space, MSI/MSI-X, bus locking
+        - roles: Kernel Driver Engineer, Peripheral Driver Developer
+      - Display & media drivers (DRM/KMS, V4L2, ALSA)
+        - stack: DRM/KMS, Mesa, V4L2, ALSA, libcamera, PipeWire
+        - langs: C, C++, Python (test)
+        - skills: atomic modesetting, GEM/TTM buffer management, V4L2 formats, ALSA PCM/DAPM
+        - roles: Graphics Driver Engineer, Multimedia Kernel Developer
+      - Industrial I/O (IIO) & input/HID drivers
+        - stack: Linux IIO subsystem, HID, libinput, udev
+        - langs: C
+        - skills: IIO triggers/buffers, sysfs ABI, HID report descriptors, input evdev
+        - roles: Sensor Driver Engineer, Input Subsystem Developer
+    - Windows drivers
+      - KMDF / UMDF / WDM drivers
+        - stack: WDK, Visual Studio, WinDbg, Driver Verifier
+        - langs: C, C++, C#
+        - skills: IRPs, IRQL, DPCs, PnP/power IRPs, device interfaces, WHQL
+        - roles: Windows Driver Developer, Kernel-mode Engineer
+      - NDIS miniport / filter drivers
+        - stack: WDK NDIS, netsh, Packet Monitor, WinDbg
+        - langs: C, C++
+        - skills: miniport adapter states, filter drivers, NBLs, LWF, RSS/checksum offload
+        - roles: Windows Network Driver Engineer, NDIS Developer
+      - Minifilter file system drivers
+        - stack: WDK Filter Manager, minifilter framework, Procmon
+        - langs: C, C++
+        - skills: IRP_MJ_* callbacks, oplocks, name caching, contexts, FS security
+        - roles: File System Filter Engineer, EDR Driver Developer
+    - macOS / Darwin drivers
+      - IOKit & DriverKit (dext)
+        - stack: Xcode, DriverKit, IOKit, KEXT/dext, DTrace
+        - langs: C, C++, Objective-C, Swift
+        - skills: IOKit families, kernel/user drivers, entitlements, notarization
+        - roles: macOS Driver Engineer, Apple Platform Developer
+    - GPU & accelerator drivers
+      - Open-source GPU driver stack (Mesa, kernel, Vulkan)
+        - stack: Mesa, DRM, Vulkan, GBM, Linux kernel GPU drivers
+        - langs: C, C++, GLSL/SPIR-V
+        - skills: command submission, memory residency, scheduling, shader compiler integration
+        - roles: GPU Driver Engineer, Graphics Stack Developer
+    - Embedded Linux driver infrastructure
+      - Device tree & Yocto board support
+        - stack: Devicetree, Yocto, U-Boot, Buildroot, meta-layers
+        - langs: C, shell, Python (bitbake)
+        - skills: DTS overlays, platform driver probing, Yocto recipes, cross-toolchains
+        - roles: BSP/Driver Engineer, Yocto Engineer
+  - OS & Kernel Development
+    - Monolithic kernel internals (Linux)
+      - Memory management & virtual memory
+        - stack: Linux kernel, QEMU, perf, gdb
+        - langs: C, x86-64/AArch64 assembly
+        - skills: page tables, mmap, buddy/slab allocators, page faults, THP/swap
+        - roles: Kernel Memory Management Engineer, Linux Kernel Developer
+      - Scheduler & concurrency
+        - stack: Linux kernel, perf sched, ftrace, eBPF
+        - langs: C
+        - skills: CFS/EEVDF, load balancing, RCU, spinlocks/mutexes, NUMA
+        - roles: Kernel Scheduler Engineer, Performance Engineer
+      - Filesystem & storage stack
+        - stack: Linux VFS, ext4/btrfs/XFS, FUSE, blktrace
+        - langs: C, Rust (Rust-for-Linux)
+        - skills: inodes/dentries, journaling, copy-on-write, block layer/multiqueue
+        - roles: Filesystem Engineer, Storage Kernel Developer
+      - Networking stack & netfilter
+        - stack: Linux netdev, netfilter/nftables, eBPF/XDP, AF_XDP
+        - langs: C, Rust, eBPF C
+        - skills: socket layer, TCP/IP stack internals, conntrack, packet path optimization
+        - roles: Kernel Networking Engineer, Network Performance Engineer
+      - Namespaces / cgroups / container primitives
+        - stack: Linux namespaces, cgroup v2, runc, systemd
+        - langs: C, Go
+        - skills: PID/net/mount/user namespaces, cgroup controllers, seccomp, capabilities
+        - roles: Container Runtime Engineer, Cloud Infrastructure Kernel Engineer
+    - Microkernels & capability OS
+      - seL4 / L4 family
+        - stack: seL4, CAmkES, Microkit, sel4test
+        - langs: C, Rust, Haskell (proofs)
+        - skills: capability-based security, IPC, formal verification (Isabelle/HOL)
+        - roles: Microkernel Engineer, Verified Systems Developer
+      - Fuchsia / Zircon
+        - stack: Fuchsia, Zircon, fdio, component framework
+        - langs: C++, Rust, Dart
+        - skills: capability routing, handles/ports, vDSO, component lifecycle
+        - roles: Fuchsia Engineer, OS Platform Developer
+    - Unikernels & library OS
+      - MirageOS / Unikraft / IncludeOS / OSv
+        - stack: Unikraft, MirageOS, IncludeOS, KVM/Xen
+        - langs: OCaml (MirageOS), C, C++, Rust
+        - skills: single-address-space OS, minimal runtime, POSIX shims, boot-time optimization
+        - roles: Unikernel Engineer, Edge Cloud Runtime Developer
+    - Hobby / custom OS (osdev)
+      - x86-64 / AArch64 hobby kernel
+        - stack: QEMU, Bochs, GRUB/Limine, linker scripts
+        - langs: C, Rust, x86-64/AArch64 assembly
+        - skills: boot protocol, GDT/IDT, paging, interrupts, syscalls, VGA/framebuffer
+        - roles: Systems Programmer, OS Researcher
+    - Hypervisors & virtualization
+      - KVM / Xen / QEMU development
+        - stack: KVM, Xen, QEMU, virtio, libvirt
+        - langs: C, C++, Rust (cloud-hypervisor)
+        - skills: VT-x/AMD-V/SVE extensions, EPT/NPT, virtio, nested virtualization
+        - roles: Virtualization Engineer, Cloud Hypervisor Developer
+      - Lightweight VMs (Firecracker, cloud-hypervisor, gVisor)
+        - stack: Firecracker, cloud-hypervisor, gVisor, Kata Containers
+        - langs: Rust, Go, C
+        - skills: microVM, user-space networking (netstack), sandboxing, boot time optimization
+        - roles: Serverless Runtime Engineer, MicroVM Developer
+    - Kernel observability & extension
+      - eBPF / XDP tracing & networking
+        - stack: libbpf, bcc, bpftrace, Cilium, CO-RE
+        - langs: C, Rust (aya), Go, Python
+        - skills: BPF verifier, kprobes/uprobes/tracepoints, maps, XDP fast path
+        - roles: eBPF Engineer, Observability/Platform Engineer
+      - Live patching & kernel debugging
+        - stack: kpatch, kGraft, kprobes, crash/GDB, ftrace
+        - langs: C, assembly
+        - skills: ftrace mcount, relocation, backtrace analysis, kernel dump triage
+        - roles: Kernel Support Engineer, Linux Sustaining Engineer
+    - Windows internals
+      - Windows NT kernel & Executive internals
+        - stack: WinDbg, Windows internals tooling, Visual Studio, WDK
+        - langs: C, C++, assembly
+        - skills: objects/handles, APC/DPC, memory manager, ALPC, ETW
+        - roles: Windows Kernel Developer, OS Internals Researcher
+  - Compilers, Interpreters & Language Runtimes
+    - Compiler frontend
+      - Lexer / parser / semantic analysis
+        - stack: ANTLR, Lex/Yacc, Tree-sitter, Bison
+        - langs: Rust, C++, OCaml, Haskell, Python
+        - skills: context-free grammars, AST/IR construction, symbol tables, type checking
+        - roles: Compiler Engineer, Language Tooling Developer
+    - Compiler backend & optimization
+      - LLVM backend & IR optimization
+        - stack: LLVM, MLIR, TableGen, clang
+        - langs: C++, MLIR, C
+        - skills: SSA/IR design, instruction selection, register allocation, optimization passes
+        - roles: LLVM Engineer, Compiler Backend Developer
+      - Custom code generation & register allocation
+        - stack: LLVM, GCC, Cranelift
+        - langs: C++, Rust
+        - skills: graph coloring/linear scan, liveness analysis, instruction scheduling
+        - roles: Code Generation Engineer, Compiler Developer
+    - JIT compilers & dynamic languages
+      - JIT engines (V8, HotSpot, LuaJIT, JavaScriptCore, Cranelift)
+        - stack: V8, OpenJDK HotSpot, LuaJIT, SpiderMonkey, Cranelift
+        - langs: C++, Rust, C
+        - skills: tiered compilation, inline caches, deoptimization, on-stack replacement
+        - roles: JIT Engineer, Runtime Performance Engineer
+      - Bytecode VMs (JVM, .NET CLR, BEAM)
+        - stack: OpenJDK, .NET CoreCLR, BEAM (Erlang), bytecode tooling
+        - langs: C++, C, Java, C#, Erlang
+        - skills: bytecode design, GC integration, exception handling, method dispatch
+        - roles: Runtime Engineer, VM Developer
+    - Interpreters
+      - Tree-walking / bytecode interpreters (CPython, Ruby)
+        - stack: CPython, CRuby/MRI, CFFI, dis module
+        - langs: C, Python, Ruby
+        - skills: opcode dispatch, frames, object model, C API/extension modules
+        - roles: CPython/Ruby Core Developer, Interpreter Engineer
+    - Garbage collection & memory management
+      - Tracing / generational / concurrent GC
+        - stack: G1/ZGC, Boehm GC, V8 Orinoco, custom collectors
+        - langs: C++, Rust, C
+        - skills: mark-sweep/compact, generational hypothesis, write barriers, safepoints
+        - roles: GC Engineer, Runtime Memory Engineer
+    - Type systems & static analysis
+      - Type checkers & program analysis (Rust borrow checker, Flow/TypeScript)
+        - stack: rustc, TypeScript compiler, Clang static analyzer, Infer
+        - langs: Rust, OCaml, TypeScript, C++
+        - skills: type inference, dataflow analysis, abstract interpretation, borrow checking
+        - roles: Programming Language Engineer, Static Analysis Engineer
+    - Linkers, loaders & binary formats
+      - ELF / Mach-O / PE / COFF tooling
+        - stack: LLVM lld, GNU binutils, mold, Mach-O/PE specs
+        - langs: C++, C, Rust
+        - skills: symbol resolution, relocation, dynamic linking, position-independent code
+        - roles: Toolchain Engineer, Linker Developer
+      - Dynamic loaders (ld.so / dyld / LDR)
+        - stack: glibc ld.so, musl, dyld, Windows loader
+        - langs: C, C++, assembly
+        - skills: PLT/GOT, lazy binding, symbol interposition, ASLR/PIE
+        - roles: Systems Toolchain Engineer, Runtime Loader Developer
+    - WebAssembly & portable bytecode
+      - Wasm runtimes & WASI (Wasmtime, Wasmer, wazero)
+        - stack: Wasmtime, Wasmer, wazero, WASI SDK, Component Model
+        - langs: Rust, Go, C++, C
+        - skills: Wasm semantics, linear memory, WASI syscalls, AOT vs interpreter
+        - roles: Wasm Runtime Engineer, Edge Compute Developer
+  - Assembly & Performance Optimization
+    - CPU architecture assembly
+      - x86-64 (Intel/AMD) assembly & microarchitecture
+        - stack: NASM, GAS, Agner Fog tables, uops.info, perf
+        - langs: x86-64 assembly, C, intrinsics
+        - skills: register/ABI conventions, out-of-order execution, branch prediction, SIMD
+        - roles: Low-Level Performance Engineer, Systems Programmer
+      - ARM (AArch64/AArch32) assembly
+        - stack: GNU as, clang, Apple Silicon / Cortex-X toolchains
+        - langs: AArch64/AArch32 assembly, C, intrinsics
+        - skills: condition codes, NEON, calling conventions, memory ordering (LSE)
+        - roles: ARM Performance Engineer, Mobile/Embedded Optimizer
+      - RISC-V assembly
+        - stack: RISC-V GNU/LLVM toolchain, Spike, QEMU
+        - langs: RISC-V assembly, C
+        - skills: base ISA + extensions (M/A/C/V), compressed instructions, vector ISA
+        - roles: RISC-V Systems Developer, CPU Bring-up Engineer
+    - SIMD & vectorization
+      - SSE/AVX/AVX-512 & NEON/SVE optimization
+        - stack: intrinsics, ISPC, Eigen, Google Highway, clang vectorizer
+        - langs: C, C++, intrinsics
+        - skills: auto-vectorization, gather/scatter, cache blocking, alignment
+        - roles: SIMD Optimization Engineer, HPC Performance Engineer
+    - Profiling & tuning
+      - Hardware perf counters & profilers (perf, VTune, uProf)
+        - stack: perf, Intel VTune, AMD uProf, cachegrind, eBPF
+        - langs: C, C++, Python (analysis)
+        - skills: cache/TLB misses, IPC, branch mispredicts, flame graphs, roofline
+        - roles: Performance Engineer, Software Optimization Engineer
+    - Reverse engineering & binary analysis
+      - Static/dynamic RE (Ghidra, IDA Pro, Binary Ninja, radare2)
+        - stack: Ghidra, IDA Pro, Binary Ninja, radare2/rizin, angr
+        - langs: C, C++, Python, x86/ARM assembly
+        - skills: disassembly, decompilation, control-flow analysis, symbol recovery
+        - roles: Reverse Engineer, Malware Analyst
+      - Binary exploitation & hardening (ROP, shellcode, CFI)
+        - stack: pwntools, GDB/Pwndbg, ropper, AFL++, libc hardening
+        - langs: Python, C, x86-64 assembly
+        - skills: ROP chains, heap exploitation, ASLR/NX/CFI bypass, fuzzing
+        - roles: Exploit Developer, Security Researcher, Vulnerability Analyst
+    - GPU compute programming
+      - CUDA / OpenCL / SYCL / Vulkan compute
+        - stack: CUDA, OpenCL, oneAPI/SYCL, Vulkan compute, ROCm
+        - langs: CUDA C/C++, C++, SYCL
+        - skills: thread hierarchy, shared memory, warp divergence, occupancy, memory coalescing
+        - roles: GPU Compute Engineer, HPC/ML Systems Engineer
+    - Lock-free & concurrent data structures
+      - Atomics, RCU, lock-free queues/hashmaps
+        - stack: C11/C++11 atomics, LMAX Disruptor, liburcu, crossbeam
+        - langs: C, C++, Rust, Java
+        - skills: memory ordering (acquire/release), CAS, ABA problem, false sharing
+        - roles: Concurrency Engineer, Low-Latency Systems Developer
+  - Robotics & Control Systems
+    - Robot operating systems
+      - ROS 2 (and ROS 1 legacy)
+        - stack: ROS 2 (rclcpp/rclpy), DDS, colcon, Gazebo, Nav2, MoveIt2
+        - langs: C++, Python
+        - skills: nodes/topics/services/actions, DDS QoS, TF2, SLAM, motion planning
+        - roles: Robotics Software Engineer, ROS Developer
+      - Real-time robot middleware (DDS, Zenoh, ROS 2 rmw)
+        - stack: eProsima Fast DDS, Cyclone DDS, Zenoh, rmw layer
+        - langs: C++, Rust (Zenoh), C
+        - skills: publish/subscribe, reliable/best-effort QoS, latency budgets, discovery
+        - roles: Robotics Middleware Engineer, Autonomous Systems Developer
+    - Industrial automation & PLC
+      - PLC programming (IEC 61131-3, ladder logic)
+        - stack: Siemens TIA Portal, CODESYS, TwinCAT 3, Beckhoff EtherCAT
+        - langs: Structured Text, Ladder Logic, Function Block, CFC
+        - skills: scan cycles, IEC 61131-3 languages, HMIs/SCADA, safety PLCs
+        - roles: PLC Programmer, Automation Engineer, Controls Engineer
+      - EtherCAT / PROFINET / industrial fieldbus
+        - stack: EtherCAT master (SOEM/IGH), TwinCAT, PROFINET stacks, CANopen
+        - langs: C, C++, Structured Text
+        - skills: distributed clocks, process data objects (PDO/SDO), cycle timing
+        - roles: Industrial Communications Engineer, Motion Network Engineer
+    - Motion control & mechatronics
+      - Servo/stepper & motor control (PID, FOC)
+        - stack: STM32CubeG4, Ti C2000, ODVA CiA 402, EtherCAT drives
+        - langs: C, C++, Python (tuning), IEC 61131
+        - skills: PID tuning, cascaded control loops, FOC, encoders/resolvers, feed-forward
+        - roles: Motion Control Engineer, Servo/Firmware Engineer
+      - CNC / gantry / delta kinematics
+        - stack: LinuxCNC, Machinekit, Grbl, Klipper, ROS 2 + MoveIt
+        - langs: C, C++, Python
+        - skills: G-code, inverse kinematics, jerk-limited trajectory, look-ahead
+        - roles: CNC/Motion Systems Engineer, Machine Control Developer
+    - Drones / UAV & autonomous vehicles
+      - Drone flight stacks (PX4, ArduPilot)
+        - stack: PX4 Autopilot, ArduPilot, MAVLink, QGroundControl, Gazebo
+        - langs: C++, Python, C
+        - skills: EKF state estimation, attitude control, mission planning, MAVLink
+        - roles: Drone Software Engineer, UAV Autopilot Developer
+      - Autonomous driving stack (perception, planning, control)
+        - stack: ROS 2, Autoware, Apollo, DDS, CUDA/TensorRT
+        - langs: C++, Python, CUDA C
+        - skills: sensor fusion, localization, path planning, MPC, safety (ISO 26262)
+        - roles: Autonomous Vehicle Engineer, ADAS Software Engineer
+    - Robotics simulation & perception
+      - Simulators (Gazebo, Isaac Sim, Webots, CoppeliaSim)
+        - stack: Gazebo/Ignition, NVIDIA Isaac Sim, Webots, MuJoCo, ROS 2
+        - langs: C++, Python
+        - skills: physics engines, sensor models, sim-to-real transfer, RL environments
+        - roles: Robotics Simulation Engineer, Robotics Research Engineer
+      - Sensor processing (LiDAR, IMU, cameras, Kalman filters)
+        - stack: PCL, OpenCV, gtsam, ROS 2, GTSAM/g2o
+        - langs: C++, Python
+        - skills: point cloud processing, EKF/UKF, ICP, sensor calibration, SLAM
+        - roles: Perception Engineer, Localization Engineer
+    - Control theory & real-time control
+      - Model-based control (PID, MPC, LQR, Kalman)
+        - stack: MATLAB/Simulink, acados, OSQP, CasADi, Python control
+        - langs: C, C++, Python, MATLAB
+        - skills: state-space models, discretization, optimal control, observer design
+        - roles: Control Systems Engineer, Flight Control Engineer
+  - IoT & Edge Devices
+    - Edge AI / TinyML
+      - TinyML on MCU (TensorFlow Lite Micro, Edge Impulse)
+        - stack: TFLite Micro, Edge Impulse, CMSIS-NN, STM32Cube.AI
+        - langs: C, C++, Python
+        - skills: model quantization, neural network kernels, sensor fusion, on-device inference
+        - roles: TinyML Engineer, Embedded ML Developer
+      - Edge inference accelerators (Coral, Jetson, NPUs)
+        - stack: Coral Edge TPU, TensorRT, ONNX Runtime, RKNN
+        - langs: C++, Python, CUDA C
+        - skills: model conversion/quantization, operator support, inference pipelining
+        - roles: Edge AI Engineer, ML Systems Engineer
+    - Edge gateways & compute
+      - Industrial IoT gateways (OPC UA, MQTT, Modbus)
+        - stack: Eclipse Kura, Node-RED, Mosquitto, OPC UA, Azure IoT Edge
+        - langs: C, C++, Python, Java
+        - skills: protocol bridging, data normalization, edge analytics, TLS/PKI
+        - roles: IIoT Engineer, Edge Gateway Developer
+      - Lightweight Kubernetes at edge (K3s, MicroK8s, KubeEdge)
+        - stack: K3s, KubeEdge, MicroK8s, containers, Helm
+        - langs: Go, Python, shell
+        - skills: container orchestration, edge scheduling, offline operation, GitOps
+        - roles: Edge Platform Engineer, DevOps Edge Engineer
+    - LPWAN & wide-area IoT
+      - LoRaWAN / NB-IoT / LTE-M networks
+        - stack: ChirpStack, The Things Network, LoRaWAN MAC, cellular modems
+        - langs: C, C++, Python, Go
+        - skills: LoRaWAN classes/spreading factors, PSM/eDRX, network server, geolocation
+        - roles: IoT Connectivity Engineer, LPWAN Solutions Developer
+    - Smart home protocols
+      - Matter / Thread / Zigbee / Z-Wave
+        - stack: Matter SDK, OpenThread, Zigbee stack, Z-Wave, Home Assistant
+        - langs: C, C++, Python
+        - skills: Matter commissioning/clusters, Thread mesh, border routers, device attestation
+        - roles: Smart Home Firmware Engineer, Connectivity Developer
+    - IoT security & device identity
+      - Secure element / HSM / device attestation / PKI
+        - stack: ATECC608, TPM, OpenTitan, WolfSSL/mbedTLS, EJBCA
+        - langs: C, C++, Rust, Python
+        - skills: secure boot chains, key provisioning, X.509, ECDSA, remote attestation
+        - roles: IoT Security Engineer, Embedded Security Architect
+    - Wearables & low-power devices
+      - Smartwatch / fitness tracker firmware (battery-constrained)
+        - stack: Zephyr, FreeRTOS, BLE stack, PMIC drivers, touch/display drivers
+        - langs: C, C++
+        - skills: ultra-low-power states, battery gauging, BLE, sensor fusion (IMU)
+        - roles: Wearables Firmware Engineer, Consumer Embedded Developer
+
+- Desktop & Native Applications
+  - Office & Productivity Suites
+    - Word Processing
+      - Word processor (WYSIWYG)
+        - stack: Qt, LibreOffice kit, WinUI 3, Tauri + Tiptap/Lexical, WebView2
+        - langs: C++, C#, Rust, TypeScript
+        - skills: rich-text data model, line-breaking/layout engine, OOXML/ODF import-export, track changes via OT/CRDT, spell-check, hyphenation
+        - roles: Productivity Software Engineer, Office Suite Developer, Text Layout Engineer
+      - Collaborative / local-first writing app
+        - stack: Tauri, Electron, Yjs, Automerge, SQLite, WASM
+        - langs: TypeScript, Rust
+        - skills: CRDTs, offline-first sync, conflict resolution, local storage, presence
+        - roles: Collaboration Engineer, Local-first Software Developer
+      - AI writing assistant / smart editor
+        - stack: Tauri, ONNX Runtime, llama.cpp, Whisper.cpp, LangChain, ChromaDB
+        - langs: Rust, TypeScript, Python, C++
+        - skills: LLM inference on-device, RAG, prompt engineering, embeddings, grammar tools
+        - roles: AI Application Engineer, ML-Infused Product Engineer
+    - Spreadsheets
+      - Spreadsheet engine (formula/calc)
+        - stack: C++/Qt (LibreOffice Calc), Rust (IronCalc), WebAssembly, Canvas/WebGL grid
+        - langs: C++, Rust, TypeScript
+        - skills: formula parser/compiler, dependency graph + topological sort, recalc engine, XLSX/ODS parsers, number formatting
+        - roles: Spreadsheet Engine Developer, Computational Tools Engineer
+      - Data-grid / financial modeling app
+        - stack: Electron, AG Grid, TanStack Table, WinUI, Python backends
+        - langs: TypeScript, C#, Python
+        - skills: virtualized grids, pivot tables, charting, numerical computing, CSV/Parquet IO
+        - roles: FinTech Desktop Developer, Data Tooling Engineer
+      - Spreadsheet with embedded scripting
+        - stack: QuickJS/JavaScriptCore, Lua, Python, Tauri
+        - langs: TypeScript, Rust, Lua, Python
+        - skills: sandboxed scripting, worksheet UDFs, macro recorder, object model
+        - roles: Extensibility Engineer, Developer Tools Engineer
+    - Presentations / Slideshows
+      - Slide editor (WYSIWYG)
+        - stack: Qt, LibreOffice Impress, Konva.js/Fabric.js canvas, Reveal.js + Tauri
+        - langs: C++, TypeScript
+        - skills: slide layout model, shape/vector rendering, PPTX/ODP, animations/transitions, master slides
+        - roles: Presentation Software Engineer, Creative Tools Developer
+      - Slideshow / teleprompter renderer
+        - stack: Tauri, Electron, Skia, GPU canvas, multi-display APIs
+        - langs: Rust, TypeScript, C++
+        - skills: GPU rendering, presenter mode, multi-monitor, live preview, timing control
+        - roles: Media Tooling Developer, Presentation Engineer
+  - Text Editors & IDEs
+    - Code Editors
+      - Text editor core
+        - stack: Electron, Tauri, Zed (Rust + GPUI), Neovim (C/Lua), Qt
+        - langs: Rust, TypeScript, C, C++, Lua
+        - skills: piece-table/rope buffers, Tree-sitter incremental parsing, syntax highlighting, LSP client, plugin architecture
+        - roles: Editor/Tools Engineer, Developer Experience Engineer
+      - Lightweight modal editor (Vim/Helix-style)
+        - stack: C, Rust, Lua, Tree-sitter, Crossterm terminal UI
+        - langs: C, Rust, Lua
+        - skills: modal editing, buffer/mark model, command composition, async job control, keymap DSL
+        - roles: Terminal Tools Developer, Systems Engineer
+      - AI code assistant / IDE plugin
+        - stack: VS Code extension API, LSP, Tree-sitter, llama.cpp/ONNX, MCP
+        - langs: TypeScript, Rust, Python
+        - skills: AST manipulation, code completion, embeddings/RAG, inline chat, code refactor agents
+        - roles: Developer Tools Engineer, AI Tooling Engineer
+    - Full IDEs
+      - Integrated development environment
+        - stack: IntelliJ Platform (Kotlin/JVM), Eclipse RCP, Qt, VS Code
+        - langs: Kotlin, Java, TypeScript, C++
+        - skills: language servers, project model, debugger adapters, refactoring engine, build-system integration
+        - roles: IDE Developer, Programming Tools Engineer
+      - Debugger / profiler frontend
+        - stack: Electron, Qt, Chrome DevTools Protocol, Debug Adapter Protocol
+        - langs: TypeScript, C++, Rust
+        - skills: breakpoints/watch, memory inspection, sampling profilers, flame graphs, call stacks
+        - roles: Developer Tools Engineer, Performance Engineer
+      - REPL / notebook-style coding environment
+        - stack: Electron, Jupyter/IPython kernel, Monaco Editor, ZeroMQ
+        - langs: TypeScript, Python, Rust
+        - skills: kernel protocol, notebook format (ipynb), rich output MIME, interactive widgets
+        - roles: Data Tooling Developer, Developer Experience Engineer
+    - Terminal Editors / TUI
+      - Terminal-based IDE (Emacs/Helix-style)
+        - stack: Rust, Emacs Lisp + C core, terminfo, Crossterm/Ratatui
+        - langs: Rust, C, Lisp
+        - skills: TUI rendering, LSP, keybinding systems, extension/package model, buffer undo/redo
+        - roles: Terminal Tools Developer, Systems Engineer
+  - Note-taking & Knowledge Management
+    - Markdown / Linked Notes
+      - Obsidian-style knowledge base
+        - stack: Electron, CodeMirror 6, SQLite/IndexedDB, file-system watchers
+        - langs: TypeScript, JavaScript, Rust
+        - skills: markdown parsing, backlinks/wiki-links, graph view, full-text search (FTS5), plugin API, local-first sync
+        - roles: Knowledge App Developer, Productivity Software Engineer
+      - PKM / Zettelkasten with graph view
+        - stack: Tauri, D3.js/Force-graph, SQLite, CRDT sync (Yjs/Automerge)
+        - langs: TypeScript, Rust
+        - skills: graph algorithms, backlink resolution, canvas/graph rendering, offline sync, tag ontology
+        - roles: PKM Tool Developer, Knowledge Systems Engineer
+      - Digital garden / publishing notes
+        - stack: Astro/Eleventy + Tauri, MDX, git-based sync
+        - langs: TypeScript, Rust, JavaScript
+        - skills: static site generation, MDX, git workflows, publishing pipelines
+        - roles: Tooling Developer, Full-stack Engineer
+    - Outliners / Whiteboards
+      - Infinite-canvas whiteboard
+        - stack: Canvas/Skia/WebGL, Tiptap, Yjs, WebRTC
+        - langs: TypeScript, Rust
+        - skills: spatial indexing (R-tree), canvas rendering, CRDTs, multiplayer sync, selection/hand tools
+        - roles: Collaborative Tools Engineer, Creative Tools Developer
+      - Outliner / bullet-journal app
+        - stack: Electron, React/Vue, SQLite, local storage
+        - langs: TypeScript, Rust
+        - skills: tree data structures, drag-and-drop, keyboard-first UX, cross-device sync
+        - roles: Productivity App Developer
+  - PDF & Document Tools
+    - PDF Viewers
+      - PDF renderer / viewer
+        - stack: PDFium, MuPDF, Poppler, pdf.js, WebAssembly
+        - langs: C++, C, Rust, TypeScript
+        - skills: PDF spec (ISO 32000), font embedding/CID, color spaces, incremental rasterization, text extraction
+        - roles: Document Rendering Engineer, Graphics Engineer
+      - Annotation / markup tool
+        - stack: Electron, pdf.js, Tauri + pdfium, Ink APIs
+        - langs: TypeScript, Rust, C++
+        - skills: annotation model, ink/highlight, AcroForm forms, digital signatures, redaction
+        - roles: Document Tools Developer, Productivity Software Engineer
+    - PDF Editors / Document Processing
+      - PDF editor (merge/split/reorder)
+        - stack: qpdf, iText, PDFBox, pikepdf, MuPDF, Ghostscript
+        - langs: Java, C#, Python, C++
+        - skills: page tree manipulation, object streams, xref tables, encryption, compression
+        - roles: Document Processing Engineer, PDF Developer
+      - OCR / document scanning
+        - stack: Tesseract, PaddleOCR, ONNX, OpenCV, pdfium
+        - langs: C++, Python, Rust
+        - skills: OCR, layout analysis, image preprocessing, hOCR/searchable PDF, PDF/A
+        - roles: Computer Vision Engineer, Document Intelligence Engineer
+      - Forms & e-signature tool
+        - stack: Electron, pdf-lib, iText, PKCS#11/HSM, web crypto
+        - langs: TypeScript, Java, C#
+        - skills: AcroForm/XFA, digital signatures (PAdES), certificate chains, field validation
+        - roles: Document Security Engineer, E-signature Developer
+  - Raster & Photo Editors
+    - Photo Editing
+      - Raster photo editor
+        - stack: Qt, GTK (GIMP), Skia, WebGPU/Metal, OpenGL
+        - langs: C++, C, Rust, TypeScript
+        - skills: image buffers, ICC color management, blending modes, non-destructive layers, GPU shaders, selection tools
+        - roles: Imaging Software Engineer, Graphics Engineer
+      - RAW photo processor
+        - stack: LibRaw, DCRaw, OpenCL/Compute, Qt, metal/vulkan
+        - langs: C++, Rust
+        - skills: demosaicing, white balance, tone mapping, color science, EXIF/XMP, lens correction
+        - roles: Camera Software Engineer, Imaging Pipeline Engineer
+      - HDR / panorama stitcher
+        - stack: OpenCV, OpenImageIO, Hugin, GPU compute
+        - langs: C++, Python, Rust
+        - skills: feature detection/matching, homography, exposure fusion, tone mapping, projective transforms
+        - roles: Computational Photography Engineer
+    - Digital Painting
+      - Painting app (stylus)
+        - stack: Qt, Skia, WinUI + Windows Ink, Wintab/Wacom API, Metal
+        - langs: C++, Rust, C#
+        - skills: brush engine, pressure/tilt input, canvas tiling, blending, color mixing, GPU brushes
+        - roles: Digital Art Tool Developer, Graphics Engineer
+      - Pixel art / sprite editor
+        - stack: Electron, Tauri, Godot, Rust (macroquad)
+        - langs: TypeScript, Rust
+        - skills: indexed palettes, sprite sheets, animation timelines, tilemaps, palette swapping
+        - roles: Game Tooling Developer, Pixel Art Tool Engineer
+  - Vector & Design Tools
+    - Vector Editors
+      - SVG / vector editor
+        - stack: Qt, Skia, Inkscape (C++/GTK), lib2geom, Web Canvas
+        - langs: C++, TypeScript, Rust
+        - skills: bezier curves, path boolean operations, node editing, SVG/CSS rendering, snapping, transforms
+        - roles: Design Tool Engineer, Graphics Engineer
+      - UI/UX design tool (Figma-style)
+        - stack: WebAssembly, WebGL, Canvas, Tauri/Electron, Yjs
+        - langs: TypeScript, Rust, C++
+        - skills: layout systems, auto-layout/constraints, design tokens, multiplayer CRDT, plugin API
+        - roles: Design Tool Engineer, Creative Tools Developer
+    - Diagramming / Technical Drawing
+      - Diagram editor (flowcharts/UML)
+        - stack: mxGraph/JointJS/Mermaid, Electron, Tauri, Excalidraw
+        - langs: TypeScript, JavaScript
+        - skills: graph layout (Dagre/ELK), shape libraries, connector routing, undo/redo model
+        - roles: Diagramming Tool Developer, Product Engineer
+      - CAD-style 2D drafting
+        - stack: Qt, LibreCAD, OpenCascade (2D), dxflib
+        - langs: C++, Python
+        - skills: DXF/DWG parsing, snap/grid, dimensioning, layers/blocks, geometric primitives
+        - roles: 2D CAD Developer, Drafting Tool Engineer
+  - 3D Modeling & CAD
+    - Parametric CAD
+      - Parametric / history-based CAD (FreeCAD-style)
+        - stack: OpenCascade (OCCT), Qt, Coin3D, Python bindings
+        - langs: C++, Python, Rust
+        - skills: BREP/CSG geometry, geometric constraint solving, NURBS, feature history tree, tessellation
+        - roles: CAD Software Engineer, Computational Geometry Engineer
+      - Constraint solver / sketcher
+        - stack: SolveSpace, PlaneGCS, Eigen, Qt
+        - langs: C++, Rust
+        - skills: geometric constraint solving, sketch inference, dimensional constraints, Jacobian solvers
+        - roles: Geometry/Kernel Engineer, CAD Developer
+      - Direct / push-pull modeler (SketchUp-style)
+        - stack: OpenGL/WebGL, WebAssembly, Tauri, C++
+        - langs: TypeScript, C++, Rust
+        - skills: mesh editing, push/pull operations, snapping/inference, scene graph
+        - roles: CAD Tool Engineer, 3D Tooling Developer
+    - Mesh Modeling & Sculpting
+      - Mesh modeling / sculpting (Blender-style)
+        - stack: Blender (C++/Python), OpenGL/Vulkan/Metal, OpenSubdiv, GPU compute
+        - langs: C++, Python, Rust
+        - skills: half-edge mesh structures, subdivision surfaces, dynamic topology, brush engines, GPU compute shaders
+        - roles: DCC Tool Developer, Graphics/Rendering Engineer
+      - Procedural modeling / geometry nodes
+        - stack: Blender Geometry Nodes, Houdini (C++), Rust, wgpu
+        - langs: C++, Python, Rust
+        - skills: node graphs, procedural generation, mesh operations, dataflow evaluation, attributes/fields
+        - roles: Procedural Tool Developer, Technical Director (TD)
+    - BIM / AEC
+      - BIM authoring tool
+        - stack: Qt, OCCT, IfcOpenShell (IFC), Unity/Unreal for visualization
+        - langs: C++, C#, Python
+        - skills: IFC schema, parametric families, clash detection, GIS/BIM data, level of detail
+        - roles: BIM Software Engineer, AEC Tool Developer
+    - Rendering
+      - Offline / path-traced renderer
+        - stack: Embree, OptiX, CUDA, OSL, Cycles/LuxCore, Metal
+        - langs: C++, CUDA/HLSL, Python
+        - skills: path tracing, BVH acceleration, BSDF/material models, denoising, importance sampling
+        - roles: Rendering Engineer, Graphics Engineer
+      - Real-time viewport / game-engine renderer
+        - stack: Vulkan, Metal, DirectX 12, WebGPU, wgpu
+        - langs: C++, Rust, HLSL/GLSL
+        - skills: rasterization, PBR, shadow mapping, GI, frame graphs, asset streaming
+        - roles: Graphics Programmer, Engine Developer
+  - EDA / PCB & Engineering Tools
+    - PCB Design
+      - PCB layout / EDA suite (KiCad-style)
+        - stack: Qt, wxWidgets, OCCT, custom OpenGL canvas
+        - langs: C++, Python
+        - skills: routing algorithms, DRC, netlist/schematic data model, Gerber/Excellon output, footprint libraries
+        - roles: EDA Software Engineer, PCB Tool Developer
+      - Schematic capture
+        - stack: Qt, custom canvas, SPICE netlist export
+        - langs: C++, Python
+        - skills: schematic data model, netlist generation, symbol libraries, ERC, hierarchical sheets
+        - roles: EDA Tools Developer
+      - Autorouter / interactive router
+        - stack: C++, Qt, OpenGL, spatial data structures
+        - langs: C++, Rust
+        - skills: maze routing, A* search, obstacle avoidance, via optimization, DRC-aware routing
+        - roles: EDA Algorithms Engineer, Routing Developer
+    - Simulation / Analysis
+      - Circuit simulator (SPICE)
+        - stack: ngspice, Xyce, C/C++, Qt, Rust
+        - langs: C, C++, Rust
+        - skills: modified nodal analysis, transient analysis, sparse matrix solvers, device models
+        - roles: Simulation Engineer, Numerical Software Developer
+      - FPGA / HDL tooling
+        - stack: Yosys, Verilator, nextpnr, Qt, Rust
+        - langs: C++, Verilog/VHDL, Rust, Python
+        - skills: HDL synthesis, place-and-route, netlist, timing analysis, formal verification
+        - roles: EDA Developer, FPGA Tooling Engineer
+    - CAE / FEA
+      - FEA/CFD pre-post processor
+        - stack: VTK, Qt, OpenCascade, ParaView, OpenFOAM
+        - langs: C++, Python
+        - skills: meshing (tet/hex), FEM solvers, post-processing, scientific visualization, boundary conditions
+        - roles: CAE Software Engineer, Scientific Computing Developer
+  - Audio (DAWs)
+    - Digital Audio Workstations
+      - DAW (multitrack)
+        - stack: JUCE, Qt, VST3/AU/CLAP, ASIO/CoreAudio/WASAPI
+        - langs: C++, Rust
+        - skills: real-time audio graph, ring buffers, lock-free DSP, plugin hosting, MIDI, timeline/automation
+        - roles: Audio Software Engineer, DAW Developer
+      - Audio / wave editor
+        - stack: JUCE, Qt, SoX, libsndfile
+        - langs: C++, Rust
+        - skills: PCM buffers, spectrogram rendering, resampling, effects chain, destructive/non-destructive editing
+        - roles: Audio Tools Developer, DSP Engineer
+      - Music notation / scoring editor
+        - stack: Qt, MusicXML, LilyPond, Qt/Pango text layout
+        - langs: C++, Python
+        - skills: MusicXML, notation layout (engraving), MIDI playback, engraving rules
+        - roles: Music Software Engineer, Notation Tool Developer
+    - Plugins & Instruments
+      - VST/AU/CLAP plugin & synthesizer
+        - stack: JUCE, iPlug2, CLAP, Faust, Rust (nih-plug)
+        - langs: C++, Rust, C
+        - skills: DSP (oscillators, filters, FFT), real-time processing, plugin ABI, custom GUI
+        - roles: DSP Engineer, Audio Plugin Developer
+      - Audio engine / framework
+        - stack: PortAudio, RtAudio, Cpal, JUCE, Rust
+        - langs: C++, Rust, C
+        - skills: low-latency audio, sample-rate conversion, lock-free queues, device enumeration, resampling
+        - roles: Audio Systems Engineer, Audio Infrastructure Developer
+  - Video Editing
+    - Non-Linear Editors
+      - NLE (multitrack)
+        - stack: Qt (Shotcut/Kdenlive), MLT, GStreamer, FFmpeg, GPU (Metal/Vulkan/OpenCL)
+        - langs: C++, C, Rust
+        - skills: timeline/playback engine, frame-accurate seeking, effects graph, codec handling, GPU processing
+        - roles: Video Software Engineer, NLE Developer
+      - Motion graphics / titles
+        - stack: Qt, OpenGL/Vulkan, Skia, After Effects SDK, Bodymovin/Lottie
+        - langs: C++, Rust, TypeScript
+        - skills: keyframing, expression evaluation, compositing, shaders, 2D animation, vector rendering
+        - roles: Motion Graphics Tool Developer, Creative Tools Engineer
+      - Color grading tool (DaVinci-style)
+        - stack: Qt, OpenColorIO, CUDA/Metal, custom GPU color pipelines
+        - langs: C++, Python
+        - skills: color science, 3D LUTs, node-based grading, scopes (waveform/vectorscope), ACES
+        - roles: Color Pipeline Engineer, Video Tool Developer
+    - Media Processing / Effects
+      - Video effect plugin (OFX/OpenFX)
+        - stack: OpenFX SDK, CUDA/OpenCL, Metal, Vulkan
+        - langs: C++, Rust, HLSL/GLSL
+        - skills: GPU compute, temporal filters, motion estimation, color science, plugin ABI
+        - roles: Video Effects Engineer, GPU Engineer
+  - VFX / Compositing
+    - Node Compositors
+      - Node-based compositor (Nuke-style)
+        - stack: Qt, OpenColorIO, OpenEXR, CUDA/OptiX, GPU
+        - langs: C++, Python, Rust
+        - skills: node graphs, EXR/half-float pipelines, ACES color management, deep compositing, parallel evaluation
+        - roles: VFX Software Engineer, Compositing Tool Developer
+    - 3D Animation & Simulation
+      - FX simulation (Houdini-style)
+        - stack: Houdini (C++), OpenVDB, OpenCL/CUDA, Qt, USD
+        - langs: C++, Python
+        - skills: particle/fluid simulation, VDB volumes, procedural SOPs, DOP networks, USD interchange
+        - roles: FX Technical Director, Simulation Developer, DCC Tool Engineer
+      - 3D DCC suite (Blender/Maya-style)
+        - stack: C++/Python APIs, OpenGL/Vulkan, USD, Alembic, OpenSubdiv
+        - langs: C++, Python
+        - skills: scene graph, deformer/skinning, animation curves, rigging, plugin SDK
+        - roles: DCC Tool Developer, Character TD, Pipeline Developer
+  - Desktop Communication
+    - Videocall / Conferencing
+      - Videoconferencing client
+        - stack: Electron/Tauri, libwebrtc, GStreamer, Qt, Jitsi
+        - langs: C++, TypeScript, Rust
+        - skills: WebRTC stack, SFU/MCU, screen capture, noise suppression (RNNoise), AV sync, NAT traversal
+        - roles: Real-Time Communication Engineer, Video Conferencing Developer
+      - Screen recording / streaming (OBS-style)
+        - stack: Qt, libobs, FFmpeg, DirectShow/AVFoundation/PipeWire, GPU encoders (NVENC/AMF/VideoToolbox)
+        - langs: C, C++, Rust
+        - skills: capture APIs, encoder pipelines, scene composition, RTMP/WebRTC output, filters/sources
+        - roles: Streaming Software Engineer, Media Tool Developer
+      - Remote desktop / control
+        - stack: Qt, WebRTC, Virtual channels, FFmpeg, TLS/QUIC
+        - langs: C++, Rust
+        - skills: screen capture, input injection, video/audio codecs, low-latency transport, security
+        - roles: Remote Desktop Engineer, Systems Developer
+    - Chat Clients
+      - Native chat client
+        - stack: Tauri/Electron, Matrix-Rust-SDK, Qt, GTK, libsignal
+        - langs: Rust, TypeScript, C++
+        - skills: E2EE (Olm/Megolm/Signal protocol), real-time messaging, push notifications, local storage
+        - roles: Messaging Engineer, Desktop Client Developer
+    - Email Clients
+      - Email client
+        - stack: Qt/GTK/Electron, MailKit, mail-parser, SQLite, Xapian
+        - langs: C++, C#, Rust, TypeScript
+        - skills: IMAP/SMTP, MIME parsing, full-text search, PGP encryption, message threading, calendar (CalDAV)
+        - roles: Email Software Engineer, Productivity App Developer
+  - File Managers / Terminals / Launchers
+    - File Managers
+      - File manager
+        - stack: Qt, GTK, Tauri/Rust, Node.js (Electron/nw.js)
+        - langs: C++, Rust, TypeScript
+        - skills: filesystem APIs (inotify/FSEvents/ReadDirectoryChangesW), virtual file systems, thumbnailing, search, plugin model
+        - roles: Systems Tools Developer, Desktop Software Engineer
+      - Dual-pane / power-user file manager
+        - stack: Rust, Qt, Go, terminal UI
+        - langs: Rust, C++, Go
+        - skills: directory traversal, batch operations, archive handling, terminal integration, custom keymaps
+        - roles: Productivity Tool Developer, Systems Engineer
+    - Terminals
+      - Terminal emulator
+        - stack: Rust (Alacritty/WezTerm), GTK/VTE, Electron (xterm.js)
+        - langs: Rust, C, TypeScript
+        - skills: PTY handling, VT escape sequences, GPU text rendering, font shaping (HarfBuzz), ligatures
+        - roles: Terminal Software Engineer, Systems Developer
+    - Launchers
+      - App launcher / spotlight-style
+        - stack: Rust, Electron/Tauri, SQLite, fuzzy matcher (fzf/Skim)
+        - langs: Rust, TypeScript, Go
+        - skills: fuzzy search, plugin system, index building, IPC, clipboard history
+        - roles: Desktop Tools Engineer, Productivity Tool Developer
+  - Desktop Publishing
+    - DTP / Page Layout
+      - Page layout / DTP (InDesign-style)
+        - stack: Qt, Scribus (C++/Qt), Skia, HarfBuzz, PDF output engine
+        - langs: C++, Python
+        - skills: text flow/layout, grids, master pages, color management, PDF/X, imposition, linked assets
+        - roles: DTP Software Engineer, Layout Engine Developer
+      - Typesetting (LaTeX-style)
+        - stack: TeX engines (LuaTeX/XeTeX), HarfBuzz, fonttools, OpenType
+        - langs: C, C++, Lua, Python
+        - skills: Knuth-Plass line breaking, hyphenation, ligatures, font shaping, BibTeX, math typesetting
+        - roles: Typesetting Engineer, Document Tools Developer
+      - E-book / reflowable layout
+        - stack: WebKit/Blink rendering, EPUB libraries, Tauri
+        - langs: TypeScript, Rust, C++
+        - skills: EPUB3 format, reflowable layout, CSS paged media, accessibility (WCAG)
+        - roles: Publishing Tools Engineer, Document Developer
+  - Media Players & Converters
+    - Media Players
+      - Media player (VLC/mpv-style)
+        - stack: libmpv, FFmpeg, Qt/GTK, GStreamer, GPU decode (VAAPI/D3D11VA/VideoToolbox)
+        - langs: C, C++, Rust
+        - skills: demuxing/decoding pipelines, hardware acceleration, subtitles (ASS/SSA), playlist, streaming protocols (HLS/DASH)
+        - roles: Multimedia Software Engineer, Player Developer
+      - Music player / library manager
+        - stack: Electron/Tauri, Rust, SQLite, taglib/Mutagen, musicbrainz
+        - langs: Rust, TypeScript, C++
+        - skills: metadata/tagging, gapless playback, library DB, replay gain, scrobbling APIs
+        - roles: Audio App Developer, Media Tooling Engineer
+    - Converters / Transcoders
+      - Media transcoder (HandBrake-style)
+        - stack: FFmpeg/libav, HandBrake (C), Qt, GPU encoders (NVENC/QSV/VCE)
+        - langs: C, C++, Rust
+        - skills: codec params (x264/x265/AV1), container muxing, rate control, filters, batch processing
+        - roles: Codec Engineer, Media Pipeline Developer
+      - Subtitle / caption tool
+        - stack: Electron/Tauri, FFmpeg, libass, Whisper.cpp
+        - langs: TypeScript, Rust, C++
+        - skills: subtitle formats (SRT/VTT/ASS), timing sync, ASR integration, waveform display
+        - roles: Accessibility Tool Developer, Media Tooling Engineer
+
+- Web & Internet
+  - Browsers & Browser Engines
+    - Rendering Engines
+      - Blink (Chromium)
+        - stack: Blink, Chromium, Skia, V8, ANGLE
+        - langs: C++, Rust
+        - skills: layout & paint pipeline, compositing, HTML/CSS spec compliance, memory & crash safety
+        - roles: Rendering Engineer, Browser Platform Engineer
+      - Gecko (Firefox)
+        - stack: Gecko, SpiderMonkey, Servo components, WebRender
+        - langs: C++, Rust, JavaScript
+        - skills: reflow & style resolution, GPU compositing, web-platform-tests, fuzzing
+        - roles: Browser Engineer, Rust Systems Engineer
+      - WebKit (Safari/WebViews)
+        - stack: WebKit, JavaScriptCore, CoreGraphics, WPE
+        - langs: C++, Objective-C, C
+        - skills: web-compat debugging, scroll & rendering perf, mobile WebView integration
+        - roles: WebKit Engineer, iOS/macOS Platform Engineer
+      - Servo (experimental)
+        - stack: Servo, WebRender, style engine, layout crates
+        - langs: Rust
+        - skills: parallel layout, CSS cascade, memory safety, contribution to open-source engine
+        - roles: Rust Browser Engineer, Graphics/Systems Engineer
+    - JavaScript Engines
+      - V8
+        - stack: V8, TurboFan, Ignition, Maglev
+        - langs: C++, JavaScript, WASM
+        - skills: JIT compilation, garbage collection, bytecode, inline caching
+        - roles: Compiler Engineer, Runtime/VM Engineer
+      - SpiderMonkey
+        - stack: SpiderMonkey, IonMonkey, WarpBuilder
+        - langs: C++, Rust, JavaScript
+        - skills: optimizing compilers, GC heuristics, embedding APIs
+        - roles: JS Engine Engineer, Compiler Engineer
+      - JavaScriptCore
+        - stack: JavaScriptCore, LLInt, DFG/FTL JIT
+        - langs: C++, C
+        - skills: tiered JIT, GC, WebAssembly, Web Inspector integration
+        - roles: JS Runtime Engineer, WebKit Engineer
+    - Browsers & Forks
+      - Chromium-based browsers (Chrome, Edge, Brave, Opera, Vivaldi, Arc)
+        - stack: Chromium, CEF, extensions platform, Chromium OS
+        - langs: C++, TypeScript, Rust
+        - skills: fork maintenance, privacy & security hardening, feature flags, telemetry
+        - roles: Browser Developer, Chromium Contributor, Privacy Engineer
+      - Firefox & forks (LibreWolf, Waterfox)
+        - stack: Gecko, Mozilla platform, Rust
+        - langs: C++, Rust, JavaScript
+        - skills: privacy features, add-on system, build engineering
+        - roles: Mozilla Engineer, Open-Source Browser Maintainer
+      - Text-mode & headless browsers
+        - stack: Lynx, w3m, Chrome Headless, Playwright, Puppeteer
+        - langs: C, TypeScript, JavaScript
+        - skills: DOM-free rendering, network automation, accessibility parsing
+        - roles: Automation Engineer, CLI Tooling Developer
+      - Embedded/WebView browsers
+        - stack: WKWebView, Android WebView, CEF, Electron, WebView2
+        - langs: C++, Objective-C, Java/Kotlin, C#
+        - skills: app-browser bridge, sandboxing, session & cookie handling
+        - roles: Desktop App Engineer, Mobile Framework Engineer
+    - Browser Extensions
+      - Manifest V3 extensions
+        - stack: Chrome Extension APIs, WebExtensions, service workers, Declarative Net Request
+        - langs: TypeScript, JavaScript, HTML/CSS
+        - skills: background service workers, content scripts, permission model, message passing
+        - roles: Extension Developer, Browser Tooling Engineer
+      - DevTools extensions & panels
+        - stack: Chrome DevTools Protocol, React DevTools, Vue DevTools
+        - langs: TypeScript, JavaScript
+        - skills: DevTools Protocol, profiling, debugging APIs, custom panels
+        - roles: Developer Tools Engineer, DX Engineer
+      - Privacy & ad-blocking extensions
+        - stack: uBlock Origin, declarativeNetRequest, filter lists (EasyList)
+        - langs: JavaScript, TypeScript
+        - skills: network filtering rules, privacy threat modeling, content blocking
+        - roles: Privacy Engineer, Extension Security Engineer
+      - Cross-browser extension tooling
+        - stack: Plasmo, WXT, CRXJS, web-ext
+        - langs: TypeScript, JavaScript
+        - skills: cross-browser API shims, build & publish automation, store compliance
+        - roles: Extension Engineer, Tooling Engineer
+  - Frontend
+    - Rendering Paradigms
+      - Single-Page Applications (SPA)
+        - stack: React, Vue, Svelte, Angular, Vite
+        - langs: TypeScript, JavaScript
+        - skills: client-side routing, virtual DOM/reactivity, state management, code splitting
+        - roles: Frontend Developer, SPA Engineer
+      - Server-Side Rendering (SSR)
+        - stack: Next.js, Nuxt, SvelteKit, Remix, Astro
+        - langs: TypeScript, JavaScript
+        - skills: hydration, streaming SSR, data fetching, cache & revalidation
+        - roles: Full-Stack Frontend Developer, React/Next.js Engineer
+      - Static Site Generation (SSG)
+        - stack: Astro, Next.js, Gatsby, Hugo, Eleventy, Jekyll
+        - langs: TypeScript, JavaScript, Go, Ruby
+        - skills: build-time data, incremental static regeneration, image & asset pipelines
+        - roles: Frontend Developer, Static Site Developer
+      - Multi-Page Applications (MPA)
+        - stack: Astro, server-rendered templates (Jinja/Blade/EJS), HTMX
+        - langs: HTML, JavaScript, TypeScript, Python, PHP
+        - skills: server routing, progressive enhancement, form POST flows
+        - roles: Web Developer, Full-Stack Developer
+      - Islands architecture & partial hydration
+        - stack: Astro Islands, Qwik, Marko, Fresh (Deno)
+        - langs: TypeScript, JavaScript
+        - skills: selective hydration, resumability, edge delivery
+        - roles: Frontend Performance Engineer, Framework Engineer
+    - Frameworks & Libraries
+      - React ecosystem
+        - stack: React, React Server Components, Redux/Zustand/Jotai, TanStack Query
+        - langs: TypeScript, JavaScript
+        - skills: hooks, concurrent rendering, RSC streaming, memoization
+        - roles: React Developer, Frontend Engineer
+      - Vue ecosystem
+        - stack: Vue 3, Vite, Pinia, Vue Router, Nuxt
+        - langs: TypeScript, JavaScript
+        - skills: Composition API, reactivity, single-file components, SSR
+        - roles: Vue Developer, Frontend Engineer
+      - Angular ecosystem
+        - stack: Angular, RxJS, NgRx, Angular CLI, Nx
+        - langs: TypeScript
+        - skills: dependency injection, signals, reactive forms, monorepo tooling
+        - roles: Angular Developer, Enterprise Frontend Engineer
+      - Svelte ecosystem
+        - stack: Svelte, SvelteKit, Runes, Vite
+        - langs: TypeScript, JavaScript
+        - skills: compile-time reactivity, stores, transitions/animations
+        - roles: Svelte Developer, Frontend Engineer
+      - Lightweight/compile-time frameworks
+        - stack: SolidJS, Qwik, Preact, Lit
+        - langs: TypeScript, JavaScript
+        - skills: fine-grained reactivity, web components, minimal bundle discipline
+        - roles: Frontend Engineer, Performance Engineer
+      - Web Components
+        - stack: Custom Elements, Shadow DOM, Lit, Stencil, WebC
+        - langs: TypeScript, JavaScript
+        - skills: shadow DOM encapsulation, design systems, cross-framework components
+        - roles: Design System Engineer, UI Platform Engineer
+    - State & Data
+      - Client state management
+        - stack: Redux Toolkit, Zustand, Jotai, Pinia, NgRx, XState
+        - langs: TypeScript, JavaScript
+        - skills: immutable updates, selectors, normalization, state machines
+        - roles: Frontend Engineer, State Architecture Specialist
+      - Server state & caching
+        - stack: TanStack Query, SWR, RTK Query, Apollo Client, Relay
+        - langs: TypeScript, JavaScript
+        - skills: cache invalidation, optimistic updates, pagination & infinite scroll
+        - roles: Frontend Engineer, Data-Fetching Specialist
+      - Forms & validation
+        - stack: React Hook Form, Zod, Yup, Formik, VeeValidate
+        - langs: TypeScript, JavaScript
+        - skills: schema validation, controlled/uncontrolled forms, accessibility
+        - roles: Frontend Developer, UI Engineer
+    - Styling & UI
+      - CSS methodologies & preprocessors
+        - stack: Sass, Less, PostCSS, Tailwind CSS, CSS Modules
+        - langs: CSS, SCSS, TypeScript
+        - skills: responsive design, design tokens, BEM/utility-first, theming
+        - roles: UI Developer, CSS Specialist
+      - Component libraries & design systems
+        - stack: shadcn/ui, MUI, Chakra UI, Radix UI, Headless UI, Ant Design
+        - langs: TypeScript, JavaScript
+        - skills: component API design, accessibility (ARIA), token-driven theming
+        - roles: Design System Engineer, UI Component Engineer
+      - Animation & motion
+        - stack: GSAP, Framer Motion, Lottie, CSS animations, Theatre.js
+        - langs: TypeScript, JavaScript
+        - skills: spring/tween animation, 60fps perf, SVG motion, scroll-driven animation
+        - roles: Creative Developer, Motion Engineer
+      - Data visualization
+        - stack: D3, Observable Plot, ECharts, Chart.js, Recharts, WebGL/Three.js
+        - langs: TypeScript, JavaScript
+        - skills: scales & layouts, SVG/Canvas/WebGL rendering, interactivity
+        - roles: Data Visualization Engineer, Frontend Engineer
+    - Build & Performance
+      - Bundlers & build tools
+        - stack: Vite, webpack, esbuild, Rollup, Turbopack, Rspack
+        - langs: TypeScript, JavaScript, Rust (plugin dev)
+        - skills: code splitting, tree shaking, HMR, plugin writing, module graphs
+        - roles: Build Engineer, Frontend Tooling Engineer
+      - Web performance optimization
+        - stack: Lighthouse, WebPageTest, Core Web Vitals, Sentry, Profiler
+        - langs: JavaScript, TypeScript
+        - skills: LCP/INP/CLS tuning, lazy loading, caching, critical-path optimization
+        - roles: Web Performance Engineer, Frontend Optimization Specialist
+      - Accessibility (a11y)
+        - stack: axe-core, Lighthouse a11y, WAI-ARIA, screen readers (NVDA/VoiceOver)
+        - langs: HTML, JavaScript, TypeScript
+        - skills: ARIA patterns, keyboard navigation, WCAG conformance, semantic HTML
+        - roles: Accessibility Engineer, Inclusive UI Engineer
+      - Internationalization (i18n) & localization (l10n)
+        - stack: ICU MessageFormat, FormatJS, i18next, Lingui, CLDR
+        - langs: TypeScript, JavaScript
+        - skills: plural rules, RTL layout, locale negotiation, translation pipelines
+        - roles: i18n Engineer, Frontend Developer
+    - WebAssembly in the browser
+      - WASM & WASI modules
+        - stack: WebAssembly, WASI, Wasmtime (browser), Emscripten
+        - langs: Rust, C, C++, AssemblyScript, Go
+        - skills: memory model, JS/WASM interop, SIMD, threads
+        - roles: WebAssembly Engineer, Systems-to-Web Engineer
+      - WASM compile targets & tooling
+        - stack: Emscripten, wasm-bindgen, wasm-pack, Binaryen, WASI SDK
+        - langs: Rust, C, C++, Zig
+        - skills: compile toolchains, size optimization, WebGL/audio via WASM
+        - roles: Compiler/Porting Engineer, Performance Engineer
+  - Backend
+    - Runtimes & Languages
+      - Node.js
+        - stack: Node.js, Express, Fastify, NestJS, Koa
+        - langs: JavaScript, TypeScript
+        - skills: event loop, streams, clustering, npm ecosystem, worker threads
+        - roles: Backend Developer, Node.js Engineer
+      - Deno
+        - stack: Deno, Deno Deploy, Fresh, Hono, std library
+        - langs: TypeScript, JavaScript
+        - skills: secure-by-default permissions, built-in tooling, edge deploy
+        - roles: TypeScript Backend Engineer, Deno Developer
+      - Bun
+        - stack: Bun runtime, Bun bundler/test runner, Elysia
+        - langs: TypeScript, JavaScript
+        - skills: high-throughput IO, native SQLite, fast startup
+        - roles: Backend Engineer, Runtime Engineer
+      - Python web
+        - stack: Django, FastAPI, Flask, Litestar, SQLAlchemy, uv
+        - langs: Python
+        - skills: ORMs, async (asyncio), type hints, migrations, admin interfaces
+        - roles: Python Developer, Backend Engineer
+      - Go
+        - stack: Go, net/http, Gin, Echo, Fiber, chi, GORM
+        - langs: Go
+        - skills: goroutines & channels, interfaces, profiling (pprof), static binaries
+        - roles: Go Developer, Backend Engineer
+      - Java/Kotlin (JVM)
+        - stack: Spring Boot, Quarkus, Micronaut, Ktor, Hibernate
+        - langs: Java, Kotlin
+        - skills: dependency injection, JPA, reactive streams, JVM tuning
+        - roles: Java Developer, Backend Engineer, Kotlin Engineer
+      - C#/.NET
+        - stack: ASP.NET Core, minimal APIs, EF Core, Blazor, SignalR
+        - langs: C#
+        - skills: LINQ, async/await, middleware pipeline, DI container
+        - roles: .NET Developer, Backend Engineer
+      - Ruby
+        - stack: Ruby on Rails, Sinatra, Hanami, RSpec
+        - langs: Ruby
+        - skills: ActiveRecord, convention-over-configuration, testing, background jobs
+        - roles: Rails Developer, Backend Engineer
+      - PHP
+        - stack: Laravel, Symfony, PHP-FPM, Composer, Livewire
+        - langs: PHP
+        - skills: routing & middleware, Eloquent/Doctrine, queues, templating
+        - roles: PHP Developer, Laravel/Symfony Engineer
+      - Rust backend
+        - stack: Axum, Actix Web, Rocket, Tokio, SQLx
+        - langs: Rust
+        - skills: ownership & borrow checker, async runtimes, zero-copy parsing
+        - roles: Rust Backend Engineer, Systems Engineer
+      - Elixir/Erlang (BEAM)
+        - stack: Phoenix, Ecto, LiveView, OTP, Broadway
+        - langs: Elixir, Erlang
+        - skills: actor model, supervision trees, GenServer, fault tolerance
+        - roles: Elixir Developer, Distributed Systems Engineer
+    - Databases & Storage
+      - Relational (SQL)
+        - stack: PostgreSQL, MySQL, MariaDB, SQLite, CockroachDB
+        - langs: SQL, plus host language
+        - skills: schema design, indexing, joins & transactions, normalization, query plans
+        - roles: Backend Engineer, Database Developer
+      - NoSQL document stores
+        - stack: MongoDB, CouchDB, Firestore, DynamoDB
+        - langs: JavaScript, Python, Go
+        - skills: document modeling, aggregation pipelines, consistency tradeoffs
+        - roles: Backend Engineer, Data Engineer
+      - Key-value & in-memory
+        - stack: Redis, Valkey, Memcached, Dragonfly
+        - langs: (clients in most languages)
+        - skills: caching strategies, pub/sub, TTL, eviction policies, data structures
+        - roles: Backend Engineer, Performance Engineer
+      - Search & analytics
+        - stack: Elasticsearch, OpenSearch, Meilisearch, Typesense, ClickHouse
+        - langs: Java, Rust, Go (clients vary)
+        - skills: inverted indexes, relevance tuning, aggregations, full-text search
+        - roles: Search Engineer, Data Platform Engineer
+      - Graph & vector databases
+        - stack: Neo4j, Dgraph, pgvector, Pinecone, Weaviate, Qdrant
+        - langs: Cypher, Python, TypeScript
+        - skills: graph traversal, embeddings, ANN search, hybrid retrieval
+        - roles: Graph DB Engineer, AI/ML Platform Engineer
+      - Message queues & streams
+        - stack: Kafka, RabbitMQ, NATS, Redis Streams, Pulsar
+        - langs: Java, Go, Python
+        - skills: pub/sub patterns, consumer groups, exactly-once semantics, backpressure
+        - roles: Backend Engineer, Streaming Data Engineer
+    - API Layer (see Public APIs)
+      - REST API design
+        - stack: OpenAPI, Express/Fastify, Django REST Framework, Spring, ASP.NET
+        - langs: TypeScript, Python, Java, C#
+        - skills: resource modeling, HTTP semantics, versioning, pagination, HATEOAS
+        - roles: API Developer, Backend Engineer
+      - GraphQL API
+        - stack: Apollo Server, GraphQL Yoga, Hot Chocolate, Hasura, PostGraphile
+        - langs: TypeScript, C#, Python
+        - skills: schema design, resolvers, N+1 avoidance, dataloaders, federation
+        - roles: GraphQL Engineer, API Developer
+      - gRPC & protobuf
+        - stack: gRPC, Protocol Buffers, Buf, Connect, Envoy
+        - langs: Go, TypeScript, Java, Rust, C#
+        - skills: proto schemas, streaming, interceptors, service discovery, codegen
+        - roles: API Engineer, Microservices Developer
+    - Background Jobs & Queues
+      - Job processing systems
+        - stack: BullMQ, Celery, Sidekiq, Temporal, Hangfire
+        - langs: TypeScript, Python, Ruby, C#
+        - skills: retries & backoff, idempotency, cron scheduling, dead-letter queues
+        - roles: Backend Engineer, Reliability Engineer
+      - Workflow orchestration
+        - stack: Temporal, Airflow, Prefect, Cadence, Inngest
+        - langs: TypeScript, Python, Go
+        - skills: sagas, long-running workflows, determinism, durable execution
+        - roles: Workflow Engineer, Platform Engineer
+  - Full-Stack Development
+    - Meta-frameworks
+      - Next.js
+        - stack: Next.js App Router, React Server Components, Vercel, Prisma
+        - langs: TypeScript, JavaScript
+        - skills: RSC & server actions, middleware, ISR, API routes, deployment
+        - roles: Full-Stack Developer, Next.js Engineer
+      - Nuxt
+        - stack: Nuxt 3, Nitro, Vue, h3
+        - langs: TypeScript, JavaScript
+        - skills: auto-imports, server routes, SSR/SSG modes, Nitro deployment targets
+        - roles: Full-Stack Developer, Vue/Nuxt Engineer
+      - SvelteKit
+        - stack: SvelteKit, Vite, adapters, Svelte stores
+        - langs: TypeScript, JavaScript
+        - skills: load functions, form actions, adapters, SSR/SPA/SSG modes
+        - roles: Full-Stack Developer, SvelteKit Engineer
+      - Remix / React Router
+        - stack: Remix, React Router v7, Vite, Prisma/Drizzle
+        - langs: TypeScript, JavaScript
+        - skills: loaders/actions, progressive enhancement, nested routes, error boundaries
+        - roles: Full-Stack Developer, React Engineer
+      - Astro full-stack
+        - stack: Astro, islands, server endpoints, Astro DB
+        - langs: TypeScript, JavaScript
+        - skills: content collections, hybrid rendering, partial hydration
+        - roles: Full-Stack Developer, Frontend Engineer
+    - Backend-for-frontend & BFF
+      - BFF layer
+        - stack: Node.js, GraphQL gateway, Fastify, BFF pattern with Apollo
+        - langs: TypeScript
+        - skills: API aggregation, per-client optimization, caching, security scoping
+        - roles: Full-Stack Engineer, Platform Engineer
+    - Serverless & edge full-stack
+      - Serverless functions
+        - stack: AWS Lambda, Vercel/Netlify Functions, Cloudflare Workers, Azure Functions
+        - langs: TypeScript, Python, Go
+        - skills: cold starts, event-driven design, statelessness, observability
+        - roles: Serverless Developer, Cloud Engineer
+      - Edge functions & middleware
+        - stack: Cloudflare Workers, Vercel Edge, Deno Deploy, Fastly Compute
+        - langs: TypeScript, JavaScript, Rust, Go
+        - skills: edge routing, A/B testing at edge, KV/durable objects, geo routing
+        - roles: Edge Engineer, Full-Stack Developer
+    - Monorepo & tooling
+      - Monorepo management
+        - stack: Turborepo, Nx, pnpm workspaces, Bazel, Rush
+        - langs: TypeScript, JavaScript
+        - skills: task graphs, caching, dependency graphs, CI optimization
+        - roles: Platform Engineer, DevOps/Developer Experience Engineer
+  - Websites
+    - Blogs
+      - Personal & technical blogs
+        - stack: Astro, Next.js, Hugo, Eleventy, Ghost, WordPress
+        - langs: TypeScript, JavaScript, Go
+        - skills: markdown/MDX, SEO, RSS, syntax highlighting, content workflows
+        - roles: Web Developer, Content Developer
+      - Newsletter & publication sites
+        - stack: Ghost, Substack API, beehiiv, ConvertKit
+        - langs: JavaScript, TypeScript, PHP
+        - skills: email capture, deliverability, paywalls/memberships, analytics
+        - roles: Web Developer, Growth Engineer
+    - Portfolios
+      - Personal portfolio sites
+        - stack: Astro, Next.js, Vite + React/Vue/Svelte, Three.js, Framer Motion
+        - langs: TypeScript, JavaScript
+        - skills: animation, responsive design, performance, project showcase UX
+        - roles: Frontend Developer, Creative Developer
+      - Interactive/WebGL portfolios
+        - stack: Three.js, react-three-fiber, WebGPU, GSAP, OGL
+        - langs: TypeScript, JavaScript, GLSL
+        - skills: 3D scenes, shaders, physics, post-processing, LOD optimization
+        - roles: Creative Technologist, WebGL Developer
+    - Documentation sites
+      - Developer docs & API references
+        - stack: Docusaurus, Nextra, Mintlify, GitBook, Astro Starlight, mdBook
+        - langs: TypeScript, JavaScript, MDX
+        - skills: information architecture, code samples, versioning, search (Algolia)
+        - roles: Documentation Engineer, Developer Advocate, DX Engineer
+      - OpenAPI/SDK docs generation
+        - stack: Redoc, Swagger UI, Docusaurus + OpenAPI, Mintlify
+        - langs: JavaScript, TypeScript
+        - skills: API spec authoring, SDK codegen, interactive examples
+        - roles: API Documentation Engineer, DX Engineer
+    - Landing pages & marketing sites
+      - Marketing landing pages
+        - stack: Next.js/Astro + Tailwind, Webflow, Framer, GSAP
+        - langs: TypeScript, JavaScript, HTML/CSS
+        - skills: conversion optimization, A/B testing, motion, analytics & tracking
+        - roles: Frontend Developer, Marketing Web Developer
+      - Headless CMS-driven marketing sites
+        - stack: Next.js/Nuxt + Sanity/Contentful/Strapi, Vercel/Netlify
+        - langs: TypeScript, JavaScript
+        - skills: CMS schema modeling, content preview, incremental builds
+        - roles: Frontend Developer, Headless CMS Developer
+  - Content Management Systems
+    - Traditional (monolithic) CMS
+      - WordPress
+        - stack: WordPress, PHP, MySQL, Gutenberg, WooCommerce
+        - langs: PHP, JavaScript, MySQL
+        - skills: theme/plugin development, REST API, hooks & filters, security hardening
+        - roles: WordPress Developer, PHP Developer
+      - Drupal
+        - stack: Drupal, PHP, Twig, Composer, Drush
+        - langs: PHP, Twig, SQL
+        - skills: entity/field modeling, views, modules, multisite, content workflows
+        - roles: Drupal Developer, CMS Engineer
+      - Joomla & others
+        - stack: Joomla, PHP, MySQL
+        - langs: PHP, JavaScript
+        - skills: extensions, templates, migrations
+        - roles: PHP Developer, CMS Developer
+    - Headless CMS
+      - API-first CMS platforms
+        - stack: Contentful, Sanity, Strapi, Payload, Directus, Storyblok
+        - langs: TypeScript, JavaScript
+        - skills: content modeling, GraphQL/REST delivery, webhooks, preview environments
+        - roles: Headless CMS Developer, Content Engineer
+      - Git-based CMS
+        - stack: Decap CMS, TinaCMS, Keystatic, Forestry, CloudCannon
+        - langs: TypeScript, JavaScript
+        - skills: Git workflows, editorial preview, markdown authoring, static builds
+        - roles: Static Site Developer, Content Engineer
+    - Enterprise CMS
+      - Enterprise content platforms
+        - stack: Adobe Experience Manager, Sitecore, Optimizely, Kentico
+        - langs: Java, C#, JavaScript
+        - skills: personalization, multisite management, DAM, workflow automation
+        - roles: AEM/Sitecore Developer, Enterprise CMS Engineer
+  - E-commerce & Marketplaces
+    - Storefront Platforms
+      - Hosted e-commerce (SaaS)
+        - stack: Shopify (Liquid, Hydrogen), BigCommerce, Squarespace Commerce
+        - langs: Liquid, TypeScript, JavaScript, Ruby
+        - skills: theme customization, Storefront API, checkout extensibility, apps
+        - roles: Shopify Developer, E-commerce Developer
+      - Self-hosted e-commerce
+        - stack: WooCommerce, Magento/Adobe Commerce, Saleor, Medusa, Sylius
+        - langs: PHP, TypeScript, Python (Medusa), GraphQL
+        - skills: catalog & inventory modeling, payments, tax, fulfillment integration
+        - roles: E-commerce Engineer, Magento/Shopware Developer
+      - Headless commerce
+        - stack: Shopify Hydrogen, Commerce Layer, Medusa, Vendure, CommerceTools
+        - langs: TypeScript, JavaScript, GraphQL
+        - skills: storefront/back-office separation, composable commerce, cart & checkout APIs
+        - roles: Headless Commerce Developer, Composable Commerce Engineer
+    - Marketplaces
+      - Multi-vendor marketplaces
+        - stack: custom backend (Node/Go/Rails) + search (Elasticsearch/Meilisearch), Stripe Connect
+        - langs: TypeScript, Go, Ruby, Python
+        - skills: seller onboarding, commissions & payouts, reviews, matching algorithms
+        - roles: Marketplace Engineer, Backend Developer
+      - Two-sided platforms & booking
+        - stack: Rails/Node + PostgreSQL, Stripe Connect, calendar & scheduling APIs
+        - langs: Ruby, TypeScript, Python
+        - skills: supply/demand matching, double-entry ledgering, cancellation policies
+        - roles: Platform Engineer, Backend Developer
+      - Classifieds & auctions
+        - stack: custom backend + Redis/Elasticsearch, bid engines (WebSockets)
+        - langs: TypeScript, Go, Elixir
+        - skills: real-time bidding, listings moderation, anti-fraud
+        - roles: Backend Engineer, Real-time Systems Engineer
+    - Payments & Commerce Infrastructure
+      - Payment integrations
+        - stack: Stripe, Adyen, PayPal/Braintree, Square, Razorpay
+        - langs: TypeScript, Python, Go, Java
+        - skills: PCI-DSS, webhooks, 3DS/SCA, idempotency, refunds & disputes
+        - roles: Payments Engineer, Integrations Engineer
+      - Subscriptions & billing
+        - stack: Stripe Billing, Recurly, Chargebee, Lago, Metronome
+        - langs: TypeScript, Python, Ruby
+        - skills: metered billing, dunning, proration, usage-based pricing
+        - roles: Billing Engineer, Backend Developer
+      - Tax & shipping APIs
+        - stack: Stripe Tax, Avalara, TaxJar, Shippo, EasyPost
+        - langs: TypeScript, Python, Go
+        - skills: nexus/rate calculation, label generation, carrier APIs
+        - roles: Integrations Engineer, Commerce Backend Developer
+    - PIM/DAM & Catalog
+      - Product information management (PIM)
+        - stack: Akeneo, Pimcore, Salsify
+        - langs: PHP, TypeScript, JavaScript
+        - skills: product data modeling, enrichment workflows, syndication feeds
+        - roles: PIM Developer, Commerce Data Engineer
+      - Digital asset management (DAM)
+        - stack: Cloudinary, Imgix, Bynder, ImageKit
+        - langs: JavaScript, TypeScript
+        - skills: image/video transformations, CDN delivery, metadata & tagging
+        - roles: Media Engineer, Frontend Engineer
+  - Public APIs
+    - API Styles & Protocols
+      - REST APIs
+        - stack: OpenAPI/Swagger, Express/Fastify, Django REST Framework, Spring Boot, ASP.NET Core
+        - langs: TypeScript, Python, Java, C#
+        - skills: resource design, HTTP status codes, pagination, rate limiting, API keys/OAuth
+        - roles: API Developer, Backend Engineer
+      - GraphQL APIs
+        - stack: Apollo Server/Federation, GraphQL Yoga, Hasura, Hot Chocolate
+        - langs: TypeScript, C#, Python
+        - skills: schema-first design, resolvers & dataloaders, federation, subscriptions
+        - roles: GraphQL Engineer, API Platform Engineer
+      - gRPC APIs
+        - stack: gRPC, Protobuf, Buf, Envoy, Connect-Web
+        - langs: Go, TypeScript, Java, Rust, C#
+        - skills: proto design & evolution, streaming, interceptors, load balancing
+        - roles: API Engineer, Microservices Developer
+      - Async/event-driven APIs
+        - stack: Webhooks, WebSub, AsyncAPI, Kafka, NATS, WebSockets
+        - langs: TypeScript, Go, Python
+        - skills: event schemas, delivery guarantees, webhook signing, idempotency
+        - roles: Backend Engineer, Integration Engineer
+    - API Platform & Gateway
+      - API gateways
+        - stack: Kong, Traefik, Envoy, NGINX, AWS API Gateway, Apigee
+        - langs: Go, Lua, Rust (config/plugins)
+        - skills: routing, authN/authZ, rate limiting, transformation, observability
+        - roles: API Platform Engineer, Infrastructure Engineer
+      - API management & monetization
+        - stack: Kong Konnect, Apigee, MuleSoft, RapidAPI, Stripe metered billing
+        - langs: TypeScript, Java, Python
+        - skills: developer portals, API products, quotas & plans, analytics
+        - roles: API Product Engineer, Developer Relations
+    - API Developer Experience
+      - SDK generation & client libraries
+        - stack: OpenAPI Generator, Fern, Stainless, Speakeasy
+        - langs: TypeScript, Python, Go, Java
+        - skills: multi-language codegen, type-safe clients, versioning strategy
+        - roles: DX Engineer, API Tooling Engineer
+      - API testing & contract testing
+        - stack: Postman, Pact, Karate, Dredd, Schemathesis
+        - langs: TypeScript, Python, Java
+        - skills: contract tests, property-based testing, mock servers, schema validation
+        - roles: QA Automation Engineer, API Test Engineer
+      - Observability for APIs
+        - stack: OpenTelemetry, Datadog, New Relic, Grafana, Honeycomb
+        - langs: Go, TypeScript, Python
+        - skills: distributed tracing, metrics, SLOs, alerting
+        - roles: Observability Engineer, SRE
+  - Microservices
+    - Architecture Patterns
+      - Service decomposition & boundaries
+        - stack: domain-driven design, bounded contexts, event storming
+        - langs: (polyglot: Go, TypeScript, Java, Python)
+        - skills: DDD, API contracts, saga patterns, anti-corruption layers
+        - roles: Software Architect, Backend Engineer
+      - Event-driven architecture
+        - stack: Kafka, RabbitMQ, NATS JetStream, Pulsar, Debezium (CDC)
+        - langs: Go, Java, TypeScript, Python
+        - skills: event modeling, outbox pattern, CQRS, event sourcing
+        - roles: Distributed Systems Engineer, Event Architect
+      - CQRS & event sourcing
+        - stack: Kafka, EventStoreDB, Axon, Marten, MassTransit
+        - langs: Java, C#, TypeScript, Go
+        - skills: read/write model separation, projections, replay & versioning
+        - roles: Backend Architect, Domain-Driven Design Engineer
+    - Service Infrastructure
+      - Service mesh
+        - stack: Istio, Linkerd, Consul Connect, Cilium, Kuma
+        - langs: Go, Rust, YAML/config
+        - skills: mTLS, traffic shifting, retries/timeouts, observability
+        - roles: Platform Engineer, SRE
+      - API gateways & service discovery
+        - stack: Envoy, Kong, Traefik, Consul, etcd, Kubernetes DNS
+        - langs: Go, Lua
+        - skills: discovery, health checks, load balancing, circuit breaking
+        - roles: Platform Engineer, Infrastructure Engineer
+      - Observability & distributed tracing
+        - stack: OpenTelemetry, Jaeger, Grafana Tempo/Loki, Prometheus
+        - langs: Go, TypeScript, Python
+        - skills: context propagation, span sampling, RED/USE metrics, SLOs
+        - roles: Observability Engineer, SRE
+    - Containerization & Orchestration
+      - Containers
+        - stack: Docker, Buildah, containerd, distroless images, OCI
+        - langs: Go, shell, YAML
+        - skills: image optimization, multi-stage builds, security scanning
+        - roles: DevOps Engineer, Platform Engineer
+      - Kubernetes orchestration
+        - stack: Kubernetes, Helm, Kustomize, Argo CD, Crossplane
+        - langs: Go, YAML
+        - skills: Deployments/Services/Ingress, autoscaling, operators, GitOps
+        - roles: Kubernetes Engineer, Platform/SRE Engineer
+      - Serverless & FaaS in microservices
+        - stack: AWS Lambda, Knative, OpenFaaS, Google Cloud Run
+        - langs: TypeScript, Python, Go
+        - skills: function composition, event triggers, cold-start mitigation
+        - roles: Serverless Engineer, Cloud Engineer
+  - SaaS & B2B/B2C Platforms
+    - Multi-tenant SaaS Architecture
+      - Tenant isolation models
+        - stack: PostgreSQL RLS, schema-per-tenant, shared DB + tenant_id, Neon/Branching
+        - langs: TypeScript, Python, Go, Java
+        - skills: row-level security, connection pooling (PgBouncer), tenant migrations
+        - roles: SaaS Backend Engineer, Platform Architect
+      - Feature flags & entitlements
+        - stack: LaunchDarkly, Flagsmith, Unleash, OpenFeature
+        - langs: TypeScript, Python, Go
+        - skills: flag evaluation, targeting rules, kill switches, entitlements/billing gating
+        - roles: Platform Engineer, Backend Engineer
+      - Usage metering & quota management
+        - stack: Metronome, Lago, Stripe usage records, ClickHouse for events
+        - langs: TypeScript, Python, Go
+        - skills: event ingestion, aggregation, rate limiting, quota enforcement
+        - roles: Billing/Metering Engineer, Backend Engineer
+    - B2B Platform Features
+      - Admin panels & internal tools
+        - stack: Retool, Appsmith, Refine, react-admin, Django Admin
+        - langs: TypeScript, Python, JavaScript
+        - skills: CRUD interfaces, RBAC, audit logs, bulk operations
+        - roles: Internal Tools Engineer, Full-Stack Developer
+      - Integrations & connectors
+        - stack: OAuth2 flows, webhooks, iPaaS (Zapier/Workato/Make), n8n
+        - langs: TypeScript, Python, JavaScript
+        - skills: OAuth flows, API sync, retry/backoff, webhook delivery
+        - roles: Integrations Engineer, Platform Developer
+      - Customer portals & dashboards
+        - stack: Next.js + React, D3/ECharts, Tailwind, auth (Clerk/Auth0)
+        - langs: TypeScript, JavaScript
+        - skills: dashboard UX, data visualization, RBAC-aware UI, real-time metrics
+        - roles: Full-Stack Developer, Product Engineer
+    - B2C Platform Features
+      - Social platforms & feeds
+        - stack: Node/Go + Cassandra/DynamoDB, Redis for feeds, recommendation services
+        - langs: TypeScript, Go, Python
+        - skills: feed generation (fan-out), moderation, recommendation, notifications
+        - roles: Backend Engineer, Social Platform Engineer
+      - Consumer apps with auth & payments
+        - stack: Next.js + Stripe, Clerk/Auth0, PostgreSQL, Vercel
+        - langs: TypeScript, JavaScript
+        - skills: onboarding flows, subscriptions, emails, retention analytics
+        - roles: Full-Stack Developer, Product Engineer
+    - SaaS observability & reliability
+      - Error tracking & monitoring
+        - stack: Sentry, Bugsnag, Rollbar, Datadog APM
+        - langs: TypeScript, Python, Go
+        - skills: error grouping, source maps, release tracking, alert routing
+        - roles: Reliability Engineer, Backend Engineer
+      - Product analytics & event tracking
+        - stack: Segment, Amplitude, Mixpanel, PostHog, Snowplow
+        - langs: TypeScript, JavaScript, SQL
+        - skills: event schema design, funnels & cohorts, GDPR compliance, attribution
+        - roles: Analytics Engineer, Growth Engineer
+  - Real-Time, Collaboration, Chat & Video
+    - Real-Time Protocols
+      - WebSockets
+        - stack: Socket.IO, ws, Phoenix Channels, ActionCable, SignalR
+        - langs: TypeScript, JavaScript, Elixir, C#, Go
+        - skills: connection lifecycle, heartbeats, reconnection, backpressure, pub/sub
+        - roles: Real-time Engineer, Backend Developer
+      - Server-Sent Events (SSE)
+        - stack: native EventSource, Mercure, FastAPI StreamingResponse, Rails ActionCable SSE
+        - langs: TypeScript, Python, Ruby
+        - skills: one-way streaming, reconnect semantics, connection multiplexing
+        - roles: Backend Engineer, Real-time Developer
+      - WebRTC
+        - stack: WebRTC, mediasoup, Janus, LiveKit, Pion (Go)
+        - langs: TypeScript, Go, C++
+        - skills: SDP/ICE/STUN/TURN, SFU/MCU, simulcast, bandwidth adaptation
+        - roles: WebRTC Engineer, Media Systems Engineer
+      - WebTransport & QUIC
+        - stack: WebTransport, QUIC, HTTP/3, aioquic, quinn
+        - langs: TypeScript, Rust, Python, Go
+        - skills: unreliable datagrams, streams, multiplexing, low-latency delivery
+        - roles: Network/Protocol Engineer, Real-time Engineer
+      - MQTT & IoT messaging
+        - stack: MQTT, Mosquitto, EMQX, HiveMQ, VerneMQ
+        - langs: Go, Erlang, Java
+        - skills: QoS levels, retained messages, LWT, broker clustering
+        - roles: IoT Backend Engineer, Messaging Engineer
+    - Chat & Messaging
+      - 1:1 & group chat apps
+        - stack: Node/Elixir/Go + PostgreSQL/Redis, WebSockets, Matrix/XMPP
+        - langs: TypeScript, Elixir, Go
+        - skills: message delivery (at-least-once), typing indicators, read receipts, presence
+        - roles: Chat Backend Engineer, Real-time Developer
+      - Push notifications & delivery
+        - stack: FCM, APNs, Web Push, OneSignal, Novu
+        - langs: TypeScript, Python, Go
+        - skills: device token management, web push (VAPID), delivery reliability, batching
+        - roles: Backend Engineer, Notifications Engineer
+    - Collaboration Tools
+      - Collaborative editors & CRDTs
+        - stack: Yjs, Automerge, Liveblocks, ShareDB, Lexical/ProseMirror + CRDT
+        - langs: TypeScript, JavaScript
+        - skills: CRDTs, OT, presence, offline sync, conflict resolution
+        - roles: Collaboration Engineer, Frontend/Systems Engineer
+      - Whiteboards & canvas apps
+        - stack: tldraw, Excalidraw, Konva, Fabric.js, Liveblocks
+        - langs: TypeScript, JavaScript
+        - skills: canvas rendering, hit testing, CRDT sync, multiplayer cursors
+        - roles: Frontend Engineer, Collaboration Engineer
+      - Shared documents & spreadsheets
+        - stack: SheetJS, Luckysheet, Monaco, ProseMirror, CRDTs (Yjs/Automerge)
+        - langs: TypeScript, JavaScript
+        - skills: OT/CRDT, formula engines, cell dependencies, rich-text editing
+        - roles: Product Engineer, Collaborative Editor Engineer
+    - Video & Voice
+      - Video conferencing
+        - stack: LiveKit, mediasoup, Janus, Twilio, Agora, Daily
+        - langs: TypeScript, Go, C++
+        - skills: SFU architecture, simulcast/SVC, echo cancellation, recording
+        - roles: WebRTC Engineer, Video Infrastructure Engineer
+      - Live streaming
+        - stack: FFmpeg, GStreamer, WebRTC (WHIP), HLS, DASH, OBS
+        - langs: C++, Go, TypeScript
+        - skills: transcoding, ABR, CDN delivery, low-latency streaming (LL-HLS)
+        - roles: Streaming Engineer, Media Engineer
+      - Audio/voice & transcription
+        - stack: Web Audio API, Whisper, Deepgram, AssemblyAI, Agora voice
+        - langs: TypeScript, Python
+        - skills: audio capture/processing, VAD, real-time STT, echo/Noise suppression
+        - roles: Media Engineer, Voice AI Engineer
+  - Progressive Web Apps (PWA)
+    - PWA Core Capabilities
+      - Service workers & offline
+        - stack: Workbox, Service Worker API, IndexedDB, Cache Storage
+        - langs: TypeScript, JavaScript
+        - skills: caching strategies, background sync, precaching, versioning
+        - roles: PWA Developer, Frontend Engineer
+      - Web app manifest & installability
+        - stack: Web App Manifest, meta tags, Maskable icons, beforeinstallprompt
+        - langs: HTML, JavaScript, TypeScript
+        - skills: install prompts, splash screens, icon/theme config
+        - roles: Frontend Developer, PWA Engineer
+      - Push notifications & engagement
+        - stack: Web Push, VAPID, FCM Web, Notification Triggers API
+        - langs: TypeScript, JavaScript
+        - skills: subscription management, payload encryption, re-engagement UX
+        - roles: Frontend Engineer, Growth Engineer
+      - Background sync & periodic sync
+        - stack: Background Sync API, Periodic Background Sync, IndexedDB
+        - langs: TypeScript, JavaScript
+        - skills: offline-first data flows, queue-then-sync, idempotent writes
+        - roles: PWA Developer, Offline-first Engineer
+    - Offline-first & local data
+      - Offline-first databases
+        - stack: IndexedDB, Dexie.js, SQLite (WASM), RxDB, WatermelonDB, Replicache
+        - langs: TypeScript, JavaScript
+        - skills: sync engines, conflict resolution, migrations, encryption at rest
+        - roles: Offline-first Engineer, Frontend Engineer
+      - Local-first sync
+        - stack: ElectricSQL, Replicache, PowerSync, CR-SQLite, Triplit
+        - langs: TypeScript, JavaScript, SQL
+        - skills: partial replication, CRDT sync, optimistic UI, offline tolerance
+        - roles: Local-first Engineer, Full-Stack Developer
+    - Cross-platform PWAs
+      - PWA on desktop/mobile
+        - stack: WebAPK, TWA (Trusted Web Activity), Bubblewrap, Capacitor, Tauri
+        - langs: TypeScript, JavaScript, Rust
+        - skills: store packaging, deep links, notifications, safe-area handling
+        - roles: Hybrid App Developer, PWA/Mobile Engineer
+  - Authentication & Identity
+    - Auth Protocols & Standards
+      - OAuth 2.0 & OIDC
+        - stack: Keycloak, Auth0, Okta, FusionAuth, Ory Hydra, Zitadel
+        - langs: TypeScript, Python, Go, Java
+        - skills: authorization code + PKCE, tokens & scopes, ID/access/refresh flows
+        - roles: Identity Engineer, Security Engineer
+      - SAML & enterprise SSO
+        - stack: Keycloak, Okta, Shibboleth, PingFederate, Auth0 Enterprise
+        - langs: Java, TypeScript
+        - skills: SAML assertions, SP/IdP config, SCIM provisioning, federation
+        - roles: IAM Engineer, SSO Integration Engineer
+      - WebAuthn & passkeys
+        - stack: WebAuthn API, FIDO2, SimpleWebAuthn, Hanko, passkey auth (1Password/Apple/Google)
+        - langs: TypeScript, JavaScript
+        - skills: credential creation/assertion, resident keys, recovery flows
+        - roles: Security Engineer, Auth Engineer
+      - JWT & session management
+        - stack: jsonwebtoken, jose, iron-session, Secure cookies, JWT vs opaque sessions
+        - langs: TypeScript, Python, Go
+        - skills: token signing, rotation, revocation, CSRF/XSS defense, cookie security
+        - roles: Backend Engineer, Security Engineer
+    - Auth Infrastructure & Services
+      - Passwordless & magic links
+        - stack: Auth0, Clerk, WorkOS, Supabase Auth, custom email/OTP
+        - langs: TypeScript, JavaScript, Python
+        - skills: email OTP, magic links, rate limiting, phishing resistance
+        - roles: Auth Engineer, Backend Developer
+      - Multi-factor authentication (MFA/TOTP)
+        - stack: TOTP (RFC 6238), WebAuthn, SMS/email OTP, authenticator apps
+        - langs: TypeScript, Python, Go
+        - skills: TOTP verification, recovery codes, device trust, step-up auth
+        - roles: Security Engineer, Auth Developer
+      - Authorization (RBAC/ABAC/ReBAC)
+        - stack: Oso, OpenFGA, Casbin, Permit.io, Cerbos, AuthzForce
+        - langs: TypeScript, Python, Go, Java
+        - skills: policy-as-code, relationship-based access (Zanzibar), fine-grained authz
+        - roles: Security Engineer, Platform Engineer
+      - User management & directories
+        - stack: Auth0, Clerk, Supabase, Cognito, Firebase Auth, LDAP/Active Directory
+        - langs: TypeScript, Python, Go
+        - skills: user lifecycle, organizations/teams, profile sync, consent & privacy
+        - roles: Identity Engineer, Backend Engineer
+  - Web Scraping & Automation
+    - Scraping Techniques
+      - HTTP-based scraping
+        - stack: Requests, httpx, Axios, Scrapy, Colly, Cheerio
+        - langs: Python, TypeScript, Go
+        - skills: HTML/JSON parsing, pagination, rate limiting, retries
+        - roles: Data Engineer, Scraping Engineer
+      - Headless browser automation
+        - stack: Playwright, Puppeteer, Selenium, Browserless, Crawlee
+        - langs: TypeScript, Python, Java
+        - skills: selectors, waits, sessions, stealth, multi-page flows
+        - roles: Automation Engineer, QA Automation Engineer
+      - Anti-bot evasion & stealth
+        - stack: Playwright-stealth, Camoufox, ZenRows, ScrapingBee, Bright Data
+        - langs: Python, TypeScript
+        - skills: fingerprinting, proxies/rotating IPs, CAPTCHA solving, header/UA spoofing
+        - roles: Scraping Engineer, Anti-bot Researcher
+    - Scraping Infrastructure
+      - Distributed crawlers & schedulers
+        - stack: Scrapy + Scrapyd, Apache Nutch, Apache Stormcrawler, Kafka, Redis queues
+        - langs: Python, Java, Go
+        - skills: crawl politeness (robots.txt), URL frontier, deduplication, politeness delays
+        - roles: Data Engineer, Distributed Systems Engineer
+      - Scraping at scale & proxies
+        - stack: Playwright + Bright Data/Oxylabs, Puppeteer clusters, Zyte, Scrapy Cloud
+        - langs: Python, TypeScript, Node.js
+        - skills: IP rotation, geotargeting, concurrency, cost optimization
+        - roles: Data Acquisition Engineer, Scraping Platform Engineer
+      - Data extraction & parsing pipelines
+        - stack: BeautifulSoup, lxml, Parsel, jsdom, trafilatura, Scrapy pipelines
+        - langs: Python, TypeScript
+        - skills: XPath/CSS selectors, schema.org parsing, cleaning & normalization
+        - roles: Data Engineer, ETL Developer
+    - Automation & Browsing Bots
+      - RPA & browser task automation
+        - stack: Playwright, Selenium, Robot Framework, n8n, UI.Vision
+        - langs: Python, TypeScript, Java
+        - skills: form filling, workflow automation, scheduled jobs, error handling
+        - roles: RPA Developer, Automation Engineer
+      - Monitoring & price/stock trackers
+        - stack: Playwright/Puppeteer + cron, Postgres, alerting (Telegram/email)
+        - langs: TypeScript, Python
+        - skills: change detection, scheduled scraping, alerting, data diffing
+        - roles: Automation Developer, Data Engineer
+      - Browser automation testing (E2E)
+        - stack: Playwright, Cypress, WebdriverIO, Selenium Grid
+        - langs: TypeScript, JavaScript, Java
+        - skills: test fixtures, CI integration, visual regression, accessibility testing
+        - roles: QA Automation Engineer, SDET
+  - Headless & Edge Rendering
+    - Headless Rendering & Pre-rendering
+      - SSR pre-rendering services
+        - stack: Prerender.io, Rendertron, Puppeteer, Playwright
+        - langs: TypeScript, Node.js
+        - skills: SSR snapshotting, caching, bot detection (Prerender), SEO delivery
+        - roles: SEO Engineer, Frontend/Infra Engineer
+      - PDF & screenshot generation
+        - stack: Playwright, Puppeteer, wkhtmltopdf, Gotenberg, Chromium headless
+        - langs: TypeScript, Go
+        - skills: print CSS, PDF pagination, screenshot capture, template rendering
+        - roles: Automation Engineer, Backend Developer
+      - OG images & dynamic image rendering
+        - stack: Satori, Puppeteer Screenshot, Cloudinary, Vercel OG, resvg
+        - langs: TypeScript, Rust
+        - skills: JSX-to-SVG rendering, font loading, caching, social card optimization
+        - roles: Frontend Engineer, DX Engineer
+    - Edge Computing Platforms
+      - Edge runtimes
+        - stack: Cloudflare Workers, Vercel Edge Functions, Deno Deploy, Fastly Compute, Netlify Edge
+        - langs: TypeScript, JavaScript, Rust, Go
+        - skills: V8 isolates, edge caching, KV/durable objects, geo-aware routing
+        - roles: Edge Engineer, Platform Engineer
+      - Edge data stores
+        - stack: Cloudflare KV/D1/R2, Upstash, Turso, Neon, Convex
+        - langs: TypeScript, JavaScript
+        - skills: eventually-consistent KV, edge SQL, global replication, low-latency reads
+        - roles: Edge Engineer, Backend Developer
+      - Edge-rendered frameworks
+        - stack: Next.js (Vercel), SvelteKit (adapters), Remix (Fly.io/Cloudflare), Qwik
+        - langs: TypeScript, JavaScript
+        - skills: streaming SSR at edge, ISR, A/B at edge, partial hydration
+        - roles: Full-Stack Developer, Edge/Performance Engineer
+    - CDNs & Content Delivery
+      - CDN configuration & edge logic
+        - stack: Cloudflare, Fastly, CloudFront + Lambda@Edge, Akamai EdgeWorkers
+        - langs: JavaScript, Rust (Fastly Compute), TypeScript
+        - skills: caching rules, cache invalidation, WAF, edge A/B, image optimization
+        - roles: CDN Engineer, Platform Engineer
+      - Image & media optimization at edge
+        - stack: Cloudinary, Imgix, Cloudflare Images, Sharp, Thumbor
+        - langs: TypeScript, JavaScript, C++
+        - skills: AVIF/WebP conversion, responsive srcset, lazy loading, LQIP
+        - roles: Media Engineer, Frontend Performance Engineer
+  - Web3 & dApp Frontends
+    - dApp Frontend Stack
+      - Wallet & provider integration
+        - stack: ethers.js, viem, wagmi, RainbowKit, WalletConnect
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: provider connection, EIP-1193, transaction signing, account abstraction (ERC-4337)
+        - roles: Web3 Frontend Developer, dApp Engineer
+      - Smart contract interaction
+        - stack: viem, ethers.js, Hardhat/Foundry, TypeChain, Wagmi hooks
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: ABI parsing, read/write calls, gas estimation, event listening
+        - roles: Web3 Developer, Smart Contract Integrator
+      - Blockchain indexers & Graph APIs
+        - stack: The Graph (subgraphs), Goldsky, Subsquid, Ponder, Moralis
+        - langs: TypeScript, GraphQL, Rust
+        - skills: event indexing, subgraph schema design, GraphQL queries, real-time indexing
+        - roles: Web3 Backend Developer, Indexer Engineer
+      - RPC & node infrastructure
+        - stack: Alchemy, Infura, QuickNode, Cloudflare Ethereum Gateway, self-hosted nodes
+        - langs: TypeScript, Go, Rust
+        - skills: JSON-RPC, batch requests, rate limits, chain data access
+        - roles: Web3 Infrastructure Engineer, Blockchain Developer
+    - NFT & Token dApps
+      - NFT marketplaces & galleries
+        - stack: Next.js + wagmi, IPFS/Pinata, The Graph, OpenSea SDK
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: ERC-721/1155, metadata (IPFS URI), auctions, royalties (EIP-2981)
+        - roles: Web3 Frontend Developer, NFT Platform Engineer
+      - DeFi dashboards & DEX frontends
+        - stack: Next.js + wagmi/viem, Uniswap SDK, The Graph, oracles (Chainlink)
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: token swaps, liquidity pools, AMM math, price feeds, slippage
+        - roles: DeFi Frontend Engineer, Web3 Product Engineer
+      - Token launchpads & staking UIs
+        - stack: Next.js + wagmi, Hardhat, The Graph, wallet connect
+        - langs: TypeScript, Solidity
+        - skills: staking/vesting UI, claim flows, tokenomics display, rewards
+        - roles: Web3 Developer, Frontend Engineer
+    - Decentralized Web
+      - IPFS & decentralized storage
+        - stack: IPFS (Helia, Kubo), Filecoin, Arweave, Pinata, Web3.Storage
+        - langs: TypeScript, Go, JavaScript
+        - skills: content addressing (CIDs), pinning, gateway access, permanence
+        - roles: Web3 Developer, Decentralized Storage Engineer
+      - ENS & decentralized identity
+        - stack: ENS, Sign-in with Ethereum (SIWE), SpruceID, Ceramic
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: name resolution, DID standards, verifiable credentials
+        - roles: Web3 Identity Engineer, dApp Developer
+      - DAO tooling frontends
+        - stack: Next.js + wagmi, Snapshot, Aragon, Tally, Governance contracts
+        - langs: TypeScript, Solidity
+        - skills: proposal/voting UI, delegation, governance UX, multisig (Safe)
+        - roles: Web3 Frontend Developer, DAO Tooling Engineer
+    - Web3 Infrastructure & Tooling
+      - Wallets & browser extensions
+        - stack: MetaMask (extension), WalletConnect, browser extension APIs, EIP-1193
+        - langs: TypeScript, JavaScript
+        - skills: key management, transaction signing UX, dApp permissions, phishing defense
+        - roles: Wallet Engineer, Web3 Security Engineer
+      - Blockchain oracles & data bridges
+        - stack: Chainlink, Pyth, API3, custom oracle services
+        - langs: Solidity, TypeScript, Go
+        - skills: data feed integration, aggregation, cross-chain messaging
+        - roles: Blockchain Developer, Oracle Engineer
+      - Account abstraction & smart wallets
+        - stack: ERC-4337, Alchemy Account Kit, Biconomy, ZeroDev, Pimlico bundlers
+        - langs: TypeScript, Solidity
+        - skills: UserOperations, paymasters, session keys, gasless UX
+        - roles: Web3 Engineer, Account Abstraction Developer
+
+- Mobile applications
+  - iOS native
+    - SwiftUI app
+      - stack: SwiftUI, SwiftData, Core Data, CloudKit, WidgetKit, App Intents, Xcode, Swift Package Manager
+      - langs: Swift
+      - skills: declarative UI, State/ObservableObject management, async/await, Core Data/SwiftData modeling, App Store distribution, Human Interface Guidelines
+      - roles: iOS Developer, Swift Developer, Mobile Engineer
+    - UIKit app
+      - stack: UIKit, Auto Layout, Storyboards/XIB, Core Animation, Core Data, URLSession, Combine
+      - langs: Swift, Objective-C
+      - skills: MVC/MVVM, view controller lifecycle, Auto Layout constraints, delegate patterns, memory management (ARC), legacy code maintenance
+      - roles: iOS Developer, Legacy iOS Engineer
+    - App Clip / Instant app surface
+      - stack: App Clips, Universal Links, Associated Domains, SwiftUI/UIKit, StoreKit
+      - langs: Swift
+      - skills: lightweight app architecture, deep linking, on-demand install flow, Apple Pay integration
+      - roles: iOS Developer, Growth Engineer
+    - iOS extensions (Widgets, Share, Today, Watch)
+      - stack: WidgetKit, App Extensions, WatchConnectivity, SwiftUI
+      - langs: Swift
+      - skills: extension targets, app group container sharing, timeline providers, widget rendering
+      - roles: iOS Developer, Apple Ecosystem Developer
+    - tvOS / iPadOS-focused app
+      - stack: SwiftUI, UIKit, TVUIKit, Focus Engine, Core Image, AVFoundation
+      - langs: Swift
+      - skills: focus-based navigation, adaptive layout, remote input handling, HIG for tvOS
+      - roles: tvOS Developer, Apple Platform Developer
+    - VisionOS spatial app
+      - stack: RealityKit, ARKit, Reality Composer Pro, SwiftUI, Metal
+      - langs: Swift, Metal Shading Language
+      - skills: spatial computing UX, 3D scene graphs, hand/eye tracking input, immersive vs windowed volumes
+      - roles: Spatial Computing Developer, visionOS Engineer, XR Developer
+  - Android native
+    - Jetpack Compose app
+      - stack: Jetpack Compose, Kotlin Coroutines, Flow, Room, Hilt/Koin, Navigation Compose, Compose Multiplatform
+      - langs: Kotlin
+      - skills: declarative UI, Compose state hoisting, recomposition, coroutines/Flow, DI, Material 3 theming
+      - roles: Android Developer, Kotlin Developer, Mobile Engineer
+    - View/XML app (View system)
+      - stack: Android Views, XML layouts, RecyclerView, ViewBinding/DataBinding, Room, WorkManager
+      - langs: Kotlin, Java
+      - skills: Activity/Fragment lifecycle, RecyclerView adapters, Material Components, constraint layout, legacy maintenance
+      - roles: Android Developer, Legacy Android Engineer
+    - Android Auto / automotive app
+      - stack: Android Auto, Android Automotive OS, Car App Library, MediaSession
+      - langs: Kotlin
+      - skills: driving-optimized UI, voice interaction, media playback services, notification templates
+      - roles: Android Auto Developer, Automotive Software Engineer
+    - Instant app / dynamic feature module
+      - stack: Android App Bundles, Play Feature Delivery, Instant Apps, dynamic modules
+      - langs: Kotlin
+      - skills: modularization, on-demand feature loading, Play Console configuration
+      - roles: Android Developer, Build/Release Engineer
+    - Android TV app
+      - stack: Leanback library, Jetpack Compose for TV, ExoPlayer/Media3, Android TV
+      - langs: Kotlin
+      - skills: D-pad navigation, 10-foot UI, video playback, channel/recommendations rows
+      - roles: Android TV Developer, OTT App Developer
+  - Cross-platform
+    - Flutter app
+      - stack: Flutter, Dart SDK, Flutter widgets, Riverpod/Bloc, Firebase, flutter_blue, go_router
+      - langs: Dart
+      - skills: widget tree composition, state management, platform channels, custom painting, hot reload workflow, CI/CD
+      - roles: Flutter Developer, Cross-Platform Mobile Developer
+    - React Native app
+      - stack: React Native, Expo, Metro, Redux Toolkit/Zustand, React Navigation, Reanimated, Fast Refresh, native modules
+      - langs: TypeScript, JavaScript, Kotlin, Swift
+      - skills: React hooks, native module bridging, Hermes engine tuning, gesture handling, JS↔native performance
+      - roles: React Native Developer, Mobile Engineer
+    - .NET MAUI app
+      - stack: .NET MAUI, XAML, Blazor Hybrid, CommunityToolkit.Mvvm, Microsoft Visual Studio
+      - langs: C#, XAML
+      - skills: MVVM, XAML binding, platform abstraction handlers, .NET ecosystem, Windows/macOS/mobile parity
+      - roles: .NET MAUI Developer, C# Mobile Developer
+    - Kotlin Multiplatform (KMP) app
+      - stack: Kotlin Multiplatform, Compose Multiplatform, Ktor, SQLDelight, expect/actual, Gradle KTS
+      - langs: Kotlin, Swift (for iOS UI)
+      - skills: shared business-logic modules, expect/actual patterns, interop with Swift/ObjC, shared UI vs native UI tradeoffs
+      - roles: KMP Developer, Multiplatform Engineer
+    - Hybrid web container (Capacitor/Ionic)
+      - stack: Ionic Framework, Capacitor, Cordova, Angular/React/Vue, WebView
+      - langs: TypeScript, JavaScript, HTML, CSS
+      - skills: web-to-native bridge, PWA patterns, plugin development, WebView performance
+      - roles: Hybrid App Developer, Frontend Mobile Developer
+    - NativeScript app
+      - stack: NativeScript, Angular/Vue/Svelte, webpack/vite plugin, native UI bindings
+      - langs: TypeScript, JavaScript
+      - skills: direct native API access from JS, custom native wrappers, UI performance
+      - roles: NativeScript Developer, Mobile Developer
+  - Mobile games
+    - 3D / mid-core game (Unity)
+      - stack: Unity, C# game scripts, URP/HDRP, Addressables, DOTS/ECS, Unity Ads/IAP
+      - langs: C#, HLSL/Shader Graph
+      - skills: game loop, physics, asset pipeline, profiling, monetization, cross-platform build
+      - roles: Unity Developer, Gameplay Programmer
+    - High-fidelity 3D game (Unreal)
+      - stack: Unreal Engine 5, Blueprints, Nanite/Lumen, C++ gameplay framework, MetaHumans
+      - langs: C++, Blueprint visual scripting
+      - skills: 3D rendering pipelines, animation, level design, memory optimization, multiplayer replication
+      - roles: Unreal Developer, Game Engine Engineer
+    - 2D / indie game (Godot)
+      - stack: Godot Engine, GDScript, Godot physics/navigation, TileMap, Godot 4 renderers
+      - langs: GDScript, C#
+      - skills: 2D game math, tilemaps, sprite animation, scene instancing, indie shipping pipeline
+      - roles: Godot Developer, Indie Game Developer
+    - 2D mobile game (Cocos / libGDX)
+      - stack: Cocos2d-x, Cocos Creator, libGDX, Box2D, Spine animation
+      - langs: C++, Java, Kotlin, TypeScript
+      - skills: sprite batching, skeletal animation, touch input, game object pooling
+      - roles: 2D Game Developer, Mobile Game Engineer
+    - Hyper-casual game
+      - stack: Unity, LeanTween/DOTween, LevelPlay/AppLovin mediation, ironSource, GameAnalytics
+      - langs: C#
+      - skills: rapid prototyping, minimal-input gameplay, ad monetization, A/B testing, CPI/LTV optimization
+      - roles: Hyper-Casual Developer, Game Monetization Engineer
+    - Multiplayer / social casino game
+      - stack: Unity/Unreal, Photon Fusion/Mirror, PlayFab, Nakama, AWS GameLift, Matchmaking
+      - langs: C#, C++, TypeScript
+      - skills: netcode, authoritative server logic, lag compensation, anti-cheat, live ops
+      - roles: Multiplayer Engineer, Backend Game Developer
+    - AR game / location-based game
+      - stack: Unity AR Foundation, ARCore, ARKit, Lightship (Niantic), Mapbox, VPS
+      - langs: C#
+      - skills: camera tracking, plane/mesh detection, GPS + geofencing, POI data, occlusion
+      - roles: AR Game Developer, XR Engineer
+  - Social apps
+    - Social network feed app
+      - stack: React Native/Flutter, Apollo/Relay GraphQL, Redis, Cassandra/Postgres, Kafka, ML recommendation services
+      - langs: TypeScript, Kotlin, Swift, Python
+      - skills: infinite feed rendering, list virtualization, image CDN, engagement ranking, content moderation
+      - roles: Mobile Social App Developer, Feed/Recommendation Engineer
+    - Short-video app
+      - stack: ExoPlayer/Media3, AVPlayer, FFmpeg, React Native/Flutter, video processing pipelines, CDN streaming
+      - langs: Kotlin, Swift, TypeScript, C++
+      - skills: video playback/buffering, preloading, media codecs, video editing SDKs, recommendation loops
+      - roles: Video App Engineer, Media Engineer
+    - Live-streaming app
+      - stack: WebRTC, RTMP/HLS/LL-HLS, Agora/Twitch/GetStream, SRS media server, FFmpeg
+      - langs: Kotlin, Swift, C++, Go
+      - skills: low-latency streaming, chat at scale, encoder tuning, adaptive bitrate, eCDN
+      - roles: Live Streaming Engineer, Realtime Media Engineer
+    - Creator economy / monetization app
+      - stack: Stripe/Stripe Connect, in-app purchase, Google Play Billing, RevenueCat, wallet APIs
+      - langs: Kotlin, Swift, TypeScript
+      - skills: subscription billing, payouts, content gating, digital goods compliance, fraud prevention
+      - roles: Monetization Engineer, Payments Integration Developer
+    - Dating app
+      - stack: React Native, GeoFire/PostGIS, Elasticsearch, WebSocket presence, ML matching
+      - langs: TypeScript, Kotlin, Swift, Python
+      - skills: geolocation matching, swiping UI, realtime chat, safety/moderation, profile ranking
+      - roles: Dating App Developer, Matching/Relevance Engineer
+  - Messaging
+    - End-to-end encrypted chat app
+      - stack: Signal Protocol, libsignal, Matrix, WebSocket, SQLCipher, XMPP
+      - langs: Kotlin, Swift, TypeScript, Rust
+      - skills: E2EE key exchange, double ratchet, message queues/offline sync, attachments, push fallback
+      - roles: Messaging Engineer, Security Engineer
+    - Realtime chat SDK / VoIP calling
+      - stack: WebRTC, Twilio, Sendbird, Stream, Socket.io, SRTP/SIP
+      - langs: Kotlin, Swift, TypeScript, Go
+      - skills: presence, typing indicators, read receipts, STUN/TURN, audio/video call signaling
+      - roles: Realtime Communication Engineer, VoIP Developer
+    - Team collaboration / business chat app
+      - stack: Slack-like stack, WebSocket, gRPC, Postgres, Redis, Elasticsearch, search infrastructure
+      - langs: Kotlin, Swift, TypeScript, Go
+      - skills: threaded messaging, channels/workspaces, search relevance, enterprise SSO, integrations
+      - roles: Collaboration App Engineer, Productivity Backend Developer
+    - RCS / SMS / carrier messaging
+      - stack: Android RCS APIs, telecom SDKs, SMPP, SIP
+      - langs: Kotlin, Java
+      - skills: messaging protocol, carrier interop, delivery receipts, spam filtering
+      - roles: Telecom Messaging Developer, Carrier Software Engineer
+  - Health and fitness
+    - Activity tracking app
+      - stack: HealthKit, Google Health Connect/Fit, Core Motion, Google Fit APIs, background services
+      - langs: Swift, Kotlin
+      - skills: sensor fusion, step/activity detection, background execution, battery optimization, data sync
+      - roles: Health App Developer, Wearable App Engineer
+    - Workout / training app
+      - stack: SwiftUI/Compose, HealthKit/Health Connect, video streaming (on-demand), WorkoutKit
+      - langs: Swift, Kotlin
+      - skills: workout session state machines, interval programming, form feedback, Apple Watch/Wear OS sync
+      - roles: Fitness App Developer, Mobile Product Engineer
+    - Meditation / mental wellness app
+      - stack: Flutter/React Native, audio streaming, HealthKit mindfulness, background audio
+      - langs: TypeScript, Swift, Kotlin
+      - skills: audio session management, guided session flows, streak/gamification, sleep data
+      - roles: Wellness App Developer, Mobile Developer
+    - Telehealth / patient app
+      - stack: WebRTC, FHIR APIs, HealthKit/Health Connect, HIPAA-compliant backend, ePrescription
+      - langs: Swift, Kotlin, TypeScript
+      - skills: HIPAA/GDPR compliance, video visits, EHR integration, patient data security, accessibility
+      - roles: Digital Health Engineer, Healthcare App Developer
+    - Clinical / medical device companion app
+      - stack: Bluetooth LE, CoreBluetooth, Android BLE, FDA/IEC 62304 tooling, Kotlin/Swift
+      - langs: Swift, Kotlin, C++
+      - skills: regulated software development, device pairing, data integrity, validation, FDA/MDR submission
+      - roles: Medical Device Software Engineer, Regulated Software Developer
+    - Nutrition / diet tracking app
+      - stack: Flutter, food databases (USDA/Nutritionix), barcode scanning (ML Kit/Vision), HealthKit
+      - langs: Dart, Swift, Kotlin
+      - skills: barcode/OCR scanning, calorie algorithms, meal logging UX, database curation
+      - roles: Nutrition App Developer, Mobile Developer
+  - Fintech and banking
+    - Digital banking / neobank app
+      - stack: Kotlin/Compose + SwiftUI, Open Banking APIs, PSD2, core banking integrations, biometric auth
+      - langs: Kotlin, Swift, TypeScript
+      - skills: KYC/AML flows, secure storage (Keychain/Keystore), PCI DSS, transaction ledgers, audit logging
+      - roles: Banking App Developer, Fintech Mobile Engineer
+    - Mobile wallet / digital payments
+      - stack: Apple Pay, Google Pay, NFC/HCE, EMVCo tokenization, Stripe/Adyen, PCI SDKs
+      - langs: Kotlin, Swift, TypeScript
+      - skills: NFC tap-to-pay, tokenization, 3-D Secure, contactless standards, fraud detection
+      - roles: Payments Engineer, Wallet Developer
+    - Crypto / Web3 wallet app
+      - stack: React Native/Flutter, ethers.js/web3, WalletConnect, MPC, hardware wallet SDKs, hardware secure enclave
+      - langs: TypeScript, Kotlin, Swift, Rust
+      - skills: key management, seed phrase security, transaction signing, DeFi DApp browser, chain RPCs
+      - roles: Web3 Mobile Developer, Blockchain Wallet Engineer
+    - Trading / brokerage / investing app
+      - stack: React Native/Flutter, WebSocket market data, FIX protocol, realtime charting (Lightweight Charts), risk engine
+      - langs: TypeScript, Kotlin, Swift, Java
+      - skills: low-latency market data, candlestick charting, order execution UX, KYC, market regulations
+      - roles: Trading App Developer, Capital Markets Engineer
+    - Personal finance / budgeting app
+      - stack: Flutter/React Native, Plaid/Open Banking aggregators, SQLite, ML categorization
+      - langs: TypeScript, Dart, Kotlin, Swift
+      - skills: bank aggregation, transaction categorization, budgeting algorithms, data visualization
+      - roles: Fintech App Developer, Mobile Engineer
+    - Insurance / insurtech app
+      - stack: React Native, document OCR, telematics SDKs, claims APIs, biometric verification
+      - langs: TypeScript, Kotlin, Swift
+      - skills: claims submission, policy management, telematics data, fraud detection, compliance
+      - roles: Insurtech Developer, Mobile Developer
+  - Utility and productivity
+    - Notes / knowledge management app
+      - stack: SwiftUI/Compose, SQLite/Realm, CRDT sync (Yjs/Automerge), Obsidian-like markdown editor
+      - langs: Swift, Kotlin, TypeScript, Rust
+      - skills: offline-first sync, rich text editor, search indexing, conflict resolution
+      - roles: Productivity App Developer, Tools Engineer
+    - Task / project management app
+      - stack: React Native/Flutter, GraphQL, realtime sync, calendar integrations (CalDAV), push reminders
+      - langs: TypeScript, Kotlin, Swift
+      - skills: task state modeling, recurring tasks, collaboration, notifications, board/list UX
+      - roles: Productivity Mobile Developer, SaaS Mobile Engineer
+    - Document scanner / OCR app
+      - stack: ML Kit, Vision framework, OpenCV, PDF SDKs (PSPDFKit), Core Image
+      - langs: Swift, Kotlin, C++
+      - skills: document edge detection, perspective correction, OCR, PDF generation, image enhancement
+      - roles: Computer Vision Mobile Developer, Utility App Engineer
+    - File manager / cloud storage app
+      - stack: Kotlin/Compose, SAF/Storage Access Framework, Files app providers, object storage SDKs
+      - langs: Kotlin, Swift, TypeScript
+      - skills: file system abstractions, sync engines, offline caching, cloud provider APIs
+      - roles: Systems Mobile Developer, Cloud Storage App Engineer
+    - Password manager / security app
+      - stack: SwiftUI/Compose, AES-GCM, Keychain/Keystore, biometric APIs, browser autofill
+      - langs: Swift, Kotlin, Rust
+      - skills: zero-knowledge encryption, KDF (Argon2), autofill frameworks, secure sync
+      - roles: Security Engineer, Password Manager Developer
+    - Keyboard / input method app
+      - stack: Android IME API, iOS keyboard extension, autocorrect/predictive models, NLP
+      - langs: Kotlin, Swift, Python (ML)
+      - skills: IME lifecycle, text prediction, swipe typing, personalization, privacy
+      - roles: Input Method Engineer, NLP Mobile Developer
+    - Automation / scripting companion app
+      - stack: Shortcuts/App Intents, Automate/Tasker, HomeKit, background task APIs
+      - langs: Swift, Kotlin
+      - skills: system automation, intent parsing, conditional logic, device triggers
+      - roles: Automation Engineer, iOS/Android Tooling Developer
+  - IoT companion apps
+    - Smart home control app
+      - stack: Matter SDK, HomeKit/HAP, Google Home/Weave, MQTT, BLE mesh, Flutter/React Native
+      - langs: Kotlin, Swift, TypeScript, C
+      - skills: device provisioning, local vs cloud control, home automation scenes, firmware OTA, Matter pairing
+      - roles: IoT Mobile Developer, Smart Home Engineer
+    - Wearable/device companion (BLE)
+      - stack: CoreBluetooth, Android BLE, Bluetooth GATT, DFU OTA, Kotlin/Swift
+      - langs: Swift, Kotlin, C
+      - skills: GATT services/characteristics, BLE pairing, firmware updates, connection stability, power management
+      - roles: Bluetooth Engineer, Embedded-Mobile Integration Developer
+    - Drone / robotics control app
+      - stack: DJI Mobile SDK, MAVLink, ROS bridge, video streaming (RTSP), Kotlin/Swift
+      - langs: Kotlin, Swift, C++, Python
+      - skills: telemetry, joystick input, FPV streaming, mission planning, geofencing
+      - roles: Robotics App Developer, Drone Software Engineer
+    - Automotive companion / EV charging app
+      - stack: car OEM SDKs, OCPP, Tesla/EV APIs, Bluetooth, MQTT, Kotlin/Swift
+      - langs: Kotlin, Swift, TypeScript
+      - skills: vehicle telemetry, charging session control, remote lock/start, fleet APIs
+      - roles: Connected Car App Developer, EV Charging Software Engineer
+    - Industrial / asset-tracking companion app
+      - stack: BLE beacons, UWB, RFID, LoRaWAN gateways, geofencing, Kotlin/Flutter
+      - langs: Kotlin, Swift, TypeScript
+      - skills: realtime asset location, inventory sync, scanner integration, alerting
+      - roles: Industrial IoT Developer, Logistics Software Engineer
+  - Wearables
+    - watchOS app
+      - stack: SwiftUI, WatchKit, HealthKit, WorkoutKit, WidgetKit (Smart Stack), watchOS complications
+      - langs: Swift
+      - skills: glanceable UI, complications, workout sessions, haptics, Watch↔iPhone sync (WatchConnectivity)
+      - roles: watchOS Developer, Apple Watch App Engineer
+    - Wear OS app
+      - stack: Jetpack Compose for Wear OS, Wear Health Services, Tile API, complication API, Kotlin
+      - langs: Kotlin
+      - skills: Tile rendering, always-on display, sensor access (heart rate/GPS), battery-aware background work
+      - roles: Wear OS Developer, Wearable Android Engineer
+    - Fitness wearable companion (Garmin/Fitbit/Polar)
+      - stack: Garmin Connect IQ (Monkey C), Fitbit SDK, GATT BLE, Kotlin/Swift
+      - langs: Monkey C, Kotlin, Swift
+      - skills: sensor data streaming, activity recognition, health metric sync, device SDK APIs
+      - roles: Wearable App Developer, Health Integration Engineer
+    - Smart ring / hearables / smart glasses app
+      - stack: BLE, vendor SDKs (Oura/RingConn), audio APIs, AR glasses SDKs, Kotlin/Swift
+      - langs: Swift, Kotlin, C
+      - skills: ultra-low-power device comms, sleep/HRV analytics, audio routing, heads-up display UI
+      - roles: Wearables Developer, Emerging Device Engineer
+  - Mobile augmented reality
+    - AR shopping / try-on app
+      - stack: ARKit (LiDAR, SceneKit/RealityKit), ARCore, Unity AR Foundation, 3D model pipelines (USDZ/glTF)
+      - langs: Swift, Kotlin, C#
+      - skills: surface/plane detection, 3D asset rendering, lighting estimation, occlusion, product configurators
+      - roles: AR Developer, Immersive Commerce Engineer
+    - AR navigation / wayfinding app
+      - stack: ARKit/ARCore, AR Cloud Anchors, VPS (Niantic Lightship, Google Geospatial), Mapbox
+      - langs: Swift, Kotlin, C#
+      - skills: geospatial anchors, camera pose tracking, path overlay, POI anchoring
+      - roles: AR Navigation Engineer, Spatial Computing Developer
+    - AR education / training app
+      - stack: ARKit/ARCore, Unity, RealityKit, 3D content creation (Blender), object detection
+      - langs: Swift, C#, Kotlin
+      - skills: interactive 3D lessons, image/object tracking, gesture interaction, content authoring
+      - roles: EdTech AR Developer, XR Content Developer
+    - Marker-based / object-tracking AR app
+      - stack: Vuforia, ARCore/ARKit image tracking, OpenCV, Unity
+      - langs: C#, Swift, Kotlin, C++
+      - skills: marker detection, target recognition, tracking robustness, calibration
+      - roles: Computer Vision AR Developer, XR Engineer
+    - Face / body effects AR (camera filters)
+      - stack: ARCore Face/ARKit Face Tracking, MediaPipe, ML Kit, Spark AR, Metal/OpenGL
+      - langs: Swift, Kotlin, C++, GLSL
+      - skills: face mesh tracking, AR filters, realtime shaders, skin segmentation, camera pipeline
+      - roles: Camera Effects Developer, Real-time Graphics Engineer
+  - Mobile app infrastructure
+    - Push notification / engagement platform
+      - stack: APNs, FCM, OneSignal, Braze, Airship, AWS SNS, Expo Notifications
+      - langs: Kotlin, Swift, TypeScript, Go
+      - skills: token management, notification routing, deep linking, delivery/retry, segmentation
+      - roles: Notifications Engineer, Growth Infrastructure Engineer
+    - Mobile analytics / product telemetry
+      - stack: Firebase Analytics, Amplitude, Mixpanel, Segment, Snowplow, PostHog
+      - langs: Kotlin, Swift, TypeScript, SQL
+      - skills: event instrumentation, funnel/cohort analysis, privacy compliance (GDPR/CCPA), data pipelines
+      - roles: Mobile Analytics Engineer, Data Engineer
+    - Crash reporting / observability
+      - stack: Crashlytics, Sentry, Bugsnag, Instabug, Datadog RUM, OpenTelemetry
+      - langs: Kotlin, Swift, TypeScript
+      - skills: symbolication, stack trace triage, performance tracing, error monitoring, release health
+      - roles: Mobile Reliability Engineer, Observability Engineer
+    - CI/CD and app release pipeline
+      - stack: Fastlane, GitHub Actions, Bitrise, Codemagic, Gradle, Xcode Cloud, TestFlight/Play Console
+      - langs: Ruby, YAML, Kotlin, Swift, Bash
+      - skills: build automation, signing/provisioning, beta distribution, versioning, store submission automation
+      - roles: Mobile DevOps Engineer, Release Engineer
+    - Feature flag / remote config / experimentation
+      - stack: Firebase Remote Config, LaunchDarkly, Statsig, Flagsmith, Optimizely
+      - langs: Kotlin, Swift, TypeScript
+      - skills: flag rollout strategies, A/B experimentation, kill switches, progressive delivery
+      - roles: Mobile Platform Engineer, Experimentation Engineer
+    - Backend-as-a-service / mobile backend (BaaS)
+      - stack: Firebase (Auth/Firestore/Storage), Supabase, AWS Amplify, Appwrite, Parse
+      - langs: Kotlin, Swift, TypeScript, SQL
+      - skills: authentication (OAuth/JWT), realtime DB, file storage, security rules, serverless functions
+      - roles: Mobile Backend Engineer, Full-Stack Mobile Developer
+    - App security / fraud / anti-tamper
+      - stack: RASP, app attestation (Play Integrity, App Attest), obfuscation (ProGuard/R8, Swift obfuscation), jailbreak/root detection
+      - langs: Kotlin, Swift, C++
+      - skills: reverse-engineering awareness, code hardening, certificate pinning, integrity attestation
+      - roles: Mobile Security Engineer, Application Security Analyst
+
+- Games & Interactive / Real-Time
+  - Game Engines & Frameworks
+    - Mainstream General-Purpose Engines
+      - Unity development
+        - stack: Unity 6, C# Jobs/Burst, DOTS/ECS, Unity Physics, Addressables, URP/HDRP
+        - langs: C#, HLSL, Shader Graph
+        - skills: component architecture, asset pipeline, editor scripting, performance optimization, mobile/console porting
+        - roles: Unity Developer, Gameplay Programmer, Mobile Game Developer
+      - Unreal Engine development
+        - stack: Unreal Engine 5, Blueprints, Nanite, Lumen, Niagara, Gameplay Ability System, Chaos Physics
+        - langs: C++, Blueprint visual scripting, HLSL
+        - skills: Actor/Component model, UObject reflection, replication, rendering, profiling with Unreal Insights
+        - roles: Unreal Developer, AAA Gameplay Engineer, Technical Designer
+      - Godot development
+        - stack: Godot 4, GDScript, Godot C# (Mono/.NET), GDExtension
+        - langs: GDScript, C#, C++, Rust
+        - skills: node/scene tree, signals, custom shaders, tool scripts, cross-platform export
+        - roles: Godot Developer, Indie Game Developer, Tools Programmer
+      - Proprietary / in-house AAA engines
+        - stack: id Tech, Frostbite, RE Engine, Decima, Snowdrop, Naughty Dog Engine, Anvil
+        - langs: C++, C, assembly/SIMD, custom scripting languages
+        - skills: engine architecture, memory management, data-oriented design, console SDKs (PS5/Xbox/Switch)
+        - roles: Engine Programmer, Senior Graphics Engineer, Core Tech Engineer
+    - 2D Game Frameworks
+      - Phaser
+        - stack: Phaser 3, WebGL/Canvas, Arcade Physics, Matter.js
+        - langs: JavaScript, TypeScript
+        - skills: web game loop, spritesheets, tilemaps, browser deployment, bundling
+        - roles: Web Game Developer, HTML5 Game Developer
+      - LÖVE / Love2D
+        - stack: LÖVE, LuaJIT, box2d integration, STB libraries
+        - langs: Lua
+        - skills: game loop design, immediate-mode rendering, Lua scripting, physics
+        - roles: Indie Game Developer, Lua Game Programmer
+      - Pygame / Arcade
+        - stack: Pygame, pygame-ce, Arcade, pyglet
+        - langs: Python
+        - skills: sprite blitting, event loops, prototyping, educational game design
+        - roles: Prototyper, Educational Game Developer, Python Developer
+      - MonoGame / FNA
+        - stack: MonoGame, FNA, SpriteBatch, Content Pipeline
+        - langs: C#
+        - skills: 2D/3D rendering, content pipeline, cross-platform .NET deployment
+        - roles: .NET Game Developer, Tools Developer
+      - Cocos2d-x / Cocos Creator
+        - stack: Cocos2d-x, Cocos Creator, DragonBones, Spine
+        - langs: C++, JavaScript, TypeScript
+        - skills: mobile 2D optimization, animation pipelines, in-app monetization
+        - roles: Mobile Game Developer, Casual Game Engineer
+      - Defold
+        - stack: Defold engine, Lua, Spine integration, Box2D-based physics
+        - langs: Lua
+        - skills: tiny binary export, HTML5 + mobile deployment, message passing architecture
+        - roles: Indie Game Developer, Mobile Game Programmer
+      - Raylib
+        - stack: Raylib, rlgl, raygui
+        - langs: C, C++, and bindings (Go, Rust, Odin, Zig, C#)
+        - skills: C-level graphics programming, prototyping, game math, cross-platform
+        - roles: Game Programmer, Graphics Tooling Developer
+      - HaxeFlixel / Heaps.io
+        - stack: HaxeFlixel, Heaps, OpenFL, Lime
+        - langs: Haxe
+        - skills: cross-platform compilation, fixed-timestep loops, 2D rendering
+        - roles: Haxe Game Developer, Cross-platform Developer
+    - Web & Browser Game Engines
+      - Three.js
+        - stack: Three.js, WebGL/WebGL2, glTF loaders, OrbitControls, post-processing
+        - langs: JavaScript, TypeScript, GLSL
+        - skills: scene graph, cameras, lighting, 3D math, browser performance
+        - roles: WebGL Developer, Creative Technologist, 3D Web Developer
+      - Babylon.js
+        - stack: Babylon.js, WebGPU support, Havok physics (WASM), GUI Editor, NME
+        - langs: TypeScript, JavaScript, GLSL/WGSL
+        - skills: PBR materials, post-processing, physics, WebXR support
+        - roles: Web3D Developer, Interactive Experience Developer
+      - PlayCanvas / Construct 3
+        - stack: PlayCanvas, Construct 3, Ammo.js physics
+        - langs: JavaScript, TypeScript, visual scripting
+        - skills: cloud-based editor, WebGL optimization, instant browser play
+        - roles: Web Game Developer, Interactive Media Developer
+    - Engine Tooling & Asset Pipelines
+      - Editor scripting & plugins
+        - stack: Unity Editor, Unreal Editor, Godot editor, PySide6/Qt for DCC tools
+        - langs: C#, C++, Python, GDScript
+        - skills: editor extension APIs, custom inspectors, automation, tool UX design
+        - roles: Tools Programmer, Editor Engineer, Technical Artist (pipeline)
+      - Build & asset pipelines
+        - stack: Jenkins, TeamCity, Git LFS, Perforce, Asset Bundles, Unreal Derived Data Cache
+        - langs: Python, C#, PowerShell, Groovy
+        - skills: CI/CD, asset cooking, binary diffing, deterministic builds, distribution
+        - roles: Build Engineer, DevOps for Games, Release Engineer
+  - Graphics & Rendering Programming
+    - Graphics APIs
+      - OpenGL
+        - stack: OpenGL 3.3+/4.6, GLFW, GLEW/GLAD, SDL2
+        - langs: C, C++, and language bindings
+        - skills: VAO/VBO, shaders, framebuffers, transform pipeline, matrix math
+        - roles: Graphics Programmer, Engine Developer
+      - Vulkan
+        - stack: Vulkan, Vulkan Memory Allocator, SPIR-V, MoltenVK, RenderDoc
+        - langs: C, C++, Rust (ash/wgpu)
+        - skills: command buffers, swap chains, descriptors, synchronization, multi-threaded rendering
+        - roles: Graphics Engineer, Low-Level GPU Engineer
+      - DirectX 11 / 12
+        - stack: Direct3D 11/12, HLSL, DXC, PIX, Agility SDK
+        - langs: C++, HLSL
+        - skills: resource binding, root signatures, pipeline state objects, command lists
+        - roles: Rendering Engineer, Windows Game Programmer
+      - Metal
+        - stack: Metal API, Metal Shading Language, metal-cpp, Xcode Instruments
+        - langs: C++, Objective-C, Swift, MSL
+        - skills: command queues, tile-based deferred rendering (TBDR), Apple GPU optimization
+        - roles: Apple Platform Graphics Engineer, iOS/macOS Game Developer
+      - WebGPU / WebGL
+        - stack: WebGPU (wgpu, Dawn), WebGL2, GLSL/WGSL
+        - langs: TypeScript, JavaScript, Rust, C++
+        - skills: compute pipelines, browser GPU access, cross-platform GPU abstraction
+        - roles: Web GPU Developer, Browser Rendering Engineer
+    - Real-Time Rendering Techniques
+      - Physically Based Rendering (PBR)
+        - stack: OpenGL/Vulkan/DX12, glTF PBR model, Filament, KTX textures
+        - langs: C++, GLSL/HLSL
+        - skills: BRDF models (Cook-Torrance), image-based lighting, tone mapping, ACES
+        - roles: Graphics Programmer, Rendering Engineer
+      - Forward vs deferred rendering
+        - stack: custom engines, Unity URP/HDRP, Unreal renderer
+        - langs: C++, HLSL/GLSL
+        - skills: G-buffers, MSAA vs TAA, light culling, bandwidth analysis
+        - roles: Rendering Engineer, Engine Programmer
+      - Real-time ray tracing
+        - stack: DirectX Raytracing (DXR), Vulkan Ray Tracing (VK_KHR_ray_tracing), Metal ray tracing, OptiX
+        - langs: C++, HLSL/GLSL/MSL, CUDA
+        - skills: BVH construction/traversal, denoising, hybrid raster+RT, BLAS/TLAS
+        - roles: Ray Tracing Engineer, Research Engineer, Graphics Scientist
+      - Global illumination & light transport
+        - stack: irradiance probes, light maps, voxel GI, SSGI, Lumen (Unreal)
+        - langs: C++, HLSL/GLSL
+        - skills: radiance caching, spherical harmonics, light probes, path tracing
+        - roles: Lighting Engineer, Rendering Specialist
+      - Shadow mapping & ambient occlusion
+        - stack: cascaded shadow maps, PCF/VSM, SSAO/HBAO, GTAO
+        - langs: C++, GLSL/HLSL
+        - skills: depth rendering, shadow acne/peter-panning fixes, AO kernels
+        - roles: Graphics Programmer, Rendering Engineer
+      - Post-processing & effects pipeline
+        - stack: bloom, motion blur, depth of field, tone mapping, color grading, FSR/DLSS/TSR
+        - langs: C++, HLSL/GLSL, compute shaders
+        - skills: render passes, temporal accumulation, upscaling, HDR pipelines
+        - roles: Rendering Engineer, Technical Artist
+    - Performance & Profiling
+      - GPU performance optimization
+        - stack: RenderDoc, Nsight Graphics, PIX, Xcode Metal Debugger, Tracy
+        - langs: C++, HLSL/GLSL
+        - skills: bottleneck analysis, occupancy, bandwidth vs ALU, level of detail (LOD)
+        - roles: Graphics Performance Engineer, Optimization Specialist
+      - Frame pacing & low-latency
+        - stack: Vulkan/DX12 present modes, VRR (G-Sync/FreeSync), Nvidia Reflex, AMD Anti-Lag
+        - langs: C++, C
+        - skills: swap chain configuration, input latency, frame graphs, present scheduling
+        - roles: Low-Latency Engineer, Systems Programmer
+  - Shaders & GPU Programming
+    - Shader Languages
+      - GLSL
+        - stack: OpenGL/Vulkan GLSL, glslangValidator, Shadertoy, KodeLife
+        - langs: GLSL, C++
+        - skills: vertex/fragment/compute shaders, uniforms, SDFs, noise functions
+        - roles: Shader Programmer, Technical Artist
+      - HLSL
+        - stack: DirectX HLSL, Unity ShaderLab, Unreal material editor
+        - langs: HLSL, C++
+        - skills: shader model targets, semantics, structured buffers, compute shaders
+        - roles: Shader Developer, Graphics Programmer
+      - MSL (Metal Shading Language)
+        - stack: Metal, Metal Shader Converter (SPIR-V to MSL)
+        - langs: MSL, C++
+        - skills: Apple GPU model, SIMD groups, tile shading, resource heaps
+        - roles: Apple Graphics Engineer, Shader Engineer
+      - WGSL
+        - stack: WebGPU, wgsl-analyzer, Tint compiler
+        - langs: WGSL, TypeScript/Rust
+        - skills: compute shaders, uniform/storage buffers, bind groups
+        - roles: WebGPU Developer, Shader Programmer
+      - SPIR-V & shader toolchains
+        - stack: SPIR-V, SPIRV-Cross, glslang, DXC, Slang
+        - langs: C++, Python
+        - skills: shader cross-compilation, reflection, shader permutation management
+        - roles: Tools Engineer, Engine Developer
+    - Compute Shaders & GPGPU
+      - General-purpose GPU compute
+        - stack: CUDA, OpenCL, Vulkan/DX12 compute, Metal compute, WebGPU compute
+        - langs: C++, CUDA C++, OpenCL C, GLSL/HLSL compute
+        - skills: parallel algorithms, tiling, shared memory, reduction, GPU sorting
+        - roles: GPGPU Engineer, Compute Engineer, HPC Developer
+      - GPU-driven rendering
+        - stack: mesh shaders, bindless rendering, Nanite-style cluster culling
+        - langs: C++, HLSL/GLSL
+        - skills: indirect draws, persistent buffers, occlusion culling on GPU
+        - roles: Graphics Engineer, Engine Programmer
+    - Shader Effects & Art
+      - Shadertoy / fragment shader art
+        - stack: Shadertoy, GLSL, KodeLife, ISF (Interactive Shader Format)
+        - langs: GLSL
+        - skills: raymarching, signed distance fields, domain repetition, fractals
+        - roles: Creative Technologist, Shader Artist, VJ
+      - Demoscene / intro programming
+        - stack: sizecoding tools, 4k/64k intros (Crinkler, Shader Minifier), WASM demos
+        - langs: C, C++, assembly, GLSL, JavaScript/WASM
+        - skills: size optimization, procedural audio/visuals, real-time constraints
+        - roles: Demoscene Artist, Systems Programmer
+      - VFX (Niagara / VFX Graph)
+        - stack: Unreal Niagara, Unity VFX Graph, Houdini
+        - langs: HLSL, C++ (custom modules), VEX (Houdini)
+        - skills: particle systems, GPU particles, flipbooks, data-flow graphs
+        - roles: VFX Artist, Technical Artist, Real-Time FX Engineer
+    - GPU Architecture & Low-Level
+      - GPU architecture fundamentals
+        - stack: Nvidia/AMD/Apple/Qualcomm/ARM Mali/Imagination documentation, vendor profilers
+        - langs: C++, HLSL/GLSL
+        - skills: warps/wavefronts, cache hierarchy, tiling, memory coalescing
+        - roles: GPU Software Engineer, Hardware/Driver Engineer
+  - Game Physics & Simulation
+    - Physics Engines
+      - Box2D
+        - stack: Box2D, box2d-lite, LiquidFun
+        - langs: C++, C#, JavaScript
+        - skills: 2D rigid bodies, joints, continuous collision, constraint solvers
+        - roles: Gameplay Programmer, Physics Programmer
+      - Bullet Physics
+        - stack: Bullet3, btSoftBody, pybullet
+        - langs: C++, Python, C#
+        - skills: rigid bodies, soft bodies, collision detection, robotics simulation
+        - roles: Physics Programmer, Robotics Simulation Engineer
+      - NVIDIA PhysX
+        - stack: PhysX 5, PhysX SDK, Flex, Blast (destruction), Flow (fluids)
+        - langs: C++, C#
+        - skills: rigid/soft/fluid simulation, joints, character controllers, vehicles, FEM
+        - roles: Physics Engineer, Simulation Programmer
+      - Jolt Physics
+        - stack: Jolt Physics, double-precision mode, JoltViewer
+        - langs: C++
+        - skills: multithreaded simulation, deterministic physics, networking integration
+        - roles: Physics Programmer, Engine Engineer
+      - Rapier
+        - stack: Rapier (Rust), rapier.js (WASM), bevy_rapier
+        - langs: Rust, JavaScript/TypeScript
+        - skills: deterministic stepping, cross-platform WASM, constraint solving
+        - roles: Rust Game Developer, Physics Tooling Engineer
+      - Havok / Chaos Physics (Unreal)
+        - stack: Havok, Unreal Chaos Physics, Destruction system
+        - langs: C++
+        - skills: large-scale destruction, vehicles, ragdolls, performance tuning
+        - roles: AAA Physics Engineer, Gameplay Systems Engineer
+    - Physics Topics
+      - Rigid body dynamics
+        - stack: Box2D, Bullet, PhysX, Jolt, custom constraint solvers
+        - langs: C++, C#, Rust
+        - skills: inertia tensors, impulse-based solvers, integrators (semi-implicit Euler, RK4), joints/constraints
+        - roles: Physics Programmer, Simulation Engineer
+      - Collision detection
+        - stack: GJK, EPA, SAT, broadphase (BVH, sweep-and-prune), bounding volumes
+        - langs: C++, C#, Rust
+        - skills: convex hulls, penetration depth, continuous collision detection, spatial hashing
+        - roles: Physics Engineer, Core Engine Developer
+      - Soft body, cloth & fluid
+        - stack: Position-Based Dynamics (PBD/XPBD), Flex, PhysX Flow, Verlet integration
+        - langs: C++, GLSL/HLSL compute, CUDA
+        - skills: constraints, particle simulation, FEM, SPH, GPU particle fluids
+        - roles: Simulation Programmer, Graphics/Physics Engineer
+      - Character controllers & ragdolls
+        - stack: PhysX character controller, capsule colliders, ragdoll + animation blending
+        - langs: C++, C#
+        - skills: kinematic vs dynamic bodies, grounding, animation-driven physics, root motion
+        - roles: Gameplay Programmer, Animation Engineer
+      - Vehicle dynamics
+        - stack: PhysX vehicles, Unreal Chaos Vehicles, raycast car, wheel colliders
+        - langs: C++, C#
+        - skills: suspension models, tire friction (Pacejka), drift, torque curves
+        - roles: Vehicle Simulation Engineer, Racing Game Developer
+  - Multiplayer & Netcode
+    - Network Architectures
+      - Client-server authoritative
+        - stack: dedicated servers, UDP, ENet, Steam Datagram Relay, Unreal Replication, Unity Netcode
+        - langs: C++, C#, Go, Rust
+        - skills: server authority, snapshots, prediction, replication, anti-cheat
+        - roles: Multiplayer Programmer, Network Engineer, Backend Engineer
+      - Peer-to-peer & rollback netcode
+        - stack: GGPO, rollback netcode frameworks, deterministic simulations
+        - langs: C++, C#, Rust
+        - skills: input delay, state rollback, determinism, frame synchronization
+        - roles: Netcode Engineer, Fighting Game Programmer
+      - Deterministic lockstep
+        - stack: fixed-point math, RTS lockstep engines, Unity DOTS
+        - langs: C++, C#, Rust
+        - skills: deterministic floating point, command queues, replay systems
+        - roles: RTS/MOBA Engineer, Simulation Programmer
+    - Realtime Transport & Protocols
+      - UDP-based protocols & libraries
+        - stack: ENet, RakNet, KCP, reliable-UDP libraries, QUIC
+        - langs: C, C++, Rust, Go
+        - skills: packet fragmentation, congestion control, sequence numbers, ack/nack
+        - roles: Network Programmer, Protocol Engineer
+      - Web realtime (WebSocket/WebRTC)
+        - stack: WebSocket, WebRTC DataChannels, Colyseus, Socket.IO, uWebSockets
+        - langs: TypeScript, JavaScript, C++
+        - skills: browser networking, signaling, STUN/TURN, low-latency web
+        - roles: Web Multiplayer Developer, Realtime Systems Engineer
+    - Backend & Infrastructure
+      - Dedicated servers & orchestration
+        - stack: Agones, Kubernetes, Docker, AWS GameLift, containers
+        - langs: Go, C++, Rust, Python
+        - skills: session management, autoscaling, region routing, DDoS mitigation
+        - roles: DevOps Engineer, Infrastructure Engineer, Site Reliability Engineer
+      - Matchmaking & backend services
+        - stack: PlayFab, Nakama, Heroic Labs, Colyseus, Steamworks, Epic Online Services
+        - langs: C#, TypeScript, Go, Lua, C++
+        - skills: matchmaking, leaderboards, accounts, live ops, analytics
+        - roles: Backend Engineer, Live Ops Engineer, Full-Stack Game Developer
+      - Persistence & databases for games
+        - stack: Redis, PostgreSQL, DynamoDB, Cassandra, ScyllaDB
+        - langs: SQL, Go, Rust, Python, TypeScript
+        - skills: data modeling, caching, sharding, event sourcing
+        - roles: Database Engineer, Backend Engineer
+    - MMO & Large-Scale Systems
+      - MMO server architecture
+        - stack: spatial partitioning, interest management, actor model (Erlang/Elixir), microservices
+        - langs: Erlang, Elixir, Go, C++, Java/Kotlin
+        - skills: entity interest management, zone sharding, load balancing, scale-out
+        - roles: MMO Server Engineer, Distributed Systems Engineer
+    - Networking Topics
+      - Prediction & interpolation
+        - stack: client prediction, server reconciliation, lag compensation
+        - langs: C++, C#
+        - skills: input prediction, snapshot interpolation, clock sync, jitter buffers
+        - roles: Netcode Engineer, Multiplayer Programmer
+      - Anti-cheat & security
+        - stack: server-authoritative validation, EAC, BattlEye, VAC, obfuscation
+        - langs: C++, C, Rust
+        - skills: memory integrity, kernel drivers, anomaly detection, replay forensics
+        - roles: Anti-Cheat Engineer, Security Engineer
+  - VR / AR / XR
+    - Virtual Reality
+      - Standalone VR (Quest etc.)
+        - stack: OpenXR, Meta XR SDK, Unity XR Interaction Toolkit, Unreal VR, Quest Link
+        - langs: C#, C++, C
+        - skills: fixed-foveated rendering, frame timing, guardian, hand tracking, performance budgets
+        - roles: VR Developer, XR Engineer, Immersive Experience Developer
+      - PC VR
+        - stack: SteamVR, OpenVR, OpenXR, Valve Index, HTC Vive
+        - langs: C++, C#
+        - skills: room-scale tracking, compositor, motion-to-photon latency
+        - roles: VR Developer, XR Programmer
+      - WebXR
+        - stack: WebXR Device API, Three.js/Babylon.js, A-Frame, PlayCanvas WebXR
+        - langs: JavaScript, TypeScript, GLSL/WGSL
+        - skills: WebXR sessions, input sources, hit-testing, immersive web
+        - roles: WebXR Developer, Creative Technologist
+    - Augmented Reality
+      - Mobile AR (ARKit/ARCore)
+        - stack: ARKit, ARCore, RealityKit, AR Foundation (Unity), Sceneform
+        - langs: Swift, Kotlin, C#, Objective-C
+        - skills: SLAM, plane detection, anchors, light estimation, occlusion
+        - roles: AR Developer, Mobile AR Engineer
+      - Marker & image tracking AR
+        - stack: Vuforia, AR.js, OpenCV-based tracking, Zappar, 8th Wall
+        - langs: C#, C++, JavaScript, Python
+        - skills: marker detection, homography, camera calibration, WebAR
+        - roles: AR Developer, Computer Vision Engineer
+      - Wearables & smart glasses
+        - stack: Snap Spectacles, Meta Ray-Ban, Xreal, Android XR, Snap Lens Studio
+        - langs: TypeScript, JavaScript, Kotlin, C#
+        - skills: Lenses/AR effects, micro-display rendering, edge compute
+        - roles: Wearables Developer, Lens/AR Effects Creator
+    - Mixed Reality & Spatial Computing
+      - Passthrough MR
+        - stack: Meta Presence Platform, Quest Passthrough, visionOS/RealityKit (Vision Pro)
+        - langs: C#, Swift, C++
+        - skills: scene mesh/understanding, occlusion, spatial anchors, shared spaces
+        - roles: MR Developer, Spatial Computing Engineer
+      - Hand, eye & body tracking
+        - stack: Ultraleap, Meta Hand Tracking, eye tracking SDKs, MediaPipe
+        - langs: C++, C#, Python
+        - skills: skeleton tracking, gesture recognition, gaze, retargeting
+        - roles: XR Interaction Engineer, Computer Vision Developer
+      - XR collaboration & remote
+        - stack: Photon Fusion, Normcore, WebRTC, shared anchors
+        - langs: C#, TypeScript, C++
+        - skills: shared spaces, avatars, persistence, co-presence
+        - roles: XR Network Engineer, Spatial App Developer
+  - Simulation & Serious Games
+    - Vehicle & Flight Simulation
+      - Flight simulators
+        - stack: X-Plane SDK, Microsoft Flight Simulator SDK, JSBSim, FlightGear
+        - langs: C++, C, Python, Lua
+        - skills: aerodynamics, flight models, avionics, weather systems, GIS terrain
+        - roles: Flight Simulation Engineer, Avionics Software Developer
+      - Racing / driving simulators
+        - stack: Assetto Corsa physics, rFactor, Unreal Chaos Vehicles, tire models
+        - langs: C++, C#
+        - skills: vehicle dynamics, track models, telemetry, force feedback
+        - roles: Vehicle Dynamics Engineer, Racing Sim Developer
+      - Marine & underwater simulation
+        - stack: custom engines, NVIDIA PhysX fluids, buoyancy models
+        - langs: C++, C#
+        - skills: hydrodynamics, buoyancy, waves (Gerstner), underwater optics
+        - roles: Simulation Developer, Marine Software Engineer
+    - Scientific & Physics Simulation
+      - Molecular & particle simulation
+        - stack: LAMMPS, GROMACS, HOOMD-blue, OpenMM, CUDA
+        - langs: C++, CUDA, Python, Fortran
+        - skills: molecular dynamics, force fields, HPC, visualization
+        - roles: Computational Scientist, HPC Engineer, Scientific Software Developer
+      - Finite element / CFD
+        - stack: OpenFOAM, ANSYS, FEniCS, deal.II, SU2
+        - langs: C++, Python, Fortran
+        - skills: FEM, CFD solvers, meshing, numerical methods
+        - roles: CFD Engineer, Simulation Software Developer
+      - Robotics simulation
+        - stack: Gazebo, Isaac Sim, MuJoCo, Webots, PyBullet, ROS
+        - langs: C++, Python
+        - skills: kinematics/dynamics, sensor models, RL training, ROS
+        - roles: Robotics Simulation Engineer, Embodied AI Engineer
+    - Urban, Traffic & Agent-Based Simulation
+      - City & traffic simulation
+        - stack: SUMO, MATSim, Aimsun, custom agent sims, Unity/Unreal urban sims
+        - langs: Python, Java, C++, C#
+        - skills: agent-based modeling, traffic flow, cellular automata, GIS
+        - roles: Traffic Simulation Engineer, Urban Systems Modeler
+      - Crowd & pedestrian simulation
+        - stack: Unreal Mass, Golaem Crowd, custom flocking/ORCA
+        - langs: C++, C#, Python
+        - skills: steering behaviors, RVO/ORCA, navigation, crowd dynamics
+        - roles: Crowd Simulation Engineer, Gameplay AI Programmer
+      - Agent-based modeling (ABM)
+        - stack: NetLogo, Mesa, Repast, AnyLogic
+        - langs: Python, Java, NetLogo
+        - skills: emergent behavior, cellular automata, stochastic modeling
+        - roles: Simulation Modeler, Research Software Engineer
+    - Digital Twins & Training
+      - Digital twins
+        - stack: Unreal/Unity, NVIDIA Omniverse, USD, IoT data streams
+        - langs: C++, C#, Python
+        - skills: USD pipeline, real-time data binding, sensor fusion, IoT integration
+        - roles: Digital Twin Engineer, Real-Time 3D Developer
+      - Military & training simulators
+        - stack: VBS3/VBS4, Unreal, Unity, haptics, SCORM/LMS integration
+        - langs: C++, C#, Python
+        - skills: scenario authoring, after-action review, haptic devices, certification
+        - roles: Training Simulation Developer, Serious Games Engineer
+      - Surgical / medical simulation
+        - stack: Unity/Unreal, SOFA Framework, haptics (3D Systems), VR
+        - langs: C++, C#, Python
+        - skills: soft-tissue deformation, haptics, anatomical models, validation
+        - roles: Medical Simulation Developer, Health Tech Engineer
+    - Visualization
+      - Data & scientific visualization
+        - stack: VTK, ParaView, Three.js, Deck.gl, Unity/Unreal data viz
+        - langs: Python, C++, JavaScript/TypeScript
+        - skills: volume rendering, point clouds, streaming large data, interaction
+        - roles: Data Visualization Engineer, Scientific Visualization Developer
+  - Creative Coding & Generative Art
+    - Creative Coding Frameworks
+      - p5.js / Processing
+        - stack: p5.js, Processing, p5.sound, ml5.js
+        - langs: JavaScript, Java, Python (Processing.py)
+        - skills: 2D drawing, animation loops, interactivity, generative systems
+        - roles: Creative Technologist, Generative Artist, Educator
+      - openFrameworks / Cinder
+        - stack: openFrameworks, Cinder, GLFW, addons
+        - langs: C++
+        - skills: C++ media apps, computer vision (OpenCV), audio, GPU
+        - roles: Creative Coder, Interactive Installation Developer
+      - TouchDesigner / Max-MSP / vvvv
+        - stack: TouchDesigner, Max/MSP/Jitter, vvvv (VL), Pure Data
+        - langs: Python, visual/node programming, C#/VL
+        - skills: node-based real-time media, video mapping, MIDI/OSC, live performance
+        - roles: Interactive Media Artist, AV Engineer, VJ
+      - Shader & WebGL art
+        - stack: Shadertoy, Three.js, regl, OGL, p5.js WebGL
+        - langs: GLSL, JavaScript, TypeScript
+        - skills: raymarching, SDFs, generative shaders, real-time visuals
+        - roles: Creative Technologist, WebGL Artist
+    - Generative & Procedural Art
+      - Plotter & generative design
+        - stack: Processing, p5.js, Python (vsketch, py5), AxiDraw, pen plotters
+        - langs: Python, Java, JavaScript
+        - skills: vector output, SVG/HPGL, geometric algorithms, print production
+        - roles: Generative Artist, Computational Designer
+      - AI generative art (interactive)
+        - stack: Stable Diffusion, ComfyUI, Runway, TouchDesigner + ML, CLIP
+        - langs: Python, JavaScript
+        - skills: diffusion models, latent space, prompt/control, real-time pipelines
+        - roles: AI Artist, Creative ML Engineer
+      - Live visuals & VJing
+        - stack: TouchDesigner, Resolume, Notch, Unreal nDisplay
+        - langs: Python, visual scripting, GLSL
+        - skills: real-time compositing, NDI/Spout/Syphon, beat sync, DMX/lighting
+        - roles: VJ, Live Visuals Artist, Show Control Engineer
+    - Installation & Immersive Art
+      - Interactive installations
+        - stack: TouchDesigner, openFrameworks, Arduino, Kinect, sensors, projection mapping
+        - langs: C++, Python, JavaScript, Processing
+        - skills: sensor integration, computer vision, mapping, exhibit design
+        - roles: Interactive Installation Artist, Experiential Designer
+      - Projection mapping
+        - stack: MadMapper, Resolume, TouchDesigner, Notch
+        - langs: Python, visual scripting, GLSL
+        - skills: surface calibration, edge blending, media servers, venue integration
+        - roles: Projection Mapping Specialist, AV Technician
+  - Procedural Generation
+    - Terrain & World Generation
+      - Voxel worlds
+        - stack: custom engines, MagicaVoxel, marching cubes, voxel plugins
+        - langs: C++, C#, Rust, JavaScript
+        - skills: marching cubes/dual contouring, chunking, LOD, greedy meshing, octrees
+        - roles: Engine Programmer, Procedural World Developer
+      - Terrain heightmaps & noise
+        - stack: FastNoiseLite, libnoise, Houdini, Unreal Landscape, Unity Terrain
+        - langs: C++, C#, Python
+        - skills: Perlin/Simplex noise, fractal Brownian motion, erosion, hydrology
+        - roles: Procedural Artist, Technical Artist, World Builder
+      - Biomes & ecosystems
+        - stack: noise layers, Voronoi, climate simulation, Unreal/Unity terrain tools
+        - langs: C++, C#, Python
+        - skills: biome mapping, scatter systems, vegetation, climate zones
+        - roles: Procedural Environment Artist, Technical Designer
+    - Level & Dungeon Generation
+      - Dungeon / roguelike generation
+        - stack: custom algorithms, Rot.js, DunGen, Wave Function Collapse (WFC)
+        - langs: JavaScript, C#, C++, Python
+        - skills: BSP, cellular automata, graph placement, WFC, constraint solving
+        - roles: Procedural Content Engineer, Roguelike Developer
+      - Room & layout synthesis
+        - stack: Wave Function Collapse, MarkovJunior, constraint solvers
+        - langs: C#, Python, JavaScript, C++
+        - skills: constraint propagation, grammar-based generation, graph algorithms
+        - roles: Procedural Generation Engineer, Tools Programmer
+    - Grammar & Structure Generation
+      - L-systems & grammar-based
+        - stack: L-systems, context-free grammars, shape grammars, Houdini, SpeedTree
+        - langs: Python, C++, C#, VEX
+        - skills: rewriting systems, plant modeling, architectural grammars
+        - roles: Procedural Artist, Technical Artist, Computational Botanist
+      - Mesh & texture synthesis
+        - stack: Houdini, Substance Designer, graph-based procedural texturing
+        - langs: Python, VEX, HLSL/GLSL
+        - skills: node graphs, noise compositing, tiling, PBR material generation
+        - roles: Procedural Texture Artist, Technical Artist
+    - ML-Assisted Content Generation
+      - AI-assisted level & asset generation
+        - stack: GANs, diffusion, VAEs, TensorFlow/PyTorch, Unity/Unreal ML integration
+        - langs: Python, C#, C++
+        - skills: generative models, latent space editing, content pipelines
+        - roles: ML Engineer (Games), Procedural Content Researcher
+  - Game AI
+    - Pathfinding & Navigation
+      - Grid & graph pathfinding
+        - stack: A*, Dijkstra, JPS (Jump Point Search), hierarchical pathfinding
+        - langs: C++, C#, Python
+        - skills: heuristics, priority queues, nav grids, dynamic obstacles
+        - roles: Gameplay AI Programmer, Engine Engineer
+      - Navigation meshes
+        - stack: Recast/Detour, Unity NavMesh, Unreal Navigation System
+        - langs: C++, C#
+        - skills: navmesh generation, path smoothing, steering, local avoidance
+        - roles: AI Programmer, Gameplay Engineer
+    - Decision Making
+      - Behavior trees
+        - stack: Unreal Behavior Tree, custom BT frameworks, Opsive Behavior Designer
+        - langs: C++, C#, Python
+        - skills: composite/leaf nodes, decorators, blackboards, debugging
+        - roles: AI Programmer, Gameplay Programmer
+      - Finite state machines
+        - stack: state machine frameworks, AnimGraph state machines
+        - langs: C++, C#, GDScript
+        - skills: state design, transitions, hierarchical FSMs
+        - roles: Gameplay Programmer, AI Engineer
+      - GOAP & utility AI
+        - stack: GOAP frameworks, Infinite Axis Utility System, custom planners
+        - langs: C++, C#
+        - skills: action planning, utility scoring, goal selection, emergent behavior
+        - roles: AI Systems Engineer, Gameplay AI Programmer
+      - Planners & HTN
+        - stack: Hierarchical Task Networks, STRIPS planners, MCTS
+        - langs: C++, C#, Python
+        - skills: task decomposition, planning, search, scheduling
+        - roles: AI Engineer, Game AI Researcher
+    - NPC & Crowd Systems
+      - Crowd & flocking
+        - stack: boids, RVO/ORCA, Unreal Mass, Golaem Crowd
+        - langs: C++, C#, Python
+        - skills: steering behaviors, collision avoidance, group behavior
+        - roles: Crowd Simulation Engineer, AI Programmer
+      - Dialogue & narrative AI
+        - stack: Ink, Yarn Spinner, Twine, dialogue managers, LLM integration
+        - langs: C#, JavaScript, Python, GDScript
+        - skills: dialogue trees, narrative scripting, NLP/LLM prompting
+        - roles: Narrative Designer, AI Dialogue Engineer
+    - Machine Learning for Games
+      - Reinforcement learning agents
+        - stack: ML-Agents (Unity), Gymnasium, Stable-Baselines3, RLlib, Isaac Gym
+        - langs: Python, C#, C++
+        - skills: RL (PPO/SAC/DQN), reward shaping, self-play, sim-to-real
+        - roles: ML Engineer, Research Engineer, Game AI Researcher
+      - Imitation learning & behavior cloning
+        - stack: PyTorch, TensorFlow, behavior cloning, GAIL
+        - langs: Python
+        - skills: demonstration collection, policy learning, dataset curation
+        - roles: ML Research Engineer, AI Programmer
+      - Neural animation & motion
+        - stack: Motion Matching, phase-functioned neural networks, PyTorch
+        - langs: Python, C++
+        - skills: animation blending, learned motion, runtime inference
+        - roles: Animation ML Engineer, Technical Animator
+  - Game Audio & Tools
+    - Audio Middleware
+      - FMOD
+        - stack: FMOD Studio, FMOD Core API, Unity/Unreal integration
+        - langs: C++, C#, Lua
+        - skills: events, parameters, snapshots, buses, profiling, mixing
+        - roles: Audio Programmer, Sound Designer, Technical Sound Designer
+      - Wwise
+        - stack: Wwise, AkAudio, Unity/Unreal integration
+        - langs: C++, C#
+        - skills: event systems, RTPCs, states/switches, spatial audio, integration
+        - roles: Audio Programmer, Technical Audio Designer
+      - Native audio APIs
+        - stack: OpenAL, SDL_mixer, miniaudio, XAudio2, CoreAudio, Web Audio API
+        - langs: C, C++, JavaScript
+        - skills: mixing, streaming, 3D panning, HRTF, latency
+        - roles: Audio Engine Programmer, Systems Audio Developer
+    - Procedural & Interactive Audio
+      - Procedural audio & DSP
+        - stack: Pure Data, Max/MSP, SuperCollider, Csound, FAUST, JUCE
+        - langs: C++, C, JavaScript, FAUST
+        - skills: synthesis, DSP, filters, spatialization, real-time processing
+        - roles: Audio DSP Engineer, Procedural Audio Designer
+      - Interactive & adaptive music
+        - stack: Wwise, FMOD, Elias, granular engines, horizontal/vertical re-sequencing
+        - langs: C++, C#, Lua
+        - skills: vertical layering, horizontal resequencing, stems, transitions
+        - roles: Adaptive Music Composer, Technical Audio Designer
+      - Spatial audio (HRTF, ambisonics)
+        - stack: Steam Audio, Resonance Audio, Oculus Spatializer, Wwise/FMOD spatial
+        - langs: C++, C#
+        - skills: HRTF, ambisonics, occlusion/reverb zones, head-tracking
+        - roles: Spatial Audio Engineer, Audio Programmer
+    - Audio Tooling & Pipelines
+      - DAW & middleware scripting
+        - stack: REAPER (ReaScript), Wwise/FMOD, Python, batch processing
+        - langs: Python, Lua, C++
+        - skills: asset pipelines, loudness normalization (LUFS), batch export, versioning
+        - roles: Audio Pipeline Developer, Technical Sound Designer
+      - Voice & speech systems
+        - stack: VO pipelines, neural TTS, ElevenLabs, speech recognition, lip sync
+        - langs: Python, C#, C++, JavaScript
+        - skills: dialogue management, TTS/STT integration, lip sync (visemes)
+        - roles: Voice Systems Engineer, Dialogue Developer
+    - Music Technology
+      - Audio plug-ins (VST/AU)
+        - stack: JUCE, iPlug2, Rust (nih-plug), FAUST
+        - langs: C++, Rust, C
+        - skills: DSP algorithms, real-time constraints, DAW integration, UI
+        - roles: Audio Plug-in Developer, DSP Engineer
+      - Music apps & instruments
+        - stack: JUCE, Web Audio API, Tone.js, Web MIDI, Max/MSP
+        - langs: C++, JavaScript, TypeScript, Python
+        - skills: MIDI, synthesis, sequencers, UI/UX, real-time scheduling
+        - roles: Music Software Developer, Creative Technologist
+
+- Data, AI & ML
+  - Data Engineering & Pipelines
+    - Batch Processing
+      - Distributed batch frameworks
+        - stack: Apache Spark, Hadoop MapReduce, Databricks, EMR
+        - langs: Scala, Java, Python, SQL
+        - skills: DAG optimization, partitioning, shuffling, resource tuning
+        - roles: Data Engineer, Big Data Engineer, Spark Developer
+      - Orchestration & scheduling
+        - stack: Apache Airflow, Dagster, Prefect, Luigi, Temporal
+        - langs: Python
+        - skills: DAG authoring, retries/backfills, SLAs, idempotency
+        - roles: Data Engineer, Data Platform Engineer, Workflow Engineer
+      - Data transformation & modeling
+        - stack: dbt, SQLMesh, Dataform, Spark SQL
+        - langs: SQL, Jinja, Python
+        - skills: dimensional modeling, star schema, data contracts, CI/CD for SQL
+        - roles: Analytics Engineer, Data Engineer, Data Modeler
+      - Lakehouse & table formats
+        - stack: Apache Iceberg, Delta Lake, Apache Hudi, Nessie
+        - langs: SQL, Python, Java, Scala
+        - skills: ACID on object storage, time travel, schema evolution, partitioning
+        - roles: Data Platform Engineer, Lakehouse Engineer, Big Data Architect
+    - Streaming & Real-time
+      - Event streaming platforms
+        - stack: Apache Kafka, Redpanda, Amazon MSK, Confluent
+        - langs: Java, Python, Go, C#
+        - skills: topics/partitions, exactly-once semantics, backpressure, schema registry
+        - roles: Streaming Engineer, Data Engineer, Platform Engineer
+      - Stream processing engines
+        - stack: Apache Flink, Kafka Streams, Spark Structured Streaming, Bytewax, RisingWave
+        - langs: Java, Scala, Python, SQL
+        - skills: windowing, watermarks, stateful processing, CEP
+        - roles: Streaming Data Engineer, Real-time Systems Engineer
+      - Change data capture (CDC)
+        - stack: Debezium, Kafka Connect, Fivetran, Airbyte
+        - langs: Java, Python, SQL
+        - skills: WAL/oplog capture, log-based CDC, schema drift handling
+        - roles: Data Integration Engineer, Data Engineer
+      - Real-time analytics
+        - stack: ClickHouse, Apache Pinot, Druid, Materialize, Tinybird
+        - langs: SQL, Python, Java
+        - skills: OLAP indexing, low-latency aggregation, pre-aggregation
+        - roles: Real-time Analytics Engineer, OLAP Engineer
+    - Data Integration & Ingestion
+      - ELT/ETL tooling
+        - stack: Airbyte, Fivetran, Meltano, Talend, Apache NiFi
+        - langs: Python, SQL, Java
+        - skills: connector development, incremental loads, data quality checks
+        - roles: Data Integration Engineer, ETL Developer
+      - Data quality & observability
+        - stack: Great Expectations, dbt tests, Soda, Monte Carlo, OpenLineage
+        - langs: Python, SQL, YAML
+        - skills: data profiling, anomaly detection, lineage tracking, SLAs
+        - roles: Data Quality Engineer, Data Reliability Engineer
+      - Data governance & catalogs
+        - stack: OpenMetadata, Amundsen, DataHub, Apache Atlas, Collibra
+        - langs: Python, SQL, Java
+        - skills: metadata management, PII classification, access policy, lineage
+        - roles: Data Governance Engineer, Data Steward, Metadata Engineer
+      - Data mesh & contracts
+        - stack: data contract schemas, Confluent Schema Registry, dbt exposures
+        - langs: SQL, Python, JSON Schema, Avro, Protobuf
+        - skills: domain ownership, data product APIs, schema evolution, federation
+        - roles: Data Platform Architect, Data Product Engineer
+    - Data Storage & Warehousing
+      - Cloud data warehouses
+        - stack: Snowflake, BigQuery, Amazon Redshift, Databricks SQL
+        - langs: SQL, Python
+        - skills: columnar storage, clustering, materialized views, cost optimization
+        - roles: Data Warehouse Engineer, Analytics Engineer
+      - Feature stores (ML data)
+        - stack: Feast, Tecton, Hopsworks, Databricks Feature Store
+        - langs: Python, SQL
+        - skills: online/offline serving parity, point-in-time joins, feature versioning
+        - roles: ML Engineer, ML Platform Engineer
+  - Databases
+    - Relational (SQL)
+      - OLTP engines
+        - stack: PostgreSQL, MySQL, SQL Server, Oracle, CockroachDB
+        - langs: SQL, PL/pgSQL, T-SQL, PL/SQL
+        - skills: normalization, indexing, transactions/ACID, query planning, locking
+        - roles: Database Engineer, Backend Engineer, DBA
+      - Embedded & edge SQL
+        - stack: SQLite, DuckDB, libSQL, PostgreSQL-compatible embedded
+        - langs: SQL, C, Rust, Python
+        - skills: single-file durability, WAL, in-process analytics, columnar scan
+        - roles: Backend Engineer, Embedded Systems Engineer, Data Engineer
+      - Distributed SQL / NewSQL
+        - stack: CockroachDB, TiDB, YugabyteDB, Google Spanner, PlanetScale
+        - langs: SQL, Go, Rust
+        - skills: sharding, consensus (Raft/Paxos), distributed transactions, geo-replication
+        - roles: Distributed Systems Engineer, Database Reliability Engineer
+    - NoSQL
+      - Document stores
+        - stack: MongoDB, Couchbase, Firestore, Amazon DocumentDB
+        - langs: JavaScript, Python, Go, Java
+        - skills: schema design, aggregation pipelines, indexing, denormalization
+        - roles: Backend Engineer, NoSQL Developer, Database Engineer
+      - Key-value stores
+        - stack: Redis, DynamoDB, RocksDB, etcd, Memcached
+        - langs: C, Go, Java, Python
+        - skills: caching strategies, TTL/eviction, consistent hashing, durability
+        - roles: Backend Engineer, Cache/Performance Engineer, SRE
+      - Wide-column stores
+        - stack: Apache Cassandra, ScyllaDB, HBase, Bigtable, Azure Cosmos DB
+        - langs: Java, Go, C++, Python
+        - skills: data modeling by query, LSM trees, tombstones, compaction
+        - roles: Big Data Engineer, Distributed Database Engineer
+      - Graph databases
+        - stack: Neo4j, Amazon Neptune, ArangoDB, TigerGraph, Memgraph
+        - langs: Cypher, Gremlin, SPARQL, Python, Java
+        - skills: graph traversal, pathfinding, property graph modeling, centrality
+        - roles: Graph Data Engineer, Knowledge Graph Engineer, Backend Engineer
+    - Vector Databases & Search
+      - Dedicated vector stores
+        - stack: Pinecone, Weaviate, Qdrant, Milvus, Zilliz, Chroma
+        - langs: Python, Go, Rust, TypeScript
+        - skills: ANN indexes (HNSW/IVF), embedding management, hybrid search, metadata filtering
+        - roles: AI Engineer, Vector DB Engineer, Search Engineer
+      - Search engines (lexical + hybrid)
+        - stack: Elasticsearch, OpenSearch, Solr, Vespa, Meilisearch, Typesense
+        - langs: Java, Python, Go, Rust
+        - skills: inverted indexes, BM25, kNN hybrid ranking, relevance tuning
+        - roles: Search Engineer, Relevance Engineer, Backend Engineer
+      - Graph + vector hybrid (GraphRAG)
+        - stack: Neo4j vector index, Kùzu, Memgraph, FalkorDB, Amazon Neptune
+        - langs: Python, Cypher, Gremlin
+        - skills: knowledge graphs, entity resolution, multi-hop retrieval, embeddings
+        - roles: Knowledge Graph Engineer, RAG Engineer, AI Engineer
+    - Time-series Databases
+      - Metrics & monitoring TSDBs
+        - stack: Prometheus, InfluxDB, VictoriaMetrics, TimescaleDB, QuestDB
+        - langs: Go, Rust, Python, SQL
+        - skills: downsampling, retention policies, cardinality management, compression
+        - roles: Observability Engineer, SRE, Time-series Data Engineer
+      - Financial/event tick stores
+        - stack: kdb+, ArcticDB, ClickHouse, InfluxDB
+        - langs: q, Python, SQL, Java
+        - skills: tick data, columnar compression, as-of joins, real-time aggregation
+        - roles: Quant Developer, Market Data Engineer, Time-series Engineer
+    - NewSQL / Specialized
+      - Multi-model databases
+        - stack: ArangoDB, Cosmos DB, OrientDB, SurrealDB
+        - langs: AQL, Gremlin, SQL, Rust, JavaScript
+        - skills: polyglot modeling, cross-model queries, consistency tuning
+        - roles: Backend Engineer, Database Architect
+      - In-memory / real-time OLTP
+        - stack: Redis, Dragonfly, Aerospike, VoltDB, MemSQL/SingleStore
+        - langs: C, Go, SQL, Java
+        - skills: memory layout, hot keys, eviction, real-time transactions
+        - roles: Performance Engineer, Real-time Systems Engineer
+  - Data Analysis, BI & Dashboards
+    - BI & Reporting
+      - Self-service BI platforms
+        - stack: Tableau, Power BI, Looker/Looker Studio, Metabase, Superset
+        - langs: SQL, DAX, LookML, Python
+        - skills: semantic layers, KPI design, drill-downs, data storytelling
+        - roles: BI Developer, Data Analyst, Analytics Engineer
+      - Headless / semantic-layer BI
+        - stack: dbt Semantic Layer, Cube.js, Malloy, MetricFlow
+        - langs: SQL, TypeScript, Python, YAML
+        - skills: metric definitions, caching, access control, API-based analytics
+        - roles: Analytics Engineer, Metrics Platform Engineer
+      - Embedded analytics
+        - stack: Cube.js, Metabase embed, Looker embed, Superset
+        - langs: TypeScript, React, SQL, Python
+        - skills: multi-tenant embedding, SSO/JWT, dashboard SDKs
+        - roles: Full-stack Developer, Analytics Platform Engineer
+    - Spreadsheet & Notebook Analysis
+      - Programmatic notebooks
+        - stack: Jupyter, Deepnote, Hex, Observable, Quarto
+        - langs: Python, SQL, R, JavaScript, Julia
+        - skills: reproducible research, literate programming, interactive widgets
+        - roles: Data Analyst, Data Scientist, Research Engineer
+      - Spreadsheet-scale engines
+        - stack: Excel/Power Query, Google Sheets, DuckDB, Polars, pandas
+        - langs: SQL, Python, M/Power Query, JavaScript
+        - skills: pivot tables, data wrangling, vectorized operations, lookups
+        - roles: Data Analyst, Business Analyst, Operations Analyst
+      - Dataframes & wrangling
+        - stack: pandas, Polars, dplyr, data.table, Ibis, Arrow
+        - langs: Python, R, SQL
+        - skills: joins/reshaping, groupby, window functions, memory efficiency
+        - roles: Data Analyst, Data Scientist, Analytics Engineer
+    - Statistical Analysis & Experimentation
+      - A/B testing & experimentation platforms
+        - stack: Statsig, GrowthBook, Eppo, Optimizely, in-house causal libs
+        - langs: Python, R, SQL, TypeScript
+        - skills: hypothesis testing, sequential testing, variance reduction, CUPED
+        - roles: Data Scientist, Experimentation Scientist, Product Analyst
+      - Causal inference & econometrics
+        - stack: DoWhy, EconML, CausalML, Pyro, Stan
+        - langs: Python, R, Stan
+        - skills: DAGs, IV, diff-in-diff, propensity scores, synthetic controls
+        - roles: Causal Inference Scientist, Economist, Data Scientist
+      - Bayesian & probabilistic modeling
+        - stack: Stan, PyMC, Pyro, NumPyro, TensorFlow Probability, brms
+        - langs: Python, R, Julia
+        - skills: MCMC, variational inference, hierarchical models, priors
+        - roles: Bayesian Statistician, Quantitative Scientist, Data Scientist
+  - Data Visualization
+    - Interactive Web Visualization
+      - Declarative JS charting
+        - stack: D3.js, Vega, Vega-Lite, Observable Plot, ECharts
+        - langs: JavaScript, TypeScript
+        - skills: scales/axes, data binding, transitions, accessibility
+        - roles: Data Visualization Engineer, Frontend Developer
+      - GPU/WebGL visualization
+        - stack: deck.gl, regl, Three.js, WebGPU, Mapbox GL
+        - langs: JavaScript, TypeScript, GLSL
+        - skills: instanced rendering, shaders, large-dataset rendering, maps
+        - roles: Visualization Engineer, Frontend/Graphics Developer
+      - Dashboard frameworks
+        - stack: Streamlit, Dash/Plotly, Shiny, Bokeh, Panel, Gradio
+        - langs: Python, R, JavaScript
+        - skills: reactive layouts, callbacks, caching, deployment
+        - roles: Data App Developer, Data Visualization Engineer
+    - Scientific & Statistical Plotting
+      - Python statistical plotting
+        - stack: Matplotlib, seaborn, Plotly, Altair, HoloViews
+        - langs: Python
+        - skills: grammar of graphics, faceting, statistical transforms, color theory
+        - roles: Data Scientist, Data Visualization Analyst
+      - R / grammar-of-graphics
+        - stack: ggplot2, plotly for R, shiny, ggiraph, patchwork
+        - langs: R
+        - skills: geoms/layers, aesthetics mapping, themes, animation
+        - roles: Data Scientist, R Developer, Visualization Analyst
+      - Geospatial visualization
+        - stack: Mapbox, Leaflet, deck.gl, kepler.gl, QGIS, GeoPandas
+        - langs: JavaScript, Python, SQL, R
+        - skills: projections, vector/raster tiles, geospatial joins, choropleths
+        - roles: GIS Developer, Geospatial Data Scientist, Visualization Engineer
+    - Advanced & Emerging Visualization
+      - Network & graph visualization
+        - stack: Gephi, Cytoscape.js, Sigma.js, KeyLines, Neo4j Bloom
+        - langs: JavaScript, Python, Java
+        - skills: force-directed layouts, community detection, graph algorithms
+        - roles: Graph Visualization Engineer, Network Analyst
+      - Narrative & interactive storytelling
+        - stack: Flourish, Observable, Scrollama, Idyll, Vev
+        - langs: JavaScript, HTML/CSS, Python
+        - skills: scrollytelling, annotation layers, responsive design
+        - roles: Data Journalist, Visualization Designer, Data Storyteller
+  - Classical Machine Learning
+    - Core ML Libraries & Workflow
+      - Tabular modeling stack
+        - stack: scikit-learn, XGBoost, LightGBM, CatBoost, AutoGluon
+        - langs: Python, C++, R
+        - skills: feature engineering, cross-validation, hyperparameter tuning, calibration
+        - roles: Machine Learning Engineer, Data Scientist
+      - Statistical learning in R
+        - stack: caret, tidymodels, mlr3, ranger, glmnet
+        - langs: R
+        - skills: regularized regression, model comparison, resampling, pipelines
+        - roles: Statistician, Data Scientist
+      - JVM / production ML
+        - stack: Apache Spark MLlib, Smile, H2O.ai, Weka
+        - langs: Scala, Java, Python
+        - skills: distributed training, feature pipelines, model serving
+        - roles: ML Engineer, Big Data ML Engineer
+    - Supervised Learning
+      - Regression & classification
+        - stack: scikit-learn, LightGBM, XGBoost, PyTorch, TensorFlow
+        - langs: Python
+        - skills: loss functions, regularization, bias-variance tradeoff, evaluation metrics
+        - roles: Data Scientist, ML Engineer
+      - Time-series forecasting
+        - stack: Prophet, statsmodels, Nixtla (StatsForecast/NeuralForecast), GluonTS, Darts
+        - langs: Python, R
+        - skills: ARIMA/ETS, trend-seasonality, exogenous regressors, uncertainty intervals
+        - roles: Forecasting Data Scientist, ML Engineer, Quantitative Analyst
+      - Recommender systems
+        - stack: implicit, LightFM, Surprise, Merlin (NVIDIA), TensorFlow Recommenders, RecSys
+        - langs: Python
+        - skills: collaborative filtering, matrix factorization, two-tower embeddings, ranking
+        - roles: ML Engineer, Recommender Systems Engineer, Personalization Engineer
+    - Unsupervised & Structured Learning
+      - Clustering & segmentation
+        - stack: scikit-learn, HDBSCAN, PyClustering, cuML
+        - langs: Python
+        - skills: K-means/DBSCAN, dimensionality reduction, silhouette metrics, t-SNE/UMAP
+        - roles: Data Scientist, ML Engineer, Customer Analytics Scientist
+      - Anomaly & outlier detection
+        - stack: PyOD, Isolation Forest, scikit-learn, River, Alibi Detect
+        - langs: Python
+        - skills: novelty vs outlier detection, online detection, autoencoders, thresholds
+        - roles: ML Engineer, Fraud/Analytics Data Scientist, Reliability Engineer
+      - Dimensionality reduction & embeddings
+        - stack: PCA/UMAP/t-SNE, scikit-learn, cuML, sentence-transformers
+        - langs: Python
+        - skills: manifold learning, embedding spaces, feature projection, visualization
+        - roles: Data Scientist, ML Engineer, Embeddings Engineer
+    - Online & Edge ML
+      - Online / streaming ML
+        - stack: River, Vowpal Wabbit, scikit-multiflow, Bytewax
+        - langs: Python, C++
+        - skills: incremental learning, concept drift, bandit algorithms
+        - roles: ML Engineer, Real-time ML Engineer
+      - TinyML & on-device inference
+        - stack: TensorFlow Lite, ONNX Runtime, ExecuTorch, Edge Impulse, TFLite Micro
+        - langs: C, C++, Python
+        - skills: quantization, model pruning, microcontrollers, latency/power budgets
+        - roles: Embedded ML Engineer, Edge AI Engineer
+    - Causal & Decision ML
+      - Uplift modeling & bandits
+        - stack: EconML, CausalML, DoWhy, Vowpal Wabbit, Ax
+        - langs: Python, C++
+        - skills: uplift curves, multi-armed bandits, contextual bandits, treatment effects
+        - roles: Decision Scientist, ML Engineer, Causal Inference Engineer
+  - Deep Learning
+    - Core Frameworks
+      - PyTorch ecosystem
+        - stack: PyTorch, Lightning, torchvision, torchaudio, Hugging Face
+        - langs: Python, C++, CUDA
+        - skills: autograd, tensors, distributed training, custom layers, mixed precision
+        - roles: Deep Learning Engineer, ML Engineer, Research Engineer
+      - TensorFlow / Keras / JAX
+        - stack: TensorFlow, Keras, JAX, Flax, Equinox, Haiku
+        - langs: Python, C++
+        - skills: graph vs eager execution, XLA compilation, vmap/jit, TPUs
+        - roles: ML Engineer, Research Engineer, Applied Scientist
+      - Hardware acceleration & kernels
+        - stack: CUDA, Triton, ROCm/HIP, oneAPI, CUTLASS
+        - langs: C++, CUDA C/C++, Python, OpenCL
+        - skills: GPU kernels, memory hierarchy, tensor cores, kernel fusion
+        - roles: GPU Performance Engineer, ML Systems Engineer, Kernel Engineer
+    - Model Architectures
+      - Feedforward / tabular deep nets
+        - stack: PyTorch, TensorFlow, Keras, SAINT/FT-Transformer
+        - langs: Python
+        - skills: MLPs, embeddings, batch norm, dropout, activation design
+        - roles: ML Engineer, Deep Learning Engineer
+      - Convolutional networks (CNNs)
+        - stack: PyTorch, TensorFlow, timm, torchvision
+        - langs: Python
+        - skills: conv layers, pooling, residual blocks, transfer learning, augmentation
+        - roles: Computer Vision Engineer, Deep Learning Engineer
+      - Recurrent & sequential models
+        - stack: PyTorch, Keras, JAX
+        - langs: Python
+        - skills: LSTMs, GRUs, attention, sequence-to-sequence, teacher forcing
+        - roles: NLP Engineer, Deep Learning Engineer, Time-series ML Engineer
+      - Transformers & attention
+        - stack: Hugging Face Transformers, PyTorch, JAX/Flax, TensorFlow
+        - langs: Python
+        - skills: self-attention, positional encodings, pre-training, tokenization
+        - roles: NLP Engineer, Deep Learning Engineer, Research Scientist
+      - Graph neural networks (GNNs)
+        - stack: PyTorch Geometric, DGL, Spektral, TensorFlow GNN
+        - langs: Python
+        - skills: message passing, node/graph embeddings, graph convolution, sampling
+        - roles: GNN Researcher, ML Engineer, Knowledge Graph ML Engineer
+      - Diffusion & generative image models
+        - stack: diffusers, PyTorch, ComfyUI, Kohya, JAX
+        - langs: Python
+        - skills: denoising, latent spaces, guidance, LoRA, sampling schedules
+        - roles: Generative AI Engineer, ML Research Engineer, Diffusion Engineer
+    - Training & Scaling
+      - Distributed training
+        - stack: PyTorch DDP/FSDP, DeepSpeed, Megatron-LM, Horovod, Ray Train
+        - langs: Python, C++, CUDA
+        - skills: data/model/pipeline parallelism, ZeRO, gradient checkpointing, NCCL
+        - roles: ML Infrastructure Engineer, Large-scale Training Engineer
+      - Multi-modal models
+        - stack: CLIP, BLIP, LLaVA, ImageBind, Flamingo, PyTorch
+        - langs: Python
+        - skills: cross-modal alignment, contrastive learning, fusion, captioning/VQA
+        - roles: Multimodal ML Engineer, Research Scientist
+  - Computer Vision
+    - Core Vision Tasks
+      - Image classification & object detection
+        - stack: timm, YOLO, Detectron2, MMDetection, Ultralytics, TensorFlow
+        - langs: Python, C++
+        - skills: backbones, NMS, anchor-free detection, mAP evaluation, augmentation
+        - roles: Computer Vision Engineer, ML Engineer
+      - Segmentation
+        - stack: SAM (Segment Anything), Mask R-CNN, U-Net, MMDetection/Segmentation, MONAI
+        - langs: Python
+        - skills: semantic/instance/panoptic, encoder-decoder, Dice/IoU, interactive prompts
+        - roles: CV Engineer, Medical Imaging Engineer, Research Engineer
+      - Pose estimation & tracking
+        - stack: MediaPipe, OpenPose, DETR, ByteTrack, DeepSORT, Ultralytics
+        - langs: Python, C++
+        - skills: keypoints, multi-object tracking, ReID, Kalman filters, real-time inference
+        - roles: CV Engineer, Motion Tracking Engineer, AR Engineer
+      - Face recognition & biometrics
+        - stack: InsightFace, DeepFace, ArcFace, MediaPipe, dlib
+        - langs: Python, C++
+        - skills: face embeddings, landmark alignment, liveness detection, fairness
+        - roles: Biometrics Engineer, CV Engineer, Security ML Engineer
+    - Generative & Reconstruction Vision
+      - Image generation & editing
+        - stack: Stable Diffusion, Midjourney API, FLUX, DALL·E, diffusers, ControlNet
+        - langs: Python
+        - skills: text-to-image, inpainting/outpainting, LoRA, ControlNet conditioning, safety
+        - roles: Generative AI Engineer, Creative AI Engineer, ML Engineer
+      - 3D vision & reconstruction
+        - stack: NeRF, Gaussian Splatting (3DGS), COLMAP, Open3D, PyTorch3D, Nerfstudio
+        - langs: Python, C++, CUDA
+        - skills: photogrammetry, structure-from-motion, differentiable rendering, meshing
+        - roles: 3D Vision Engineer, NeRF/Splatting Engineer, Graphics ML Engineer
+      - Video generation & understanding
+        - stack: Sora, Runway, Stable Video Diffusion, Pika, AnimateDiff, PyTorch
+        - langs: Python
+        - skills: temporal consistency, frame interpolation, action recognition, video diffusion
+        - roles: Video AI Engineer, Generative Media Engineer, Research Engineer
+    - Vision Systems & Edge
+      - Autonomous driving / robotics vision
+        - stack: ROS 2, PyTorch, TensorRT, NVIDIA Isaac, Autoware, OpenCV
+        - langs: C++, Python
+        - skills: sensor fusion, SLAM, occupancy/bev, calibration, real-time perception
+        - roles: Autonomous Driving Engineer, Robotics Perception Engineer, CV Engineer
+      - Document / OCR vision
+        - stack: Tesseract, PaddleOCR, DocTR, EasyOCR, TrOCR, LayoutLM
+        - langs: Python, C++
+        - skills: text detection/recognition, layout parsing, table extraction, document AI
+        - roles: Document AI Engineer, OCR Engineer, Intelligent Automation Engineer
+      - Satellite & remote sensing
+        - stack: torchgeo, Rasterio, SentinelHub, xarray, GDAL, Earth Engine
+        - langs: Python
+        - skills: geospatial rasters, change detection, segmentation, spectral analysis
+        - roles: Remote Sensing Data Scientist, Geospatial ML Engineer
+  - NLP & Speech
+    - Text Understanding
+      - Text classification & NER
+        - stack: Hugging Face Transformers, spaCy, Flair, scikit-learn
+        - langs: Python
+        - skills: token classification, entity linking, label imbalance, evaluation
+        - roles: NLP Engineer, Data Scientist
+      - Information extraction & knowledge
+        - stack: spaCy, AllenNLP, Stanford CoreNLP, REBEL, GLiNER
+        - langs: Python, Java
+        - skills: relation extraction, coreference, ontology linking, zero-shot IE
+        - roles: NLP Engineer, Knowledge Extraction Engineer
+      - Machine translation
+        - stack: OpenNMT, Fairseq, MarianMT, Hugging Face, Argos Translate
+        - langs: Python, C++
+        - skills: seq2seq, BLEU/COMET metrics, back-translation, low-resource MT
+        - roles: Machine Translation Engineer, NLP Engineer
+      - Semantic search & embeddings
+        - stack: sentence-transformers, FAISS, Weaviate, Elasticsearch, Cohere/OpenAI embeddings
+        - langs: Python
+        - skills: dense retrieval, bi-encoders/cross-encoders, re-ranking, negative mining
+        - roles: Search Engineer, NLP Engineer, Embeddings Engineer
+    - Speech & Audio
+      - Speech recognition (ASR)
+        - stack: Whisper, DeepSpeech, Kaldi, NeMo, SpeechBrain, wav2vec 2.0
+        - langs: Python, C++
+        - skills: acoustic/language models, CTC, VAD, diarization, WER
+        - roles: Speech Engineer, ASR Engineer, Conversational AI Engineer
+      - Text-to-speech (TTS)
+        - stack: Coqui TTS, Piper, Tortoise, XTTS, ElevenLabs, VITS, Tacotron
+        - langs: Python
+        - skills: vocoders, prosody, voice cloning, streaming synthesis, MOS evaluation
+        - roles: TTS Engineer, Speech Synthesis Engineer, Voice AI Engineer
+      - Audio understanding & generation
+        - stack: Whisper, CLAP, MusicGen, AudioCraft, Demucs, PyTorch
+        - langs: Python
+        - skills: audio embeddings, source separation, music generation, event tagging
+        - roles: Audio ML Engineer, Music AI Engineer, Research Engineer
+    - Conversational AI
+      - Dialogue systems & NLU
+        - stack: Rasa, Dialogflow, Amazon Lex, Microsoft Bot Framework, LangChain
+        - langs: Python, JavaScript
+        - skills: intent/slot filling, state machines, policy learning, multi-turn context
+        - roles: Conversational AI Engineer, Bot Developer, NLU Engineer
+      - Voice assistants & speech pipelines
+        - stack: Rasa, Whisper + TTS, Deepgram, NeMo, WebRTC
+        - langs: Python, C++, JavaScript
+        - skills: turn-taking, barge-in, streaming ASR/TTS, wake words, latency
+        - roles: Voice AI Engineer, Conversational AI Engineer, Real-time Systems Engineer
+  - LLMs & Generative AI
+    - Foundation Models
+      - Open-weight LLM families
+        - stack: Llama, Mistral/Mixtral, Qwen, Gemma, DeepSeek, Falcon, Phi
+        - langs: Python
+        - skills: model selection, tokenizers, context windows, benchmarks, licensing
+        - roles: Applied AI Engineer, LLM Engineer, Research Engineer
+      - Closed / API LLMs
+        - stack: OpenAI GPT, Anthropic Claude, Google Gemini, Cohere, AWS Bedrock, Azure OpenAI
+        - langs: Python, TypeScript
+        - skills: API integration, function calling, streaming, cost/latency, safety
+        - roles: AI Engineer, LLM Application Developer, Prompt/Product Engineer
+      - Small language models (SLMs) & on-device
+        - stack: Phi, Gemma Nano, Llama 3.2 small, Qwen2.5 small, llama.cpp, MLX
+        - langs: Python, C++, Swift
+        - skills: quantization (GGUF/AWQ/GPTQ), distillation, on-device runtime, memory budgets
+        - roles: Edge AI Engineer, On-device ML Engineer, Applied AI Engineer
+    - Generation Modalities
+      - Text generation & chat
+        - stack: OpenAI API, Claude API, Hugging Face, vLLM, Ollama, LangChain
+        - langs: Python, TypeScript
+        - skills: sampling (temperature/top-p), system prompts, streaming, structured output
+        - roles: LLM Engineer, AI Product Engineer, Full-stack AI Engineer
+      - Code generation & Copilots
+        - stack: GitHub Copilot, Codex, CodeLlama, StarCoder, DeepSeek Coder, Tabnine
+        - langs: Python, TypeScript, Rust, Go
+        - skills: code completion, repository context, FIM, code review, evals
+        - roles: AI Developer Tools Engineer, LLM Engineer, Developer Experience Engineer
+      - Multimodal generation (image/video/audio)
+        - stack: GPT-4o, Gemini, DALL·E, Stable Diffusion, Sora, Veo, ElevenLabs
+        - langs: Python
+        - skills: cross-modal prompting, safety filters, media pipelines, creative control
+        - roles: Multimodal AI Engineer, Generative Media Engineer, Applied AI Engineer
+    - LLM Application Frameworks
+      - Orchestration & tooling
+        - stack: LangChain, LlamaIndex, Semantic Kernel, Haystack, DSPy
+        - langs: Python, TypeScript, C#
+        - skills: chains/graphs, tools, memory, agents, observability, evals
+        - roles: AI Engineer, LLM Application Engineer, Applied Scientist
+      - Structured & JSON output
+        - stack: Instructor, Outlines, Guidance, Pydantic, JSON Schema, function calling
+        - langs: Python
+        - skills: constrained decoding, schema validation, tool definitions, self-correction
+        - roles: AI Engineer, Data Extraction Engineer, Backend AI Engineer
+    - LLM Evaluation & Safety
+      - Evaluation harnesses
+        - stack: RAGAS, LangSmith, TruLens, DeepEval, lm-eval-harness, Promptfoo
+        - langs: Python, TypeScript
+        - skills: benchmark design, LLM-as-judge, regression evals, red-teaming
+        - roles: AI Evaluation Engineer, LLM Quality Engineer, Research Engineer
+      - Guardrails & safety
+        - stack: NeMo Guardrails, Guardrails AI, Llama Guard, OpenAI moderation, Rebuff
+        - langs: Python
+        - skills: prompt injection defense, content moderation, PII redaction, jailbreak hardening
+        - roles: AI Safety Engineer, Trust & Safety ML Engineer, LLM Security Engineer
+  - AI Agents & Agentic Harnesses
+    - Agent Architectures
+      - Reasoning & planning agents
+        - stack: LangGraph, CrewAI, AutoGen, OpenAI Swarm, LlamaIndex Workflows, Smolagents
+        - langs: Python, TypeScript
+        - skills: ReAct, tool use, task decomposition, planning, reflection, state machines
+        - roles: AI Agent Engineer, LLM Engineer, Applied AI Engineer
+      - Multi-agent systems
+        - stack: AutoGen, CrewAI, MetaGPT, CAMEL, LangGraph, OpenAI Swarm
+        - langs: Python
+        - skills: role assignment, inter-agent messaging, consensus, emergent behavior
+        - roles: Multi-agent Systems Engineer, Research Engineer, AI Systems Engineer
+      - Computer-use / GUI agents
+        - stack: Claude Computer Use, OpenAI Operator, Browserbase, Playwright, agent SDKs
+        - langs: Python, TypeScript
+        - skills: DOM/accessibility trees, action grounding, self-correction, sandboxing
+        - roles: Agentic Automation Engineer, RPA/AI Engineer, Applied AI Engineer
+    - Agent Tooling & Infrastructure
+      - Tool & function-calling frameworks
+        - stack: OpenAI function calling, Claude Tools, MCP (Model Context Protocol), LangChain Tools
+        - langs: Python, TypeScript, Go
+        - skills: tool schemas, API design, MCP servers, sandboxing, error handling
+        - roles: AI Platform Engineer, Integration Engineer, Backend AI Engineer
+      - Memory & state management
+        - stack: LangGraph checkpoints, Mem0, Zep, Chroma, PostgreSQL pgvector
+        - langs: Python, SQL
+        - skills: short/long-term memory, episodic recall, state persistence, context compaction
+        - roles: AI Agent Engineer, Memory Systems Engineer
+      - Agent observability & tracing
+        - stack: LangSmith, Langfuse, Arize Phoenix, OpenTelemetry, Helicone
+        - langs: Python, TypeScript
+        - skills: tracing, token/latency analytics, cost tracking, failure replay
+        - roles: AI Observability Engineer, MLOps Engineer, AI Platform Engineer
+    - Enterprise & Vertical Agents
+      - Coding agents & autonomous dev
+        - stack: Cursor, Claude Code, Devin, Aider, OpenHands, GitHub Copilot Workspace
+        - langs: Python, TypeScript, Go, Rust
+        - skills: repo editing, test-driven loops, PR automation, sandboxed execution
+        - roles: AI Software Engineer, Agentic Tooling Engineer, Developer Experience Engineer
+      - Research & knowledge agents
+        - stack: GPT Researcher, Perplexity API, LangGraph, Crawl4AI, Firecrawl
+        - langs: Python, TypeScript
+        - skills: web crawling, source synthesis, citation, anti-hallucination, depth planning
+        - roles: AI Research Engineer, Knowledge Automation Engineer
+      - Customer service & ops agents
+        - stack: LangGraph, Rasa, Voiceflow, Sierra, Intercom Fin, OpenAI Assistants
+        - langs: Python, TypeScript, JavaScript
+        - skills: policy grounding, escalation, call routing, compliance, human-in-the-loop
+        - roles: Conversational AI Engineer, AI Ops Engineer, Customer Experience AI Engineer
+  - RAG & Vector Search
+    - Retrieval Pipelines
+      - Document ingestion & parsing
+        - stack: Unstructured, LlamaIndex, LangChain, PyMuPDF, Docling, Apache Tika
+        - langs: Python
+        - skills: PDF/HTML/table parsing, chunking strategies, OCR, layout awareness
+        - roles: RAG Engineer, Data Engineer, AI Engineer
+      - Embedding & indexing
+        - stack: OpenAI/Cohere/Voyage embeddings, sentence-transformers, FAISS, Pinecone, Qdrant
+        - langs: Python
+        - skills: embedding model selection, ANN indexes, incremental indexing, namespaces
+        - roles: Embeddings Engineer, Vector DB Engineer, RAG Engineer
+      - Query & hybrid retrieval
+        - stack: LlamaIndex, LangChain, Weaviate hybrid, Elasticsearch BM25+kNN, ColBERT
+        - langs: Python, Java
+        - skills: query rewriting, dense+sparse fusion, re-ranking (cross-encoders), RRF
+        - roles: Search Engineer, RAG Engineer, NLP Engineer
+    - Advanced RAG Techniques
+      - GraphRAG & knowledge-graph RAG
+        - stack: Neo4j, Microsoft GraphRAG, LlamaIndex KnowledgeGraphIndex, Kùzu, LightRAG
+        - langs: Python, Cypher, Gremlin
+        - skills: entity extraction, community detection, multi-hop reasoning, KG construction
+        - roles: Knowledge Graph Engineer, RAG Engineer, AI Engineer
+      - Agentic & self-reflective RAG
+        - stack: LangGraph, LlamaIndex, DSPy, CRAG, Self-RAG
+        - langs: Python
+        - skills: retrieval critique, query routing, iterative retrieval, self-correction
+        - roles: AI Agent Engineer, RAG Engineer, Applied Scientist
+      - Multimodal RAG
+        - stack: CLIP, ColPali, Unstructured, Qdrant, LlamaIndex multimodal, Milvus
+        - langs: Python
+        - skills: visual embeddings, late interaction, image/document retrieval, captioning
+        - roles: Multimodal RAG Engineer, AI Engineer, Research Engineer
+    - RAG Quality & Evaluation
+      - RAG eval & observability
+        - stack: RAGAS, TruLens, LangSmith, Arize Phoenix, DeepEval, Prometheus-Eval
+        - langs: Python
+        - skills: faithfulness/context relevance, retrieval metrics, hallucination detection, tracing
+        - roles: RAG Evaluation Engineer, AI Quality Engineer, MLOps Engineer
+  - MLOps
+    - Experimentation & Model Lifecycle
+      - Experiment tracking
+        - stack: MLflow, Weights & Biases, Neptune, Comet, DVC
+        - langs: Python
+        - skills: run logging, artifact/versioning, metric comparison, reproducibility
+        - roles: MLOps Engineer, ML Engineer, Research Engineer
+      - Model registry & versioning
+        - stack: MLflow Model Registry, W&B Model Registry, Seldon, Hugging Face Hub
+        - langs: Python
+        - skills: model promotion, aliasing/staging, lineage, signing, governance
+        - roles: MLOps Engineer, ML Platform Engineer
+      - Data versioning & feature engineering
+        - stack: DVC, LakeFS, Pachyderm, Feast, Tecton
+        - langs: Python, SQL
+        - skills: dataset versioning, lineage, feature pipelines, reproducibility
+        - roles: MLOps Engineer, Data Engineer, ML Platform Engineer
+    - CI/CD for ML
+      - Pipeline automation
+        - stack: Kubeflow, Vertex AI Pipelines, SageMaker Pipelines, Flyte, Metaflow, ZenML
+        - langs: Python
+        - skills: orchestration, caching, retries, pipeline DSLs, KFP components
+        - roles: MLOps Engineer, ML Platform Engineer, ML Infrastructure Engineer
+      - Continuous training & deployment
+        - stack: GitHub Actions + Argo, Seldon, BentoML, KServe, GitOps
+        - langs: Python, YAML, Go
+        - skills: canary/shadow deploys, drift gates, auto-retraining, rollback
+        - roles: MLOps Engineer, DevOps/ML Engineer, ML Platform Engineer
+    - Monitoring & Governance
+      - Model monitoring & drift
+        - stack: Evidently AI, Fiddler, Arize, WhyLabs, NannyML, whylogs
+        - langs: Python
+        - skills: data/concept drift, performance monitoring, alerting, fairness metrics
+        - roles: ML Monitoring Engineer, MLOps Engineer, AI Reliability Engineer
+      - Model governance & compliance
+        - stack: AI explainability (SHAP, LIME), audit logs, EU AI Act tooling, model cards
+        - langs: Python
+        - skills: explainability, bias/fairness, regulatory compliance, risk scoring
+        - roles: AI Governance Specialist, Responsible AI Engineer, Compliance Analyst
+  - Prompt Engineering & Fine-tuning
+    - Prompt Engineering
+      - Prompt design & optimization
+        - stack: OpenAI Playground, Promptfoo, LangSmith, DSPy, Anthropic Workbench
+        - langs: Python, TypeScript
+        - skills: few-shot/CoT, structured prompting, systematic variation, A/B testing
+        - roles: Prompt Engineer, AI Engineer, LLM Application Engineer
+      - Programmatic & DSPy-style prompting
+        - stack: DSPy, TextGrad, LangChain, Guidance, Instructor
+        - langs: Python
+        - skills: prompt compilation, automatic optimization, constrained decoding, programmatic chains
+        - roles: LLM Engineer, AI Research Engineer, Applied Scientist
+      - Context engineering
+        - stack: LangChain, LlamaIndex, MemGPT, prompt caching, long-context models
+        - langs: Python
+        - skills: context window management, compaction, summarization, caching strategies
+        - roles: AI Engineer, Context/LLM Systems Engineer
+    - Fine-tuning & Adaptation
+      - Parameter-efficient fine-tuning (PEFT)
+        - stack: LoRA, QLoRA, Adapters, Prefix-tuning, PEFT (Hugging Face), Unsloth
+        - langs: Python
+        - skills: low-rank adaptation, quantization-aware tuning, adapter merging
+        - roles: LLM Engineer, Fine-tuning Engineer, Research Engineer
+      - Full fine-tuning & continued pre-training
+        - stack: Axolotl, TRL, HF Trainer, DeepSpeed, Megatron-LM, torchtune
+        - langs: Python
+        - skills: hyperparameter search, catastrophic forgetting, data curation, distributed training
+        - roles: LLM Training Engineer, Research Engineer, Applied Scientist
+      - Alignment (RLHF/DPO/PPO)
+        - stack: TRL, DeepSpeed Chat, Axolotl, OpenAI fine-tuning, HF SFT
+        - langs: Python
+        - skills: preference data, reward modeling, DPO/PPO/KTO, safety alignment, evals
+        - roles: Alignment Researcher, RLHF Engineer, LLM Engineer
+      - Distillation & compression
+        - stack: HF Distillation, llama.cpp quantization, AWQ, GPTQ, vLLM, TensorRT-LLM
+        - langs: Python, C++
+        - skills: knowledge distillation, INT4/INT8/FP8 quantization, sparsity, pruning
+        - roles: Model Optimization Engineer, Inference Engineer, ML Systems Engineer
+  - AI Infrastructure & Serving
+    - Inference Serving
+      - High-throughput serving engines
+        - stack: vLLM, TensorRT-LLM, SGLang, TGI, Text Generation Inference, DeepSpeed-MII
+        - langs: Python, C++, CUDA
+        - skills: PagedAttention/KV caching, continuous batching, speculative decoding, quantization
+        - roles: Inference Engineer, ML Systems Engineer, Performance Engineer
+      - Local & edge serving runtimes
+        - stack: Ollama, llama.cpp, MLX, ONNX Runtime, ExecuTorch, LocalAI, vLLM
+        - langs: C++, Python, Swift, Go
+        - skills: GGUF/GPTQ loaders, Apple/Intel GPU backends, model swapping, resource limits
+        - roles: Edge Inference Engineer, Developer Experience Engineer, AI Infrastructure Engineer
+      - Model optimization & compilation
+        - stack: TensorRT, ONNX, TVM, XLA, OpenVINO, torch.compile, MLIR
+        - langs: C++, Python
+        - skills: graph optimization, kernel fusion, quantization, static shapes, compilation
+        - roles: ML Compiler Engineer, Model Optimization Engineer, ML Systems Engineer
+    - Training & Compute Infrastructure
+      - GPU clusters & schedulers
+        - stack: Kubernetes, NVIDIA DGX, Slurm, Ray, Run:ai, Determined, HPC schedulers
+        - langs: Python, Go, Bash
+        - skills: job scheduling, multi-node NCCL, InfiniBand, GPU utilization, checkpointing
+        - roles: ML Infrastructure Engineer, HPC Engineer, Platform/SRE Engineer
+      - Distributed training frameworks
+        - stack: PyTorch FSDP, DeepSpeed, Megatron-LM, JAX pmap, Horovod, Ray Train
+        - langs: Python, C++, CUDA
+        - skills: ZeRO stages, tensor/pipeline parallelism, gradient sync, fault tolerance
+        - roles: Large-scale Training Engineer, ML Systems Engineer, Research Engineer
+      - Orchestration & autoscaling
+        - stack: Ray, Kubernetes (KubeFlow/Knative), Temporal, BentoML, KServe
+        - langs: Python, Go, YAML
+        - skills: autoscaling, batching, queueing, GPU scheduling, multi-tenancy
+        - roles: ML Infrastructure Engineer, Platform Engineer, SRE
+    - AI Application Serving
+      - API gateways & routing
+        - stack: LiteLLM, OpenRouter, Portkey, Kong, Envoy, nginx, OpenAI-compatible proxies
+        - langs: Python, Go, TypeScript
+        - skills: model routing, fallbacks, rate limiting, key management, load balancing
+        - roles: AI Platform Engineer, Backend Engineer, API Platform Engineer
+      - Cost & capacity management
+        - stack: Langfuse, Helicone, Portkey, CloudWatch/Prometheus, FinOps tooling
+        - langs: Python, SQL
+        - skills: token/cost analytics, GPU utilization, budgeting, capacity planning
+        - roles: AI FinOps Engineer, Platform Engineer, MLOps Engineer
+      - Model gateways & MLOps platforms
+        - stack: KServe, Seldon, BentoML, Ray Serve, MLflow Deployments, Amazon SageMaker
+        - langs: Python, Go
+        - skills: model packaging, canary/A-B serving, autoscaling, versioned endpoints
+        - roles: ML Platform Engineer, MLOps Engineer, Inference Platform Engineer
+
+- Cloud, DevOps & Emerging Tech
+  - Cloud Platforms
+    - AWS
+      - Compute (EC2, Lambda)
+        - stack: EC2, Auto Scaling, Lambda, Graviton, Spot Instances
+        - langs: Python, TypeScript, Go, Java
+        - skills: instance lifecycle, capacity planning, cost optimization, AMI baking
+        - roles: Cloud Engineer, AWS Solutions Architect, Platform Engineer
+      - Storage (S3, EBS, EFS, Glacier)
+        - stack: S3, EBS, EFS, FSx, Glacier, S3 Object Lambda
+        - langs: Python, Go, Java, Bash
+        - skills: lifecycle policies, durability tiers, versioning, IAM bucket policies, data lake design
+        - roles: Cloud Storage Engineer, Data Platform Engineer
+      - Databases (RDS, DynamoDB, Aurora)
+        - stack: RDS, Aurora, DynamoDB, ElastiCache, Redshift
+        - langs: SQL, Python, Go, Java
+        - skills: read replicas, sharding, DAX caching, capacity modes, migrations
+        - roles: Cloud Database Engineer, Data Engineer
+      - Networking (VPC, Direct Connect)
+        - stack: VPC, Transit Gateway, Direct Connect, Route 53, CloudFront
+        - langs: Python, Go, Terraform (HCL), Bash
+        - skills: subnetting, NAT, peering, BGP, hybrid connectivity, DNS routing
+        - roles: Cloud Network Engineer, Network Architect
+      - Machine Learning (SageMaker, Bedrock)
+        - stack: SageMaker, Bedrock, Rekognition, Comprehend, Sagemaker Pipelines
+        - langs: Python, R, TypeScript
+        - skills: model training, serving, feature stores, MLOps, prompt engineering
+        - roles: ML Engineer, MLOps Engineer, AI Engineer
+      - Security & Identity (IAM, KMS)
+        - stack: IAM, KMS, CloudTrail, GuardDuty, WAF, Shield
+        - langs: Python, Go, Bash, HCL
+        - skills: least-privilege IAM, KMS key policies, threat detection, compliance frameworks
+        - roles: Cloud Security Engineer, Security Architect
+    - Google Cloud Platform (GCP)
+      - Compute (Compute Engine, Cloud Run)
+        - stack: Compute Engine, Cloud Run, GKE, App Engine, Cloud Functions
+        - langs: Go, Python, Java, TypeScript
+        - skills: autoscaling, preemptible VMs, container-native workloads, networking policies
+        - roles: GCP Cloud Engineer, Google Cloud Architect
+      - Data & Analytics (BigQuery)
+        - stack: BigQuery, Dataflow, Dataproc, Pub/Sub, Looker
+        - langs: SQL, Python, Java, Go
+        - skills: columnar warehousing, streaming pipelines, federated queries, BI modeling
+        - roles: Data Engineer, Analytics Engineer, Big Data Engineer
+      - ML (Vertex AI)
+        - stack: Vertex AI, AutoML, TPUs, Model Garden, Gemini API
+        - langs: Python, TypeScript, Go
+        - skills: model lifecycle, hyperparameter tuning, custom training, LLM fine-tuning
+        - roles: ML Engineer, AI Platform Engineer
+      - Kubernetes (GKE, Autopilot)
+        - stack: GKE, GKE Autopilot, Anthos, Workload Identity
+        - langs: Go, Python, HCL
+        - skills: cluster autoscaling, node pools, service mesh, multi-cluster management
+        - roles: Kubernetes Engineer, Platform Engineer
+    - Microsoft Azure
+      - Compute (VM, Functions)
+        - stack: Azure VMs, Azure Functions, App Service, VM Scale Sets, Azure Batch
+        - langs: C#, PowerShell, Python, TypeScript
+        - skills: resource groups, scale sets, availability zones, managed identities
+        - roles: Azure Cloud Engineer, Azure Administrator
+      - Data (SQL Database, Cosmos DB)
+        - stack: Azure SQL, Cosmos DB, Synapse, Data Lake Storage, Data Factory
+        - langs: T-SQL, Python, C#, PowerShell
+        - skills: sharding, geo-replication, Synapse pipelines, PolyBase, data warehousing
+        - roles: Azure Data Engineer, Data Platform Engineer
+      - AI (Azure OpenAI, ML Studio)
+        - stack: Azure OpenAI Service, ML Studio, Cognitive Services, Semantic Kernel
+        - langs: Python, C#, TypeScript
+        - skills: RAG pipelines, fine-tuning, responsible AI, model monitoring
+        - roles: AI Engineer, Azure ML Engineer
+      - Identity (Entra ID, AD)
+        - stack: Microsoft Entra ID, Azure AD B2C, Conditional Access, B2B
+        - langs: PowerShell, C#, Python
+        - skills: federation (SAML/OIDC), RBAC, MFA, identity governance
+        - roles: Identity Engineer, IAM Engineer
+    - Multi-Cloud & FinOps
+      - Cloud Cost Management
+        - stack: AWS Cost Explorer, GCP Billing, Azure Cost Management, FinOps Foundation
+        - langs: Python, SQL, HCL
+        - skills: tagging strategy, reserved/savings plans, showback/chargeback, unit economics
+        - roles: FinOps Practitioner, Cloud Economist, Cost Optimization Engineer
+      - Multi-Cloud Abstraction (Cloud-agnostic)
+        - stack: Kubernetes, Terraform, Pulumi, Crossplane, Bicep
+        - langs: Go, Python, HCL, TypeScript
+        - skills: portability design, abstraction layers, vendor lock-in avoidance, DR across clouds
+        - roles: Multi-Cloud Architect, Platform Architect
+    - Other Clouds & Bare Metal
+      - Alternative Clouds (Oracle OCI, Alibaba, IBM)
+        - stack: Oracle OCI, Alibaba Cloud, IBM Cloud, VMware Cloud
+        - langs: Python, Go, Java, HCL
+        - skills: niche workload hosting, sovereign/regional compliance, hybrid VMWare migration
+        - roles: Cloud Specialist, Migration Engineer
+      - Bare Metal & Edge Providers (Hetzner, Equinix Metal)
+        - stack: Hetzner Cloud, Equinix Metal, Vultr, DigitalOcean, Proxmox
+        - langs: Go, Rust, Bash, Python
+        - skills: bare-metal provisioning, IPMI, dedicated hardware, colocation, self-hosted K8s
+        - roles: Infrastructure Engineer, Bare-Metal Engineer
+  - Containers & Orchestration
+    - Container Runtimes
+      - OCI Runtimes (containerd, runc, gVisor, Kata)
+        - stack: containerd, runc, gVisor, Kata Containers, Firecracker
+        - langs: Go, Rust, C
+        - skills: OCI spec, cgroups, namespaces, seccomp, microVM isolation
+        - roles: Container Runtime Engineer, Systems Engineer
+      - Image Building (BuildKit, Buildah, Kaniko)
+        - stack: BuildKit, Buildah, Kaniko, ko, distroless
+        - langs: Go, Bash, YAML
+        - skills: layer caching, multi-stage builds, supply-chain SBOMs, image minimization
+        - roles: Build Engineer, DevTools Engineer
+      - Container Registries (Harbor, ECR)
+        - stack: Harbor, AWS ECR, GCR/Artifact Registry, Zot, Quay
+        - langs: Go, Python, Bash
+        - skills: vulnerability scanning, image signing (cosign), replication, retention policies
+        - roles: Release Engineer, Platform Engineer
+    - Docker
+      - Docker Engine & Desktop
+        - stack: Docker Engine, Docker Desktop, Docker Buildx, Docker Compose
+        - langs: Go, Bash, YAML
+        - skills: Dockerfile authoring, networking modes, volumes, compose orchestration
+        - roles: DevOps Engineer, Developer Experience Engineer
+      - Docker Swarm (legacy orchestration)
+        - stack: Docker Swarm, SwarmKit, Traefik
+        - langs: Go, YAML
+        - skills: service discovery, overlay networks, rolling updates, secrets
+        - roles: DevOps Engineer, Systems Administrator
+    - Kubernetes
+      - Core Platform (cluster, workloads)
+        - stack: Kubernetes, kubeadm, kind, k3s, EKS/GKE/AKS
+        - langs: Go, YAML, Python
+        - skills: Pods/Deployments/StatefulSets, scheduling, RBAC, CRDs, operators
+        - roles: Kubernetes Engineer, Platform Engineer, SRE
+      - Networking (CNI, Ingress)
+        - stack: Cilium, Calico, Flannel, Istio, NGINX Ingress, Gateway API
+        - langs: Go, eBPF, YAML
+        - skills: CNI plugins, network policies, service mesh, mTLS, eBPF routing
+        - roles: Network Engineer, Platform Network Engineer
+      - Storage (CSI, persistent volumes)
+        - stack: Longhorn, Rook/Ceph, Portworx, CSI drivers
+        - langs: Go, Python, YAML
+        - skills: storage classes, snapshotting, disaster recovery, block/file/object backends
+        - roles: Storage Engineer, Platform Engineer
+      - Helm & Packaging
+        - stack: Helm, Kustomize, OCI charts, Carvel, Jsonnet
+        - langs: Go, YAML, Jsonnet, Bash
+        - skills: chart authoring, templating, values management, gitops packaging
+        - roles: Platform Engineer, Release Engineer
+      - Service Mesh (Istio, Linkerd)
+        - stack: Istio, Linkerd, Consul, Envoy, Cilium Service Mesh
+        - langs: Go, Rust, YAML
+        - skills: traffic shifting, retries/timeouts, mTLS, observability sidecars, eBPF
+        - roles: Service Mesh Engineer, SRE
+      - Multi-Cluster & Fleet (Karmada, Rancher)
+        - stack: Karmada, Rancher, Argo CD, Cluster API, Liqo
+        - langs: Go, YAML
+        - skills: cluster federation, workload distribution, cluster lifecycle, fleet gitops
+        - roles: Platform Architect, Multi-Cluster Engineer
+      - Container Security (runtime, supply chain)
+        - stack: Falco, Trivy, Kyverno, OPA/Gatekeeper, Sigstore
+        - langs: Go, Rego, Python, C
+        - skills: runtime threat detection, admission control, image scanning, SBOM, provenance
+        - roles: Container Security Engineer, DevSecOps Engineer
+    - Serverless Containers
+      - Knative & Fargate
+        - stack: Knative, AWS Fargate, Google Cloud Run, Azure Container Apps
+        - langs: Go, TypeScript, Python
+        - skills: scale-to-zero, request-driven autoscaling, eventing, Dapr
+        - roles: Platform Engineer, Serverless Engineer
+  - Infrastructure as Code & Configuration Management
+    - Terraform
+      - Provisioning & State Management
+        - stack: Terraform, OpenTofu, Terraform Cloud/Enterprise, Terragrunt
+        - langs: HCL, Go, Python
+        - skills: state locking, workspaces, remote backends, modules, drift detection
+        - roles: Infrastructure Engineer, Cloud Automation Engineer
+      - Policy & Governance (Sentinel, OPA)
+        - stack: Sentinel, Open Policy Agent, Terraform Cloud policy sets
+        - langs: HCL, Rego, Python
+        - skills: compliance-as-code, policy authoring, guardrails, cost controls
+        - roles: Cloud Governance Engineer, Platform Engineer
+    - Pulumi
+      - General-Purpose IaC (typed languages)
+        - stack: Pulumi, Pulumi ESC, Automation API, Pulumi Cloud
+        - langs: TypeScript, Python, Go, C#
+        - skills: real-language IaC, component resources, secrets management, testing IaC
+        - roles: Infrastructure Engineer, Platform Developer
+    - Configuration Management
+      - Ansible
+        - stack: Ansible Core, AWX, Ansible Collections, Molecule
+        - langs: Python, YAML, Jinja2
+        - skills: idempotent playbooks, roles, inventories, dynamic inventory, testing
+        - roles: Automation Engineer, Systems Engineer
+      - Puppet / Chef / Salt (legacy)
+        - stack: Puppet, Chef Infra, SaltStack, Bolt
+        - langs: Ruby, Python, YAML, DSLs
+        - skills: desired-state management, catalogs, recipes, event-driven automation
+        - roles: Configuration Management Engineer, DevOps Engineer
+    - Crossplane & Kubernetes-Native IaC
+      - Control Plane Provisioning
+        - stack: Crossplane, Providers, Compositions, Upjet
+        - langs: Go, YAML, Python
+        - skills: control plane patterns, XRD/Composition, Kubernetes-native APIs, managed resources
+        - roles: Platform Engineer, Control Plane Engineer
+    - Immutable Infrastructure & Packer
+      - Image Baking (Packer, AMI/Golden Images)
+        - stack: Packer, Ansible/cloud-init, Vagrant, AMI/golden image pipelines
+        - langs: HCL, Bash, Python, PowerShell
+        - skills: golden image pipelines, immutable builds, OS hardening, reproducibility
+        - roles: Infrastructure Engineer, Image Engineer
+  - CI/CD & Release Engineering
+    - Continuous Integration
+      - CI Platforms (GitHub Actions, GitLab CI)
+        - stack: GitHub Actions, GitLab CI, Jenkins, CircleCI, Buildkite
+        - langs: YAML, Bash, Go, Python
+        - skills: pipeline authoring, caching, matrix builds, secrets handling, self-hosted runners
+        - roles: CI/CD Engineer, DevOps Engineer
+      - Build & Artifact Management
+        - stack: Maven, Gradle, Bazel, npm/pnpm, JFrog Artifactory, Nexus
+        - langs: Java, Kotlin, TypeScript, Go, Python
+        - skills: dependency resolution, reproducible builds, caching, artifact promotion
+        - roles: Build Engineer, Release Engineer
+    - Continuous Delivery & Deployment
+      - Deployment Strategies (canary, blue-green)
+        - stack: Argo Rollouts, Flagger, Spinnaker, Harness, AWS CodeDeploy
+        - langs: Go, YAML, Python
+        - skills: progressive delivery, canary analysis, rollbacks, traffic shifting
+        - roles: Release Engineer, Delivery Engineer
+      - GitOps
+        - stack: Argo CD, Flux, Kustomize, Helm, Sealed Secrets
+        - langs: Go, YAML, Jsonnet
+        - skills: declarative delivery, drift reconciliation, sync waves, image updaters
+        - roles: GitOps Engineer, Platform Engineer
+      - Progressive Delivery & Feature Flags
+        - stack: LaunchDarkly, OpenFeature, Unleash, Argo Rollouts
+        - langs: TypeScript, Go, Java, Python
+        - skills: flag management, targeting rules, kill switches, gradual rollouts
+        - roles: Release Engineer, Feature Flag Engineer
+    - Pipeline Security (supply chain)
+      - SLSA & Provenance
+        - stack: SLSA framework, in-toto, Sigstore (cosign, fulcio, rekor), GUAC
+        - langs: Go, Python, Bash
+        - skills: build provenance, attestation, artifact signing, SBOM generation (CycloneDX/SPDX)
+        - roles: Supply Chain Security Engineer, DevSecOps Engineer
+  - Observability & Monitoring
+    - Metrics
+      - Prometheus & Time-Series
+        - stack: Prometheus, Thanos, Cortex/Mimir, VictoriaMetrics, OpenTelemetry
+        - langs: Go, PromQL, Python
+        - skills: metric cardinality, recording rules, remote write, long-term storage, alerting
+        - roles: Observability Engineer, SRE
+      - Visualization & Dashboards
+        - stack: Grafana, Grafana Loki/Tempo/Mimir, Kibana
+        - langs: PromQL, SQL, TypeScript, JSON
+        - skills: dashboard design, unified observability, plugins, alerting rules
+        - roles: Observability Engineer, Dashboard Developer
+    - Logging
+      - Log Aggregation (ELK/Loki)
+        - stack: Elasticsearch, Logstash, Kibana, Loki, Fluent Bit, OpenSearch
+        - langs: Go, Java, Python, Lucene Query
+        - skills: log pipelines, parsing/grok, retention, full-text search, cost control
+        - roles: Logging Engineer, Observability Engineer
+    - Tracing & APM
+      - Distributed Tracing (Jaeger, Tempo)
+        - stack: OpenTelemetry, Jaeger, Grafana Tempo, Zipkin, Datadog APM
+        - langs: Go, Java, Python, TypeScript
+        - skills: context propagation, spans/traces, sampling, tail-based sampling, span metrics
+        - roles: Observability Engineer, Performance Engineer
+      - Application Performance Monitoring
+        - stack: Datadog, New Relic, Dynatrace, Honeycomb, Sentry
+        - langs: Python, Go, Java, Ruby
+        - skills: latency profiling, error tracking, SLO dashboards, high-cardinality analytics
+        - roles: APM Engineer, Performance Engineer
+    - Profiling & eBPF Observability
+      - Continuous Profiling (Pyroscope, Parca)
+        - stack: Grafana Pyroscope, Parca, Datadog Profiler, pprof
+        - langs: Go, Python, Java, C++
+        - skills: flame graphs, CPU/memory profiling, pprof, optimization
+        - roles: Performance Engineer, Systems Engineer
+      - eBPF-Based Observability (Cilium, Pixie)
+        - stack: eBPF, bpftrace, Cilium Hubble, Pixie, Falco
+        - langs: C, Go, Rust, bpftrace scripts
+        - skills: kernel tracing, kprobes/uprobes, network observability, zero-instrumentation monitoring
+        - roles: Systems Engineer, Observability Engineer, Kernel Engineer
+    - AIOps & Anomaly Detection
+      - ML-Driven Operations
+        - stack: Datadog Watchdog, New Relic AIOps, PagerDuty, Anomaly detection libraries
+        - langs: Python, Go, SQL
+        - skills: anomaly detection, incident correlation, root-cause suggestion, predictive alerting
+        - roles: AIOps Engineer, Observability Engineer
+  - Site Reliability Engineering
+    - SLOs & Reliability Engineering
+      - SLI/SLO/Error Budgets
+        - stack: Prometheus, Grafana, SLO tools (Sloth, Pyrra, Nobl9), OpenSLO
+        - langs: PromQL, Go, Python, YAML
+        - skills: SLI definition, error budget policy, burn-rate alerts, reliability trade-offs
+        - roles: Site Reliability Engineer, Reliability Engineer
+    - Incident Management
+      - On-Call & Response (PagerDuty, Incident.io)
+        - stack: PagerDuty, Opsgenie, incident.io, Blameless, Grafana OnCall
+        - langs: Python, Go, Bash
+        - skills: incident command, blameless postmortems, runbooks, on-call rotation design
+        - roles: SRE, Incident Commander, On-Call Engineer
+    - Chaos Engineering
+      - Fault Injection (Chaos Mesh, Litmus)
+        - stack: Chaos Mesh, LitmusChaos, Gremlin, AWS Fault Injection Simulator
+        - langs: Go, Python, YAML
+        - skills: fault injection, blast radius, steady-state hypothesis, game days
+        - roles: Chaos Engineer, Reliability Engineer
+    - Capacity Planning & Performance
+      - Load Testing & Autoscaling
+        - stack: k6, Locust, JMeter, Gatling, KEDA, HPA/VPA
+        - langs: Go, Python, Java, JavaScript
+        - skills: load modeling, bottleneck analysis, autoscaling policies, capacity forecasting
+        - roles: Performance Engineer, Capacity Engineer
+    - Toil Reduction & Automation
+      - Runbook Automation & Self-Healing
+        - stack: Rundeck, StackStorm, AWS Systems Manager, Kubernetes operators
+        - langs: Python, Go, Bash
+        - skills: toil identification, runbook automation, self-healing controllers, operator development
+        - roles: SRE, Automation Engineer
+  - Serverless & FaaS
+    - Cloud Functions
+      - AWS Lambda
+        - stack: Lambda, API Gateway, Step Functions, EventBridge, Lambda Powertools
+        - langs: Python, TypeScript, Go, Java
+        - skills: cold starts, concurrency, provisioned capacity, event-driven design, step functions
+        - roles: Serverless Engineer, Cloud Developer
+      - Azure Functions
+        - stack: Azure Functions, Durable Functions, Logic Apps, Event Grid
+        - langs: C#, TypeScript, Python, PowerShell
+        - skills: triggers/bindings, durable orchestrations, consumption plans, integration
+        - roles: Serverless Developer, Azure Developer
+      - Google Cloud Functions / Cloud Run
+        - stack: Cloud Functions, Cloud Run, Eventarc, Workflows
+        - langs: Go, Python, TypeScript, Java
+        - skills: event-driven compute, concurrency tuning, HTTP vs event functions, workflows
+        - roles: Serverless Engineer, GCP Developer
+    - Edge Functions
+      - Cloudflare Workers / Deno Deploy / Vercel Edge
+        - stack: Cloudflare Workers, Deno Deploy, Vercel Edge Functions, Netlify Edge
+        - langs: TypeScript, JavaScript, Rust, WebAssembly
+        - skills: edge runtime (V8 isolates), KV/Durable Objects, R2 storage, WebAssembly edge
+        - roles: Edge Developer, Platform Engineer
+    - Serverless Frameworks & Orchestration
+      - Serverless Framework / SST / AWS CDK
+        - stack: Serverless Framework, SST, AWS CDK, Pulumi, Terraform
+        - langs: TypeScript, Python, Go
+        - skills: IaC for serverless, local dev (offline), event wiring, observability
+        - roles: Serverless Architect, Cloud Developer
+    - Serverless Data & Event Streaming
+      - Event-Driven Architectures (EventBridge, Kafka)
+        - stack: EventBridge, SQS/SNS, Kafka, Kinesis, Pub/Sub, Knative Eventing
+        - langs: Go, Python, Java, TypeScript
+        - skills: event choreography vs orchestration, DLQs, idempotency, schema registries
+        - roles: Event-Driven Engineer, Integration Engineer
+  - Edge Computing & CDN
+    - Content Delivery Networks
+      - CDN Platforms (CloudFront, Fastly, Cloudflare)
+        - stack: CloudFront, Fastly, Cloudflare, Akamai, Bunny
+        - langs: VCL, JavaScript, Rust, TypeScript
+        - skills: cache invalidation, origin shielding, TTL strategy, TLS at edge, image optimization
+        - roles: CDN Engineer, Web Performance Engineer
+    - Edge Compute Platforms
+      - Edge Runtimes (Workers, Fastly Compute)
+        - stack: Cloudflare Workers, Fastly Compute@Edge, Lambda@Edge, Vercel
+        - langs: JavaScript, TypeScript, Rust, WebAssembly
+        - skills: edge computing patterns, geo-distributed execution, low-latency APIs, WebAssembly
+        - roles: Edge Compute Engineer, Platform Engineer
+    - IoT Edge & On-Premise Edge
+      - Edge Gateways & Device Management
+        - stack: Azure IoT Edge, AWS IoT Greengrass, KubeEdge, Open Horizon, MQTT
+        - langs: C, Python, Go, Rust
+        - skills: device fleets, OTA updates, local ML inference, MQTT, offline operation
+        - roles: IoT Edge Engineer, Embedded Edge Engineer
+    - 5G / MEC & Telco Edge
+      - Multi-Access Edge Computing
+        - stack: ETSI MEC, OpenStack, Kubernetes on edge, 5G core, Open RAN
+        - langs: Go, C++, Python
+        - skills: mobile edge orchestration, low-latency networking, telecom cloud, network slicing
+        - roles: MEC Engineer, Telco Cloud Engineer
+  - Streaming & Media Delivery / Encoding
+    - Live Streaming
+      - Live Broadcast & Low-Latency Streaming
+        - stack: Nginx-RTMP, SRS, Ant Media, Wowza, FFmpeg, WebRTC
+        - langs: C++, Go, Python, JavaScript
+        - skills: RTMP/WebRTC, LL-HLS/LL-DASH, adaptive bitrate, latency tuning, CDN fanout
+        - roles: Streaming Engineer, Media Backend Engineer
+      - WebRTC & Real-Time Communication
+        - stack: WebRTC, mediasoup, Janus, LiveKit, Jitsi, GStreamer
+        - langs: C++, Go, TypeScript, Python
+        - skills: SFU/MCU architecture, ICE/STUN/TURN, simulcast, noise suppression, signaling
+        - roles: Real-Time Communications Engineer, WebRTC Engineer
+    - Video-on-Demand (VOD)
+      - VOD Delivery & Packaging (HLS/DASH)
+        - stack: FFmpeg, Shaka Packager, Bento4, AWS Elemental, nginx
+        - langs: C++, Python, Go, Bash
+        - skills: ABR packaging (HLS/DASH), DRM (Widevine/FairPlay), thumbnails, manifest handling
+        - roles: Streaming Engineer, Media Pipeline Engineer
+    - Encoding & Transcoding
+      - Video Transcoding Pipelines
+        - stack: FFmpeg, AWS Elemental MediaConvert, x264/x265, SVT-AV1, GPU encoders
+        - langs: C, C++, Python, Go
+        - skills: codecs (H.264/HEVC/AV1/VVC), bitrate ladders, GPU acceleration, per-title encoding
+        - roles: Video Encoding Engineer, Media Engineer
+      - AI-Assisted Media (upscaling, captioning)
+        - stack: NVIDIA Maxine, AWS Elemental, Whisper, FFmpeg filters, Topaz
+        - langs: Python, C++, TypeScript
+        - skills: super-resolution, automatic captions, object detection, content moderation
+        - roles: Media AI Engineer, ML Media Engineer
+    - Media Analytics & QoE
+      - Quality of Experience Monitoring
+        - stack: Mux, Bitmovin Analytics, Conviva, Prometheus, HLS.js
+        - langs: JavaScript, Go, Python, SQL
+        - skills: rebuffering metrics, QoE modeling, CDN performance, client-side telemetry
+        - roles: Video QoE Engineer, Streaming Analytics Engineer
+  - Blockchain & Smart Contracts
+    - Smart Contract Development
+      - EVM Chains (Ethereum, L2s)
+        - stack: Solidity, Hardhat, Foundry, Ethers.js, OpenZeppelin, Remix
+        - langs: Solidity, Vyper, JavaScript, TypeScript
+        - skills: ERC standards, gas optimization, upgradeable proxies, testing/fuzzing, invariants
+        - roles: Smart Contract Engineer, Blockchain Developer
+      - Alternative VMs (Solana, Move, CosmWasm)
+        - stack: Anchor, Solana CLI, Move/Aptos/Sui SDK, CosmWasm, ink!
+        - langs: Rust, Move, Go, TypeScript
+        - skills: account models, PDAs, Move modules, WASM contracts, cross-chain messaging
+        - roles: Solana Developer, Move Developer, Rust Blockchain Engineer
+    - dApps & Web3 Frontend
+      - Decentralized Applications (wallets, frontends)
+        - stack: React/Next.js, ethers.js, viem, wagmi, WalletConnect, IPFS
+        - langs: TypeScript, JavaScript, Solidity
+        - skills: wallet integration, EIP-1193, transaction UX, decentralized storage, The Graph
+        - roles: Web3 Frontend Engineer, dApp Developer
+    - DeFi
+      - Decentralized Finance Protocols
+        - stack: Aave, Uniswap, Curve, Foundry, The Graph, Chainlink
+        - langs: Solidity, Vyper, TypeScript, Python
+        - skills: AMMs, lending/borrowing, liquid staking, flash loans, tokenomics, oracles
+        - roles: DeFi Engineer, Protocol Engineer
+    - NFTs & Digital Assets
+      - NFT Platforms & Marketplaces
+        - stack: ERC-721/1155, IPFS, Arweave, OpenSea SDK, Alchemy
+        - langs: Solidity, TypeScript, Rust
+        - skills: metadata standards, on-chain/off-chain storage, royalties (ERC-2981), marketplaces
+        - roles: NFT Engineer, Web3 Developer
+    - Oracles & Interoperability
+      - Oracle Networks & Bridges
+        - stack: Chainlink, Pyth, LayerZero, Wormhole, Cosmos IBC, Axelar
+        - langs: Go, Rust, Solidity, TypeScript
+        - skills: cross-chain messaging, price feeds, VRF, bridge security, relayer infrastructure
+        - roles: Protocol Engineer, Interoperability Engineer
+    - Web3 Infrastructure
+      - Nodes, Indexing & RPC
+        - stack: geth, Erigon, Alchemy, Infura, The Graph, SubQuery
+        - langs: Go, Rust, TypeScript, GraphQL
+        - skills: node operation, RPC APIs, indexers, data subgraphs, MEV infrastructure
+        - roles: Web3 Infrastructure Engineer, Blockchain DevOps
+  - Cryptography & Zero-Knowledge
+    - Applied Cryptography
+      - Libraries & Primitives
+        - stack: OpenSSL, libsodium, Bouncy Castle, WebCrypto, Go crypto
+        - langs: C, C++, Go, Rust, Python
+        - skills: hashing, AEAD, key derivation, digital signatures, TLS internals
+        - roles: Cryptography Engineer, Security Engineer
+      - PKI & Certificate Management
+        - stack: OpenSSL, CFSSL, Vault PKI, step-ca, Let's Encrypt/ACME
+        - langs: Go, Python, Bash
+        - skills: X.509, CSR, certificate lifecycle, ACME, key custody, HSMs
+        - roles: PKI Engineer, Security Infrastructure Engineer
+    - Zero-Knowledge Proofs
+      - ZK Systems (zk-SNARKs, zk-STARKs)
+        - stack: Circom, Halo2, Gnark, ZoKrates, Noir, Arkworks
+        - langs: Rust, Go, C++, Solidity
+        - skills: circuit design, R1CS/Plonk, proof generation/verification, prover optimization
+        - roles: ZK Engineer, Cryptography Researcher
+      - zk-Rollups & Privacy Chains
+        - stack: StarkNet, zkSync, Polygon zkEVM, RISC Zero, Mina
+        - langs: Rust, Cairo, Solidity, Go
+        - skills: rollup architecture, proving systems, validity proofs, privacy primitives
+        - roles: ZK Protocol Engineer, Rollup Engineer
+    - MPC & Privacy-Enhancing Tech
+      - Secure Multi-Party Computation
+        - stack: MP-SPDZ, EZPC, SCALE-MAMBA, JIFF, Circom
+        - langs: C++, Rust, Python, JavaScript
+        - skills: secret sharing, garbled circuits, threshold signatures, privacy-preserving compute
+        - roles: Privacy Engineer, Applied Cryptographer
+      - Homomorphic Encryption & TEEs
+        - stack: TFHE, SEAL, OpenFHE, HElib, Intel SGX, AWS Nitro Enclaves
+        - langs: C++, Rust, Python
+        - skills: FHE schemes, encrypted inference, trusted execution, attestation
+        - roles: Confidential Computing Engineer, Privacy Engineer
+    - Post-Quantum Cryptography
+      - Quantum-Resistant Algorithms
+        - stack: liboqs, OpenQuantumSafe, pqcrypto, Kyber/Dilithium, BoringSSL
+        - langs: C, C++, Rust, Go
+        - skills: lattice-based crypto, hybrid key exchange, migration planning, NIST standards
+        - roles: Cryptography Engineer, Security Researcher
+    - Hardware Security & Key Management
+      - HSMs & KMS (Vault, Nitro)
+        - stack: HashiCorp Vault, AWS KMS/CloudHSM, SoftHSM, TPM, YubiHSM
+        - langs: Go, Python, C
+        - skills: key lifecycle, envelope encryption, HSM administration, TPM attestation
+        - roles: Key Management Engineer, Security Infrastructure Engineer
+  - Distributed Systems & P2P
+    - Distributed Consensus
+      - Raft / Paxos Implementations
+        - stack: etcd, ZooKeeper, Consul, Raft libraries, Paxos
+        - langs: Go, Java, C++, Rust
+        - skills: leader election, log replication, quorum, linearizability, failure modes
+        - roles: Distributed Systems Engineer, Core Infrastructure Engineer
+      - Byzantine Fault Tolerance
+        - stack: Tendermint, HotStuff, PBFT libraries, Cosmos SDK
+        - langs: Go, Rust, C++
+        - skills: BFT consensus, validator sets, safety/liveness, slashing conditions
+        - roles: Protocol Engineer, Consensus Engineer
+    - Distributed Data Stores
+      - Distributed Databases (Cassandra, CockroachDB)
+        - stack: Cassandra, CockroachDB, ScyllaDB, TiDB, FoundationDB, Spanner
+        - langs: Go, Java, C++, Rust
+        - skills: sharding, replication, consistency models (CAP), transactions, CRDTs
+        - roles: Database Engineer, Distributed Systems Engineer
+      - Caches & In-Memory Grids (Redis, etc.)
+        - stack: Redis, Memcached, Hazelcast, Dragonfly, KeyDB
+        - langs: C, Go, Java, Rust
+        - skills: cache invalidation, eviction policies, clustering, pub/sub, persistence
+        - roles: Cache Infrastructure Engineer, Backend Engineer
+    - Message Queues & Streaming
+      - Distributed Messaging (Kafka, RabbitMQ)
+        - stack: Kafka, RabbitMQ, NATS, Pulsar, Redpanda
+        - langs: Go, Java, Rust, Python
+        - skills: partitioning, consumer groups, exactly-once semantics, backpressure, schema evolution
+        - roles: Streaming Engineer, Messaging Platform Engineer
+      - Stream Processing (Flink, Kafka Streams)
+        - stack: Apache Flink, Kafka Streams, Spark Structured Streaming, Bytewax
+        - langs: Java, Scala, Python, Go
+        - skills: windowing, stateful processing, exactly-once, event-time, checkpointing
+        - roles: Stream Processing Engineer, Data Engineer
+    - P2P & Decentralized Networks
+      - Peer-to-Peer Protocols (libp2p, BitTorrent)
+        - stack: libp2p, BitTorrent, IPFS, Kademlia, WebRTC data channels
+        - langs: Go, Rust, JavaScript, C++
+        - skills: DHTs, NAT traversal, hole punching, gossip protocols, swarm management
+        - roles: P2P Engineer, Protocol Engineer
+      - Decentralized Storage & Content Addressing
+        - stack: IPFS, Arweave, Filecoin, Storj, Sia
+        - langs: Go, Rust, TypeScript
+        - skills: content addressing (CID), erasure coding, proofs-of-storage, incentivized storage
+        - roles: Decentralized Storage Engineer, Protocol Engineer
+    - Coordination & Locking
+      - Distributed Coordination Services
+        - stack: etcd, ZooKeeper, Consul, Chubby-style services
+        - langs: Go, Java, Python
+        - skills: distributed locks, leases, watches, leader election, service discovery
+        - roles: Distributed Systems Engineer, Platform Engineer
+  - Quantum Computing (early)
+    - Quantum Algorithms & Software
+      - Quantum SDKs & Programming
+        - stack: Qiskit, Cirq, PennyLane, Q#, Braket, Qiskit Runtime
+        - langs: Python, Q#, C++, Rust
+        - skills: qubits/gates, superposition/entanglement, variational algorithms, quantum circuits
+        - roles: Quantum Software Engineer, Quantum Algorithm Developer
+    - Quantum Hardware & Control
+      - Quantum Device Calibration & Control
+        - stack: Qiskit Pulse, ARTIQ, Quantum control stacks, cryogenic electronics
+        - langs: Python, C, Rust, Verilog
+        - skills: pulse control, qubit calibration, readout, cryogenics, error rates
+        - roles: Quantum Hardware Engineer, Quantum Control Engineer
+    - Quantum Error Correction
+      - QEC Codes & Fault Tolerance
+        - stack: Stim, PyMatching, QEC simulation frameworks, surface codes
+        - langs: Python, Rust, C++
+        - skills: stabilizer codes, logical qubits, syndrome decoding, fault-tolerant thresholds
+        - roles: Quantum Error Correction Researcher, Quantum Theorist
+    - Quantum Cryptography & Networking
+      - QKD & Quantum Networks
+        - stack: QKD systems, quantum repeaters, entanglement distribution, QKD simulators
+        - langs: Python, C++, Rust
+        - skills: quantum key distribution, entanglement swapping, photon sources/detectors
+        - roles: Quantum Network Engineer, Quantum Cryptography Researcher
+    - Quantum-Inspired & Hybrid
+      - Quantum-Classical Hybrid Computing
+        - stack: Variational quantum eigensolver (VQE), QAOA, D-Wave Ocean, hybrid runtimes
+        - langs: Python, C++
+        - skills: variational methods, annealing, hybrid optimization, NISQ-era algorithms
+        - roles: Quantum Application Engineer, Quantum Researcher
+  - Networking Infrastructure
+    - Software-Defined Networking
+      - SDN Controllers & Data Plane
+        - stack: OpenFlow, ONOS, OpenDaylight, OVN, P4, DPDK
+        - langs: C, C++, Python, Java, P4
+        - skills: control/data plane separation, flow tables, programmable data plane, VXLAN
+        - roles: SDN Engineer, Network Software Engineer
+    - Network Automation
+      - Network Programmability (NetDevOps)
+        - stack: Ansible (network modules), NAPALM, Netmiko, Batfish, Terraform providers
+        - langs: Python, YAML, Go
+        - skills: network device automation, intent-based networking, network testing/CICD, telemetry
+        - roles: Network Automation Engineer, NetDevOps Engineer
+    - Load Balancing & Proxies
+      - L4/L7 Load Balancers & Reverse Proxies
+        - stack: NGINX, HAProxy, Envoy, Traefik, AWS ALB/NLB, Cilium
+        - langs: C, Go, Rust, YAML
+        - skills: traffic distribution, health checks, TLS termination, sticky sessions, rate limiting
+        - roles: Network Engineer, Platform Network Engineer
+    - VPN, WAN & Overlay Networks
+      - Site-to-Site & Mesh Networking (WireGuard)
+        - stack: WireGuard, OpenVPN, IPsec, Tailscale, Netmaker, Nebula
+        - langs: Go, C, Rust
+        - skills: tunneling, NAT traversal, mesh VPN, zero-trust networking, overlay topologies
+        - roles: Network Engineer, Zero Trust Network Engineer
+    - DNS Infrastructure
+      - Authoritative & Recursive DNS
+        - stack: BIND, PowerDNS, CoreDNS, Knot, dnsdist, Cloudflare DNS
+        - langs: C, Go, C++
+        - skills: DNSSEC, anycast, zone management, DNS load balancing, service discovery
+        - roles: DNS Engineer, Infrastructure Engineer
+    - Service Mesh & Cloud Networking
+      - Cloud-Native Networking (eBPF, CNI)
+        - stack: Cilium, Calico, Istio, eBPF, Gateway API, GENEVE/VXLAN
+        - langs: Go, C, eBPF, YAML
+        - skills: eBPF dataplane, network policy, L7 routing, observability, encryption
+        - roles: Cloud Network Engineer, eBPF Engineer
+  - Security
+    - Offensive Security
+      - Penetration Testing & Red Teaming
+        - stack: Kali Linux, Burp Suite, Metasploit, Cobalt Strike, Nmap, BloodHound
+        - langs: Python, Bash, C, PowerShell, C#
+        - skills: vulnerability discovery, exploitation, privilege escalation, adversary emulation (MITRE ATT&CK)
+        - roles: Penetration Tester, Red Team Operator, Ethical Hacker
+      - Exploit Development & Reverse Engineering
+        - stack: Ghidra, IDA Pro, x64dbg, Radare2, pwntools, WinDbg
+        - langs: C, C++, Python, x86/ARM assembly
+        - skills: binary analysis, ROP chains, heap exploitation, shellcode, fuzzing
+        - roles: Exploit Developer, Vulnerability Researcher, Malware Analyst
+      - Web & API Security Testing
+        - stack: Burp Suite, OWASP ZAP, sqlmap, ffuf, Postman, OpenAPI fuzzing
+        - langs: Python, JavaScript, Go, Bash
+        - skills: OWASP Top 10, injection, SSRF, auth bypass, API abuse, JWT attacks
+        - roles: Web Security Tester, Application Security Engineer
+    - Defensive Security
+      - Security Operations (SOC) & SIEM
+        - stack: Splunk, Elastic SIEM, Microsoft Sentinel, Wazuh, TheHive
+        - langs: Python, KQL, SPL, Bash
+        - skills: log correlation, detection engineering, threat hunting, incident triage, playbooks
+        - roles: SOC Analyst, Detection Engineer, Threat Hunter
+      - Endpoint Detection & Response (EDR)
+        - stack: CrowdStrike, SentinelOne, Microsoft Defender, osquery, Velociraptor
+        - langs: Python, C++, PowerShell, SQL
+        - skills: endpoint telemetry, behavior analytics, forensics, containment, malware analysis
+        - roles: EDR Engineer, Endpoint Security Engineer
+      - Threat Intelligence
+        - stack: MISP, OpenCTI, VirusTotal, Shodan, Censys, YARA
+        - langs: Python, Go, SQL
+        - skills: IOC management, TTP mapping, adversary profiling, intel sharing, YARA rules
+        - roles: Threat Intelligence Analyst, Cyber Threat Researcher
+    - Application Security (AppSec)
+      - Secure Code Review & SAST/DAST
+        - stack: Semgrep, CodeQL, SonarQube, Fortify, Burp Suite, Checkmarx
+        - langs: Python, Java, C#, JavaScript, Go
+        - skills: static/dynamic analysis, taint analysis, secure code review, threat modeling
+        - roles: Application Security Engineer, Security Code Reviewer
+      - Software Composition Analysis & SBOM
+        - stack: Snyk, Dependabot, Trivy, CycloneDX, SPDX, OSV
+        - langs: Python, Go, Java, JavaScript
+        - skills: dependency vulnerability triage, license compliance, SBOM generation, patch management
+        - roles: AppSec Engineer, Supply Chain Security Engineer
+      - Threat Modeling
+        - stack: STRIDE, MITRE ATT&CK, IriusRisk, OWASP Threat Dragon, TMT
+        - langs: (methodology) — Python, diagramming tools
+        - skills: attack surface analysis, data-flow diagrams, risk assessment, security requirements
+        - roles: Security Architect, Threat Modeling Analyst
+    - DevSecOps
+      - Security in CI/CD Pipelines
+        - stack: GitHub Actions security, GitLab SAST/DAST, Trivy, Grype, Kyverno
+        - langs: YAML, Go, Python, Bash
+        - skills: shift-left security, pipeline gating, image scanning, policy-as-code, secret scanning
+        - roles: DevSecOps Engineer, Security Automation Engineer
+      - Secrets Management
+        - stack: HashiCorp Vault, AWS Secrets Manager, SOPS, External Secrets, Sealed Secrets
+        - langs: Go, Python, Bash, YAML
+        - skills: secret rotation, dynamic secrets, encryption at rest, access policies, injection patterns
+        - roles: Secrets Management Engineer, DevSecOps Engineer
+      - Cloud Security Posture Management (CSPM)
+        - stack: Wiz, Prisma Cloud, AWS Security Hub, Prowler, Steampipe
+        - langs: Python, Go, SQL, HCL
+        - skills: misconfiguration detection, compliance auditing (CIS/NIST), cloud asset inventory
+        - roles: Cloud Security Engineer, CSPM Engineer
+    - Identity & Access Management
+      - IAM & Federation
+        - stack: Okta, Auth0, Keycloak, AWS IAM, Entra ID, Zitadel
+        - langs: Go, Python, TypeScript, Java
+        - skills: OIDC/OAuth2, SAML, SCIM, RBAC/ABAC, MFA, zero-trust identity
+        - roles: IAM Engineer, Identity Architect
+    - Digital Forensics & Incident Response
+      - DFIR & Memory Forensics
+        - stack: Volatility, Autopsy, Sleuth Kit, Velociraptor, Magnet AXIOM
+        - langs: Python, C, Bash, PowerShell
+        - skills: memory analysis, disk forensics, timeline analysis, chain of custody, malware triage
+        - roles: Forensic Analyst, Incident Responder, DFIR Engineer
+      - Malware Analysis & Sandboxing
+        - stack: Cuckoo, CAPE, Joe Sandbox, Ghidra, x64dbg, YARA
+        - langs: C, C++, Python, x86 assembly
+        - skills: static/dynamic analysis, unpacking, obfuscation analysis, C2 protocol reverse engineering
+        - roles: Malware Analyst, Reverse Engineer
+    - Compliance & Governance
+      - Security Compliance (SOC 2, ISO 27001, GDPR)
+        - stack: Vanta, Drata, Tugboat Logic, OpenSCAP, audit tooling
+        - langs: Python, SQL, YAML
+        - skills: control mapping, evidence collection, audit readiness, regulatory frameworks, risk registers
+        - roles: Compliance Engineer, GRC Analyst, Security Auditor
+
+- Craft & Meta (Dev Tools, Automation, Testing, Docs, APIs-as-Products, OSS)
+  - Developer tools
+    - IDE plugins & language servers
+      - stack: LSP, VS Code Extension API, Tree-sitter, IntelliJ SDK
+      - langs: TypeScript, Kotlin, Rust
+      - skills: parsing, ASTs, editor internals, DX ergonomics
+      - roles: Developer Tools Engineer, IDE Plugin Developer
+    - Linters & formatters
+      - stack: ESLint, Prettier, clang-format, custom AST rules
+      - langs: target-language dependent
+      - skills: static analysis, ASTs, style conventions
+      - roles: Tools Engineer
+    - Build systems & package managers
+      - stack: Bazel, CMake, Make, npm/pnpm, Cargo, Gradle
+      - langs: C++, Rust, Python, TypeScript
+      - skills: dependency graphs, caching, reproducibility, monorepos
+      - roles: Build/Release Engineer, Platform Engineer
+    - Debuggers & profilers
+      - stack: GDB, LLDB, perf, Chrome DevTools Protocol, eBPF
+      - langs: C, C++, Rust
+      - skills: low-level memory, sampling, tracing, flame graphs
+      - roles: Performance Engineer, Tooling Engineer
+    - Terminal & CLI tools
+      - stack: Rust (clap), Go (cobra), Python (click/typer), Node (commander)
+      - langs: Rust, Go, Python, TypeScript
+      - skills: Unix, arg parsing, TUIs (ratatui, bubbletea)
+      - roles: CLI/Tooling Developer
+  - Automation & scripting
+    - System automation
+      - stack: Bash, PowerShell, Python, Ansible
+      - langs: Python, Bash, PowerShell
+      - skills: OS scripting, cron, orchestration
+      - roles: DevOps Engineer, Automation Engineer
+    - Browser automation / scraping
+      - stack: Playwright, Puppeteer, Selenium
+      - langs: TypeScript, Python
+      - skills: DOM, selectors, anti-bot handling
+      - roles: QA Automation, Data Engineer
+    - Workflow & integrations (glue code)
+      - stack: n8n, webhooks, REST/GraphQL APIs
+      - langs: Python, TypeScript
+      - skills: API integration, event-driven design
+      - roles: Integration Engineer, Automation Engineer
+  - Testing & quality
+    - Unit / integration / e2e
+      - stack: Jest, pytest, Playwright, Cypress
+      - langs: TypeScript, Python
+      - skills: TDD, mocking, CI integration
+      - roles: QA Engineer, SDET
+    - Fuzzing & property-based testing
+      - stack: Hypothesis, libFuzzer, AFL
+      - langs: Python, C, Rust
+      - skills: invariants, coverage, crash analysis
+      - roles: Security Engineer, SDET
+    - Performance & load testing
+      - stack: k6, JMeter, Locust
+      - langs: Go, Python
+      - skills: profiling, bottleneck analysis
+      - roles: Performance Engineer
+  - Documentation & developer experience
+    - Docs sites & API reference
+      - stack: Docusaurus, VitePress, MkDocs, OpenAPI
+      - langs: TypeScript, Markdown, Python
+      - skills: technical writing, docs-as-code
+      - roles: Developer Advocate, Technical Writer
+  - APIs as products
+    - Public API / SDK design
+      - stack: OpenAPI, GraphQL, gRPC, SDK generators
+      - langs: TypeScript, Go, Python
+      - skills: API design, versioning, rate limiting, OAuth
+      - roles: API Engineer, Platform Engineer
+  - Open source & community
+    - OSS project maintenance
+      - skills: git/GitHub, CI (GitHub Actions), code review, issue triage, licensing
+      - roles: Open Source Maintainer, Contributor
+
+- Career Map (the resume lens)
+  - Entry / early — Junior SWE, Frontend Dev, QA, Support Engineer
+  - Mid — SWE, Backend Dev, Data Engineer, DevOps, Mobile Dev
+  - Senior / lead — Senior SWE, Tech Lead, Staff, Architect, SRE
+  - Specialist — ML Engineer, Security Engineer, Graphics Engineer, Embedded Engineer, Gameplay Engineer
+  - Product / adjacent — Product Engineer, Developer Advocate, Technical PM
+
+- How to Choose a Project (decision lens)
+  - by passion domain — which galaxy excites you?
+  - by learning goal — new language / stack?
+  - by employability — which role do you want?
+  - by scope — weekend toy → portfolio piece → product
+  - by leverage — build on what you already know
+  - by dogfooding — "scratch your own itch"
+  - by community — contribute to OSS first, then build
+
